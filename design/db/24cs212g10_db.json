@@ -1,0 +1,773 @@
+{
+  "id": "0",
+  "name": "Diagram 1",
+  "createdAt": "2025-02-11T04:30:23.876Z",
+  "updatedAt": "2025-02-11T04:30:23.876Z",
+  "databaseType": "generic",
+  "tables": [
+    {
+      "id": "1",
+      "name": "project_users",
+      "x": -59.163985713372014,
+      "y": 229.61241504502442,
+      "fields": [
+        {
+          "id": "2",
+          "name": "id",
+          "type": {
+            "id": "bigint",
+            "name": "bigint"
+          },
+          "primaryKey": true,
+          "unique": true,
+          "nullable": false,
+          "createdAt": 1739199526537
+        },
+        {
+          "id": "3",
+          "name": "user_id",
+          "type": {
+            "id": "bigint",
+            "name": "bigint"
+          },
+          "primaryKey": false,
+          "unique": false,
+          "nullable": false,
+          "createdAt": 1739199776754
+        },
+        {
+          "id": "4",
+          "name": "project_id",
+          "type": {
+            "id": "bigint",
+            "name": "bigint"
+          },
+          "primaryKey": false,
+          "unique": false,
+          "nullable": false,
+          "createdAt": 1739199777707
+        },
+        {
+          "id": "5",
+          "name": "role_id",
+          "type": {
+            "id": "bigint",
+            "name": "bigint"
+          },
+          "primaryKey": false,
+          "unique": false,
+          "nullable": false,
+          "createdAt": 1739203065868
+        },
+        {
+          "id": "6",
+          "name": "created_at",
+          "type": {
+            "id": "date",
+            "name": "date"
+          },
+          "primaryKey": false,
+          "unique": false,
+          "nullable": false,
+          "createdAt": 1739199787664
+        },
+        {
+          "id": "7",
+          "name": "updated_at",
+          "type": {
+            "id": "date",
+            "name": "date"
+          },
+          "primaryKey": false,
+          "unique": false,
+          "nullable": true,
+          "createdAt": 1739199788616
+        }
+      ],
+      "indexes": [],
+      "color": "#ff6b8a",
+      "isView": false,
+      "createdAt": 1739199526537,
+      "width": 224,
+      "order": 7,
+      "diagramId": "6t8x0khaemip"
+    },
+    {
+      "id": "8",
+      "name": "tasks",
+      "x": 551.2380280194438,
+      "y": -137.72998273511826,
+      "fields": [
+        {
+          "id": "9",
+          "name": "id",
+          "type": {
+            "id": "bigint",
+            "name": "bigint"
+          },
+          "primaryKey": true,
+          "unique": true,
+          "nullable": false,
+          "createdAt": 1739198583814
+        },
+        {
+          "id": "10",
+          "name": "project_id",
+          "type": {
+            "id": "bigint",
+            "name": "bigint"
+          },
+          "primaryKey": false,
+          "unique": false,
+          "nullable": false,
+          "createdAt": 1739200627828
+        },
+        {
+          "id": "11",
+          "name": "name",
+          "type": {
+            "id": "varchar",
+            "name": "varchar"
+          },
+          "primaryKey": false,
+          "unique": false,
+          "nullable": false,
+          "createdAt": 1739200548885
+        },
+        {
+          "id": "12",
+          "name": "description",
+          "type": {
+            "id": "text",
+            "name": "text"
+          },
+          "primaryKey": false,
+          "unique": false,
+          "nullable": false,
+          "createdAt": 1739200877133
+        },
+        {
+          "id": "13",
+          "name": "status",
+          "type": {
+            "id": "enum",
+            "name": "enum"
+          },
+          "primaryKey": false,
+          "unique": false,
+          "nullable": false,
+          "createdAt": 1739200858278
+        },
+        {
+          "id": "14",
+          "name": "duedate_at",
+          "type": {
+            "id": "date",
+            "name": "date"
+          },
+          "primaryKey": false,
+          "unique": false,
+          "nullable": false,
+          "createdAt": 1739200621891
+        },
+        {
+          "id": "15",
+          "name": "completed_at",
+          "type": {
+            "id": "date",
+            "name": "date"
+          },
+          "primaryKey": false,
+          "unique": false,
+          "nullable": true,
+          "createdAt": 1739201848049
+        },
+        {
+          "id": "16",
+          "name": "created_at",
+          "type": {
+            "id": "date",
+            "name": "date"
+          },
+          "primaryKey": false,
+          "unique": false,
+          "nullable": false,
+          "createdAt": 1739200821372
+        },
+        {
+          "id": "17",
+          "name": "updated_at",
+          "type": {
+            "id": "date",
+            "name": "date"
+          },
+          "primaryKey": false,
+          "unique": false,
+          "nullable": true,
+          "createdAt": 1739200822167
+        }
+      ],
+      "indexes": [],
+      "color": "#ff6b8a",
+      "isView": false,
+      "createdAt": 1739198583814,
+      "order": 2,
+      "diagramId": "6t8x0khaemip"
+    },
+    {
+      "id": "18",
+      "name": "users",
+      "x": -393.621428746717,
+      "y": 94.99165939628588,
+      "fields": [
+        {
+          "id": "19",
+          "name": "id",
+          "type": {
+            "id": "bigint",
+            "name": "bigint"
+          },
+          "primaryKey": true,
+          "unique": true,
+          "nullable": false,
+          "createdAt": 1739198233524
+        },
+        {
+          "id": "20",
+          "name": "username",
+          "type": {
+            "id": "varchar",
+            "name": "varchar"
+          },
+          "primaryKey": false,
+          "unique": false,
+          "nullable": false,
+          "createdAt": 1739198770650
+        },
+        {
+          "id": "21",
+          "name": "password",
+          "type": {
+            "id": "varchar",
+            "name": "varchar"
+          },
+          "primaryKey": false,
+          "unique": false,
+          "nullable": false,
+          "createdAt": 1739198778570
+        },
+        {
+          "id": "22",
+          "name": "login_method",
+          "type": {
+            "id": "enum",
+            "name": "enum"
+          },
+          "primaryKey": false,
+          "unique": false,
+          "nullable": false,
+          "createdAt": 1739203318142
+        },
+        {
+          "id": "23",
+          "name": "created_at",
+          "type": {
+            "id": "date",
+            "name": "date"
+          },
+          "primaryKey": false,
+          "unique": false,
+          "nullable": false,
+          "createdAt": 1739198964694
+        },
+        {
+          "id": "24",
+          "name": "updated_at",
+          "type": {
+            "id": "date",
+            "name": "date"
+          },
+          "primaryKey": false,
+          "unique": false,
+          "nullable": true,
+          "createdAt": 1739198973951
+        }
+      ],
+      "indexes": [],
+      "color": "#8eb7ff",
+      "isView": false,
+      "createdAt": 1739198233524,
+      "width": 224,
+      "order": 0,
+      "diagramId": "6t8x0khaemip"
+    },
+    {
+      "id": "25",
+      "name": "task_users",
+      "x": -60.967097725526045,
+      "y": -112.17890799950666,
+      "fields": [
+        {
+          "id": "26",
+          "name": "id",
+          "type": {
+            "id": "bigint",
+            "name": "bigint"
+          },
+          "primaryKey": true,
+          "unique": true,
+          "nullable": false,
+          "createdAt": 1739199526537
+        },
+        {
+          "id": "27",
+          "name": "user_id",
+          "type": {
+            "id": "bigint",
+            "name": "bigint"
+          },
+          "primaryKey": false,
+          "unique": false,
+          "nullable": false,
+          "createdAt": 1739199776754
+        },
+        {
+          "id": "28",
+          "name": "task_id",
+          "type": {
+            "id": "bigint",
+            "name": "bigint"
+          },
+          "primaryKey": false,
+          "unique": false,
+          "nullable": false,
+          "createdAt": 1739199777707
+        },
+        {
+          "id": "29",
+          "name": "created_at",
+          "type": {
+            "id": "date",
+            "name": "date"
+          },
+          "primaryKey": false,
+          "unique": false,
+          "nullable": false,
+          "createdAt": 1739199787664
+        },
+        {
+          "id": "30",
+          "name": "updated_at",
+          "type": {
+            "id": "date",
+            "name": "date"
+          },
+          "primaryKey": false,
+          "unique": false,
+          "nullable": true,
+          "createdAt": 1739199788616
+        }
+      ],
+      "indexes": [],
+      "color": "#ff6b8a",
+      "isView": false,
+      "createdAt": 1739199526537,
+      "width": 224,
+      "order": 7,
+      "diagramId": "6t8x0khaemip"
+    },
+    {
+      "id": "31",
+      "name": "todos",
+      "x": -686.7296590490929,
+      "y": 63.152137527162495,
+      "fields": [
+        {
+          "id": "32",
+          "name": "id",
+          "type": {
+            "id": "bigint",
+            "name": "bigint"
+          },
+          "primaryKey": true,
+          "unique": true,
+          "nullable": false,
+          "createdAt": 1739201366772
+        },
+        {
+          "id": "33",
+          "name": "user_id",
+          "type": {
+            "id": "bigint",
+            "name": "bigint"
+          },
+          "primaryKey": false,
+          "unique": false,
+          "nullable": false,
+          "createdAt": 1739201517650
+        },
+        {
+          "id": "34",
+          "name": "name",
+          "type": {
+            "id": "varchar",
+            "name": "varchar"
+          },
+          "primaryKey": false,
+          "unique": false,
+          "nullable": false,
+          "createdAt": 1739201426006
+        },
+        {
+          "id": "35",
+          "name": "status",
+          "type": {
+            "id": "enum",
+            "name": "enum"
+          },
+          "primaryKey": false,
+          "unique": false,
+          "nullable": false,
+          "createdAt": 1739201427216
+        },
+        {
+          "id": "36",
+          "name": "description",
+          "type": {
+            "id": "text",
+            "name": "text"
+          },
+          "primaryKey": false,
+          "unique": false,
+          "nullable": false,
+          "createdAt": 1739201466190
+        },
+        {
+          "id": "37",
+          "name": "created_at",
+          "type": {
+            "id": "date",
+            "name": "date"
+          },
+          "primaryKey": false,
+          "unique": false,
+          "nullable": false,
+          "createdAt": 1739201427802
+        },
+        {
+          "id": "38",
+          "name": "updated_at",
+          "type": {
+            "id": "date",
+            "name": "date"
+          },
+          "primaryKey": false,
+          "unique": false,
+          "nullable": true,
+          "createdAt": 1739201428835
+        }
+      ],
+      "indexes": [],
+      "color": "#b067e9",
+      "isView": false,
+      "createdAt": 1739201366772,
+      "order": 9,
+      "diagramId": "6t8x0khaemip"
+    },
+    {
+      "id": "39",
+      "name": "projects",
+      "x": 556.2040261358677,
+      "y": 293.3751769911341,
+      "fields": [
+        {
+          "id": "40",
+          "name": "id",
+          "type": {
+            "id": "bigint",
+            "name": "bigint"
+          },
+          "primaryKey": true,
+          "unique": true,
+          "nullable": false,
+          "createdAt": 1739198247504
+        },
+        {
+          "id": "41",
+          "name": "name",
+          "type": {
+            "id": "varchar",
+            "name": "varchar"
+          },
+          "primaryKey": false,
+          "unique": false,
+          "nullable": false,
+          "createdAt": 1739199204599
+        },
+        {
+          "id": "42",
+          "name": "status",
+          "type": {
+            "id": "enum",
+            "name": "enum"
+          },
+          "primaryKey": false,
+          "unique": false,
+          "nullable": false,
+          "createdAt": 1739199302527
+        },
+        {
+          "id": "43",
+          "name": "description",
+          "type": {
+            "id": "text",
+            "name": "text"
+          },
+          "primaryKey": false,
+          "unique": false,
+          "nullable": false,
+          "createdAt": 1739199492155
+        },
+        {
+          "id": "44",
+          "name": "duedate_at",
+          "type": {
+            "id": "date",
+            "name": "date"
+          },
+          "primaryKey": false,
+          "unique": false,
+          "nullable": false,
+          "createdAt": 1739199393222
+        },
+        {
+          "id": "45",
+          "name": "completed_at",
+          "type": {
+            "id": "date",
+            "name": "date"
+          },
+          "primaryKey": false,
+          "unique": false,
+          "nullable": false,
+          "createdAt": 1739201868087
+        },
+        {
+          "id": "46",
+          "name": "created_at",
+          "type": {
+            "id": "date",
+            "name": "date"
+          },
+          "primaryKey": false,
+          "unique": false,
+          "nullable": false,
+          "createdAt": 1739199421098
+        },
+        {
+          "id": "47",
+          "name": "updated_at",
+          "type": {
+            "id": "date",
+            "name": "date"
+          },
+          "primaryKey": false,
+          "unique": false,
+          "nullable": true,
+          "createdAt": 1739199429775
+        }
+      ],
+      "indexes": [],
+      "color": "#ff6363",
+      "isView": false,
+      "createdAt": 1739198247504,
+      "order": 1,
+      "diagramId": "6t8x0khaemip"
+    },
+    {
+      "id": "48",
+      "name": "project_roles",
+      "x": 252.94782220849254,
+      "y": 397.7301546281458,
+      "fields": [
+        {
+          "id": "49",
+          "name": "id",
+          "type": {
+            "id": "bigint",
+            "name": "bigint"
+          },
+          "primaryKey": true,
+          "unique": true,
+          "nullable": false,
+          "createdAt": 1739198918508
+        },
+        {
+          "id": "50",
+          "name": "project_id",
+          "type": {
+            "id": "bigint",
+            "name": "bigint"
+          },
+          "primaryKey": false,
+          "unique": false,
+          "nullable": false,
+          "createdAt": 1739202099872
+        },
+        {
+          "id": "51",
+          "name": "name",
+          "type": {
+            "id": "varchar",
+            "name": "varchar"
+          },
+          "primaryKey": false,
+          "unique": false,
+          "nullable": false,
+          "createdAt": 1739202061331
+        },
+        {
+          "id": "52",
+          "name": "is_admin",
+          "type": {
+            "id": "boolean",
+            "name": "boolean"
+          },
+          "primaryKey": false,
+          "unique": false,
+          "nullable": false,
+          "createdAt": 1739202866447
+        },
+        {
+          "id": "53",
+          "name": "created_by",
+          "type": {
+            "id": "date",
+            "name": "date"
+          },
+          "primaryKey": false,
+          "unique": false,
+          "nullable": false,
+          "createdAt": 1739202832617
+        },
+        {
+          "id": "54",
+          "name": "updated_by",
+          "type": {
+            "id": "date",
+            "name": "date"
+          },
+          "primaryKey": false,
+          "unique": false,
+          "nullable": true,
+          "createdAt": 1739202833522
+        }
+      ],
+      "indexes": [],
+      "color": "#8eb7ff",
+      "isView": false,
+      "createdAt": 1739198918508,
+      "order": 6,
+      "diagramId": "6t8x0khaemip"
+    }
+  ],
+  "relationships": [
+    {
+      "id": "55",
+      "name": "project_roles_id_fk",
+      "sourceTableId": "48",
+      "targetTableId": "1",
+      "sourceFieldId": "49",
+      "targetFieldId": "5",
+      "sourceCardinality": "one",
+      "targetCardinality": "one",
+      "createdAt": 1739203079559,
+      "diagramId": "6t8x0khaemip"
+    },
+    {
+      "id": "56",
+      "name": "projects_id_fk",
+      "sourceTableId": "39",
+      "targetTableId": "48",
+      "sourceFieldId": "40",
+      "targetFieldId": "50",
+      "sourceCardinality": "one",
+      "targetCardinality": "one",
+      "createdAt": 1739203035173,
+      "diagramId": "6t8x0khaemip"
+    },
+    {
+      "id": "57",
+      "name": "Projects_id_fk",
+      "sourceTableId": "39",
+      "targetTableId": "8",
+      "sourceFieldId": "40",
+      "targetFieldId": "10",
+      "sourceCardinality": "one",
+      "targetCardinality": "one",
+      "createdAt": 1739200756857,
+      "diagramId": "6t8x0khaemip"
+    },
+    {
+      "id": "58",
+      "name": "ProjectUsers_projectId_fk",
+      "sourceTableId": "1",
+      "targetTableId": "39",
+      "sourceFieldId": "4",
+      "targetFieldId": "40",
+      "sourceCardinality": "many",
+      "targetCardinality": "one",
+      "createdAt": 1739200354995,
+      "diagramId": "6t8x0khaemip"
+    },
+    {
+      "id": "59",
+      "name": "TaskUsers_taskId_fk",
+      "sourceTableId": "25",
+      "targetTableId": "8",
+      "sourceFieldId": "28",
+      "targetFieldId": "9",
+      "sourceCardinality": "one",
+      "targetCardinality": "one",
+      "createdAt": 1739201125575,
+      "diagramId": "6t8x0khaemip"
+    },
+    {
+      "id": "60",
+      "name": "todos_user_id_fk",
+      "sourceTableId": "31",
+      "targetTableId": "18",
+      "sourceFieldId": "33",
+      "targetFieldId": "19",
+      "sourceCardinality": "many",
+      "targetCardinality": "one",
+      "createdAt": 1739201531894,
+      "diagramId": "6t8x0khaemip"
+    },
+    {
+      "id": "61",
+      "name": "Users_id_fk",
+      "sourceTableId": "18",
+      "targetTableId": "1",
+      "sourceFieldId": "19",
+      "targetFieldId": "3",
+      "sourceCardinality": "one",
+      "targetCardinality": "many",
+      "createdAt": 1739200344469,
+      "diagramId": "6t8x0khaemip"
+    },
+    {
+      "id": "62",
+      "name": "Users_id_fk",
+      "sourceTableId": "18",
+      "targetTableId": "25",
+      "sourceFieldId": "19",
+      "targetFieldId": "27",
+      "sourceCardinality": "one",
+      "targetCardinality": "one",
+      "createdAt": 1739201121818,
+      "diagramId": "6t8x0khaemip"
+    }
+  ],
+  "dependencies": []
+}

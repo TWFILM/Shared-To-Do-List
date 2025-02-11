@@ -19,7 +19,7 @@
 
 - **Student ID:** 650510741
 - **GitHub ID:** [Kazuki-Int](https://github.com/Kazuki-Int)
-- **Role:** Database
+- **Role:** Backend
 
 #### 2. เตชพัฒน์ วงษ์เสวก
 
