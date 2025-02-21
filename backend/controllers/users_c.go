@@ -1,0 +1,142 @@
+package controllers
+
+import (
+	"net/http"
+	"strconv"
+	"time"
+	// "fmt"
+
+	"example.com/golang-restfulapi/models"
+
+	"github.com/dgrijalva/jwt-go"
+	"github.com/gin-gonic/gin"
+	"golang.org/x/crypto/bcrypt"
+)
+
+const SecretKey = "secret"
+
+
+// Register user
+func (db *DBController) Register(c *gin.Context) {
+	var data map[string]string
+
+	if err := c.BindJSON(&data); err != nil {
+		c.JSON(http.StatusBadRequest, gin.H{"error": "Invalid request"})
+		return
+	}
+
+	loginMethod := data["login_method"]
+	if loginMethod == "" {
+		loginMethod = "local" // Default to local authentication
+	}
+
+	if loginMethod != "local" && loginMethod != "oauth" {
+		c.JSON(http.StatusBadRequest, gin.H{"error": "Invalid login method"})
+		return
+	}
+
+	var existingUser models.User
+	if err := db.Database.Where("email = ?", data["email"]).First(&existingUser).Error; err == nil && 
+		existingUser.LoginMethod == "local" {
+		c.JSON(http.StatusConflict, gin.H{"error": "Email is already registered. Please log in instead."})
+		return
+	}
+
+	hashedPassword, err := bcrypt.GenerateFromPassword([]byte(data["password"]), 14)
+	if err != nil {
+		c.JSON(http.StatusInternalServerError, gin.H{"error": "Failed to hash password"})
+		return
+	}
+
+	user := models.User{
+		Username:	data["username"],
+		Email:    data["email"],
+		Password:    hashedPassword,
+		Avatar: "",
+		LoginMethod: loginMethod,
+	}
+
+	if err := db.Database.Create(&user).Error; err != nil {
+		c.JSON(http.StatusInternalServerError, gin.H{"error": "Could not create user"})
+		return
+	}
+
+	c.JSON(http.StatusOK, user)
+}
+
+
+// Login user
+func (db *DBController) Login(c *gin.Context) {
+	var data map[string]string
+
+	if err := c.BindJSON(&data); err != nil {
+		c.JSON(http.StatusBadRequest, gin.H{"error": "Invalid request"})
+		return
+	}
+
+	var user models.User
+	if err := db.Database.Where("email = ? AND login_method = ?", data["email"], "local").First(&user).Error; err != nil {
+		c.JSON(http.StatusNotFound, gin.H{"error": "User not found"})
+		return
+	}
+
+	if err := bcrypt.CompareHashAndPassword(user.Password, []byte(data["password"])); err != nil {
+		c.JSON(http.StatusUnauthorized, gin.H{"error": "Incorrect password"})
+		return
+	}
+
+	// Generate JWT token
+	claims := jwt.NewWithClaims(jwt.SigningMethodHS256, jwt.StandardClaims{
+		Issuer:    strconv.Itoa(int(user.ID)),
+		ExpiresAt: time.Now().Add(24 * time.Hour).Unix(),
+	})
+
+	token, err := claims.SignedString([]byte(SecretKey))
+	if err != nil {
+		c.JSON(http.StatusInternalServerError, gin.H{"error": "Could not generate token"})
+		return
+	}
+
+	// Set token as a cookie
+	c.SetCookie("jwt", token, 86400, "/", "", false, true)
+
+	c.JSON(http.StatusOK, gin.H{"message": "success"})
+}
+
+// Get user details
+func (db *DBController) User(c *gin.Context) {
+	cookie, err := c.Cookie("jwt")
+	if err != nil {
+		c.JSON(http.StatusUnauthorized, gin.H{"error": "Unauthenticated"})
+		return
+	}
+
+	token, err := jwt.ParseWithClaims(cookie, &jwt.StandardClaims{}, func(token *jwt.Token) (interface{}, error) {
+		return []byte(SecretKey), nil
+	})
+
+	if err != nil {
+		c.JSON(http.StatusUnauthorized, gin.H{"error": "Invalid token"})
+		return
+	}
+
+	claims, ok := token.Claims.(*jwt.StandardClaims)
+	if !ok || !token.Valid {
+		c.JSON(http.StatusUnauthorized, gin.H{"error": "Invalid token"})
+		return
+	}
+
+	var user models.User	
+	if err := db.Database.Where("id = ?", claims.Issuer).First(&user).Error; err != nil {
+		c.JSON(http.StatusNotFound, gin.H{"error": "User not found"})
+		return
+	}
+
+	c.JSON(http.StatusOK, user)
+}
+
+// Logout user
+func (db *DBController) Logout(c *gin.Context) {
+	c.SetCookie("jwt", "", -1, "/", "", false, true)
+	c.JSON(http.StatusOK, gin.H{"message": "success"})
+}

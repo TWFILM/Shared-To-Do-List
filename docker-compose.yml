@@ -1,0 +1,47 @@
+version: "3.8"
+services:
+  postgres:
+    build: ./database
+    environment:
+      POSTGRES_DB: todo
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: password
+    ports:
+      - "5432:5432"
+    networks:
+      - backend
+    healthcheck:
+      test: [ "CMD-SHELL", "pg_isready -U postgres -d todo" ]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+  go-api:
+    build: ./backend
+    volumes:
+      - ./backend:/app
+    working_dir: /app
+    command: ["air"]
+    ports:
+      - "3000:3000"
+    depends_on:
+      postgres:
+        condition: service_healthy
+    env_file:
+      - .env 
+    networks:
+      - backend
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+    volumes:
+      - './frontend:/app'
+    ports:
+      - '8080:8080'
+    depends_on:
+      - go-api
+    env_file:
+      - .env
+networks:
+  backend:
+    driver: bridge

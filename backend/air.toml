@@ -1,0 +1,16 @@
+# Configuration file for Air
+root = "." 
+tmp_dir = "tmp"
+
+[build]
+  cmd = "go build -o /tmp/main ."
+  bin = "/tmp/main"
+  full_bin = "go run main.go"
+  include_ext = ["go"]
+  exclude_dir = ["vendor", "tmp"]
+
+[log]
+  level = "debug"
+
+[screen]
+  clear = true

@@ -1,0 +1,56 @@
+# # # Build Stage
+# FROM golang:1.23.5-alpine AS builder
+
+# RUN apk update && apk add --no-cache git
+
+# RUN mkdir /build
+# WORKDIR /build
+
+# COPY . .
+# COPY go.mod ./
+# RUN go mod download && go mod verify
+
+# RUN CGO_ENABLED=0 GOOS=linux GOARCH=amd64 go build -v -a -installsuffix cgo -o /go/bin/build
+
+# # Final Stage with Alpine for chmod
+# FROM alpine:latest
+
+# # Copy the built binary and wait-for-it script from the builder stage
+# COPY --from=builder /go/bin/build /go/bin/build
+# COPY --from=builder /build/wait-for-it.sh ./wait-for-it.sh
+
+# # Make sure the wait-for-it script is executable
+# RUN chmod +x wait-for-it.sh
+
+
+# # Set the entry point to the built Go binary
+# ENTRYPOINT ["/go/bin/build"]
+
+# # Default command arguments (e.g., wait for DB before starting the app)
+# CMD ["./wait-for-it.sh", "db:5432", "--", "/go/bin/build"]
+
+# # CMD ["/go/bin/build"]
+
+# EXPOSE 3000
+
+
+FROM golang:1.23.5-alpine AS builder
+
+# Install dependencies
+RUN apk update && apk add --no-cache git curl
+
+# Install air for live reloading
+RUN go install github.com/air-verse/air@v1.52.3
+
+WORKDIR /app
+
+# Copy Go modules and download dependencies
+COPY go.mod go.sum ./
+RUN go mod download && go mod verify
+
+# Copy the rest of the application files
+COPY . .
+
+# Set Air as the default command for development
+CMD ["air"]
+

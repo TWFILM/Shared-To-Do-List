@@ -1,0 +1,34 @@
+GET http://localhost:3000/api/collections
+###
+
+POST http://localhost:3000/api/collections
+Content-Type: application/json
+
+{
+    "name": "My Collection 2",
+    "type": "PUBLISH",
+    "metadata": {
+        "name_en": "My Collection 2",
+        "name_th": "คอเลคชั่นของฉัน2",
+        "description": "Hello guy, This is Collection sample 2."
+    },
+    "Groups": [
+            {
+                "name": "Group1",
+                "type": "DEFAULT",
+                "metadata": {
+                    "name_th": "กลุ่มที่1"
+                }
+            },
+            {
+                "name": "Group2",
+                "type": "DEFAULT",
+                "metadata": {
+                    "name_th": "กลุ่มที่2"
+                }
+            }
+        ]
+}
+###
+
+DELETE  http://localhost:3000/api/collections/1
