@@ -47,17 +47,15 @@ func main() {
 	if err != nil {
 		log.Fatalf("Failed to connect to database: %s", err)
 	}
-	db.AutoMigrate(&models.User{})
-	db.AutoMigrate(&models.Projects{})
-	db.AutoMigrate(&models.Tasks{})
-	
+	models.MigrateDB(db)
+	// models.Seeds(db)
+
 	// API routes
 	api := router.Group("/api")
-	routers.SetCollectionRoutes(api, db)
 	routers.SetProjectRoutes(api, db)
 	routers.SetTaskRoutes(api, db)
 	routers.SetUserRoutes(api, db)
 	routers.SetAuthRoutes(api, db)
-	
+
 	router.Run(":3000")
 }
