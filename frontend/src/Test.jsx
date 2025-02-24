@@ -10,6 +10,7 @@ import Task from "./pages/Task";
 import App from "./pages/App";
 import Project from "./pages/Project";
 import menuicon from './assets/menu.svg';
+import CalendarApp from "./components/CalendarApp";
 
 function Test() {
   const [email, setName] = useState("");
@@ -38,8 +39,7 @@ function Test() {
 
   useEffect(() => {
     fetchUser();
-  },[]);
-
+  }, []);
 
   return (
     <Router>
@@ -59,12 +59,16 @@ function Test() {
 
       <main className="form-signin">
         <Routes>
-          {/* <Route path="/" element={<Home username={username} />} /> */}
-          <Route path="/login" element={<Login setName={setName} fetchUser={fetchUser}/>} />
+          <Route path="/" element={<Home username={username} />} />
+          <Route
+            path="/login"
+            element={<Login setName={setName} fetchUser={fetchUser} />}
+          />
           <Route path="/register" element={<Register />} />
           <Route path="/" element={<App isSidebarOpen={isSidebarOpen} username={username}/>}/>
           <Route path="/task" element={<Task isSidebarOpen={isSidebarOpen}/>}/>
           <Route path="/project" element={<Project isSidebarOpen={isSidebarOpen}/>}/>
+          <Route path="/calendar" element={<CalendarApp />} />
         </Routes>
       </main>
     </Router>
