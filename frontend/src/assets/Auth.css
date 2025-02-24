@@ -1,83 +1,102 @@
-/* กล่องฟอร์ม */
-.auth-wrapper {
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+/* Responsive Design for Mobile */
+@media (max-width: 768px) {
+    .auth-page {
+        font-family: 'Inter', sans-serif;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+    }
+
+    .auth-container {
+        max-width: 90%;
+        padding: 15px;
+    }
+}
+
+/* Main Auth Container Layout */
+.auth-page {
+    font-family: 'Inter', sans-serif;
     display: flex;
-    justify-content: center;
-    align-items: center;
     position: fixed;
     top: 0;
     left: 0;
     width: 100%;
     height: 100vh;
-    background-color: #f5f5f5;
-    /* สีพื้นหลัง */
+    background-color: black;
 }
 
+/* Smaller Auth Container */
 .auth-container {
     background-color: #2c2c2c;
     color: white;
-    width: 600px;
-    padding: 50px;
-    border-radius: 12px;
-    align-items: center;
-    box-shadow: 0px 4px 15px rgba(0, 0, 0, 0.3);
+    width: 100%;
+    max-width: 525px;
+    padding: 25px;
+    /* padding-top: 23px; */
+    /* padding-bottom: 23px; */
+    border-radius: 20px;
 }
 
-/* หัวข้อ Log in / Register (ให้อยู่ชิดซ้าย) */
+.centered-form {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    background-color: rgba(44, 44, 44, 0.8);
+    /* ปรับความโปร่งใสให้เข้ากับ Particles */
+    z-index: 10;
+    /* ให้ form อยู่บน Particles */
+}
+
 .auth-title {
-    font-size: 28px;
-    margin-bottom: 25px;
+    font-size: 24px;
+    margin-bottom: 15px;
     text-align: center;
-    /* จัดชิดซ้าย */
 }
 
 .auth-subtitle {
-    font-size: 18px;
-    /* ปรับขนาดให้เหมาะสม */
+    font-size: 16px;
     font-weight: 400;
-    /* ทำให้ตัวอักษรไม่หนาเกินไป */
     color: #bbbbbb;
-    /* ใช้สีเทาอ่อนเพื่อให้ดูนุ่มนวล */
-    margin-bottom: 20px;
-    /* เพิ่มระยะห่างด้านล่าง */
+    margin-bottom: 15px;
     text-align: center;
-    /* จัดให้อยู่ตรงกลาง */
 }
 
-/* ฟอร์ม */
 .auth-form {
     display: flex;
     flex-direction: column;
 }
 
-/* Label (Email, Password) ให้อยู่ชิดซ้าย */
 .auth-form label {
     text-align: left;
-    font-size: 16px;
+    font-size: 14px;
     margin-bottom: 5px;
 }
 
-/* ช่องใส่ Email / Password */
 .auth-input {
     width: 100%;
-    padding: 14px;
-    margin-bottom: 12px;
+    padding: 10px;
+    margin-bottom: 10px;
     border: 1px solid white;
     border-radius: 6px;
     background: transparent;
     color: white;
-    font-size: 16px;
+    font-size: 14px;
 }
 
+.input-error {
+    border: 2px solid #ff4d4d !important;
+}
 
-/* ปุ่ม Continue */
 .auth-button {
     background-color: white;
     color: black;
-    padding: 14px;
+    padding: 10px;
     border: none;
     border-radius: 6px;
     cursor: pointer;
-    margin-top: 15px;
+    margin-top: 10px;
     font-size: 16px;
     font-weight: bold;
     width: 100%;
@@ -87,15 +106,12 @@
     background-color: #e6e6e6;
 }
 
-/* ข้อความ "Already have an account?" */
 .auth-text {
-    margin: 15px 0;
+    margin: 10px 0;
     font-size: 14px;
     text-align: center;
-    /* จัดชิดซ้าย */
 }
 
-/* ลิงก์ Login และ Sign Up มีเส้นใต้เมื่อ hover */
 .auth-link {
     color: white;
     font-weight: bold;
@@ -106,12 +122,11 @@
     text-decoration: underline;
 }
 
-/* เส้นคั่น OR */
 .auth-divider {
     display: flex;
     align-items: center;
     text-align: center;
-    margin: 20px 0;
+    margin: 15px 0;
     width: 100%;
 }
 
@@ -123,11 +138,11 @@
     margin: 0 10px;
 }
 
-/* ปุ่ม Google Sign In */
-.auth-google {
+.auth {
     background-color: white;
     color: black;
-    padding: 14px;
+    margin: 10px 0;
+    padding: 10px;
     border: none;
     border-radius: 6px;
     cursor: pointer;
@@ -138,20 +153,20 @@
     font-size: 16px;
 }
 
-.auth-google:hover {
+.auth:hover {
     background-color: #e6e6e6;
 }
 
-/* โลโก้ Google */
-.google-logo {
+.logo {
     width: 24px;
     margin-right: 10px;
 }
 
 .auth-error {
     color: #ff4d4d;
-    font-size: 14px;
+    font-size: 12px;
     margin-top: -8px;
     margin-bottom: 10px;
     text-align: left;
 }
+
