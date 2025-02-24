@@ -1,6 +1,6 @@
 services:
   postgres:
-    build: ./database
+    image: postgres
     environment:
       POSTGRES_DB: todo
       POSTGRES_USER: postgres
@@ -10,7 +10,7 @@ services:
     networks:
       - backend
     healthcheck:
-      test: [ "CMD-SHELL", "pg_isready -U postgres -d todo" ]
+      test: ["CMD-SHELL", "pg_isready -U postgres -d todo"]
       interval: 5s
       timeout: 5s
       retries: 5
@@ -26,7 +26,7 @@ services:
       postgres:
         condition: service_healthy
     env_file:
-      - .env.dev 
+      - .env.dev
     networks:
       - backend
   frontend:
@@ -34,9 +34,9 @@ services:
       context: ./frontend
       dockerfile: Dockerfile
     volumes:
-      - './frontend:/app'
+      - "./frontend:/app"
     ports:
-      - '8080:8080'
+      - "8080:8080"
     depends_on:
       - go-api
     env_file:
@@ -44,3 +44,4 @@ services:
 networks:
   backend:
     driver: bridge
+
