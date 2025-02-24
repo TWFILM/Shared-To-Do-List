@@ -2,7 +2,7 @@ package controllers
 
 import (
 	"context"
-	// "fmt"
+	"fmt"
 	"log"
 	"net/http"
 	"strconv"
@@ -98,7 +98,8 @@ func (db *DBController) GetAuthCallbackFunction(c *gin.Context) {
 	// fmt.Println("Authenticated User:", user)
 
 	// Redirect to frontend after successful login
-	c.Redirect(http.StatusFound, "http://localhost:8080/")
+	fmt.Println("IRON MANN")
+	c.Redirect(http.StatusFound, "http://localhost:8080")
 }
 
 
@@ -125,5 +126,5 @@ func (db *DBController) LogoutAuth(c *gin.Context) {
 	c.SetCookie("gothic_session", "", -1, "/", "localhost", false, true)
 
 	// Redirect to frontend
-	c.Redirect(http.StatusTemporaryRedirect, "http://localhost:8080/")
+	c.Redirect(http.StatusTemporaryRedirect, "http://localhost:8080/login")
 }

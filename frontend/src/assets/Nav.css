@@ -1,0 +1,9 @@
+.nav-item {
+    display: flex;
+    float: right;
+    /* border: red solid 1px; */
+}
+
+nav {
+    float: right;
+}

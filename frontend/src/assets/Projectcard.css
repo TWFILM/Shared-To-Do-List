@@ -1,0 +1,117 @@
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@200;300;400;500;600;700&display=swap');
+
+body {
+    font-family: 'Inter', sans-serif;
+}
+
+.project-card {
+    background-color: #252525;
+    color: white;
+    padding: 25px;
+    border-radius: 12px;
+    height: 90%;
+    width: 550px;
+    border: rgba(116, 116, 116, 0.5) solid 0.3px;
+    transition:  box-shadow 0.2s ease;
+    transition: border 0.3 ease;
+  }
+
+  .project-card:hover {
+    /* background-color: #292929; */
+    border: rgb(116, 116, 116, 0.8) solid 0.8px;
+    box-shadow: 0 0 10px rgba(23, 23, 23, 0.5);
+  }
+    
+  .project-header {
+    display: inline-block;
+    align-items: center;
+    font-size: 18px;
+    font-weight: 600;
+    padding-left: 5px;
+    /* padding-top: px; */
+    /* padding-right: 10px;     */
+    transition: background-color 0.2s ease-in-out, margin-left 0.2s ease-in-out; 
+  }
+
+
+  .create-button {
+    position: relative;
+    overflow: hidden;
+    background-color: transparent;
+    color: #ccc;
+    border: none;
+    cursor: pointer;
+    text-align: left;
+    width: 100%;
+    padding: 8px;
+    font-size: 14px;
+    border-radius: 6px;
+    transition: margin-left 0.3s ease-in-out, color 0.3s ease-in-out;
+    z-index: 1;
+  }
+  
+  .create-button::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: linear-gradient(to right, #ebeace, #78b2e2);
+    opacity: 0;
+    transition: opacity 0.3s ease-in-out;
+    z-index: -1;
+  }
+  
+  .create-button:hover {
+    margin-left: 5px;
+    color: black;
+  }
+  
+  .create-button:hover::before {
+    opacity: 1;
+  }
+  
+
+ 
+
+  
+  .project-list {
+    margin-top: 10px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+  
+  .project-item {
+    padding: 10px 12px;
+    border-radius: 6px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    background-color: #383838;
+    transition: background-color 0.2s ease;
+  }
+  
+  .project-item:hover {
+    background-color: #3f3f3f;
+  }
+  
+  .project-icon {
+    background-color: #7e7e7e;
+    border-radius: 6px;
+    padding: 6px;
+    font-size: 18px;
+  }
+  
+  .date-picker {
+    background-color: transparent;
+    border: none;
+    color: #bbb;
+    font-size: 13px;
+    cursor: pointer;
+    outline: none;
+    margin-left: 10px;
+  }
+  

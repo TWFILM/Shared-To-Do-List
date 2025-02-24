@@ -1,0 +1,46 @@
+import '../assets/Sidebar.css';
+import { Link } from 'react-router-dom';
+import menuicon from '../assets/menu.svg';
+import homeicon from '../assets/home.svg';
+import taskicon from '../assets/check.svg';
+import projicon from '../assets/book.svg';
+
+const Sidebar = ({ toggleSidebar, isSidebarOpen }) => {
+  return (
+    <div className={`sidebar ${isSidebarOpen ? 'visible' : 'hidden'}`}>
+      <div className="menu-header">
+        <h3>Menu</h3> 
+        <img 
+          src={menuicon} 
+          alt="Menu Icon" 
+          className="menu-icon" 
+          onClick={toggleSidebar} 
+        />
+      </div>
+      <div className="options">
+      <ul>
+        <li>
+          <Link to="/">
+            <img src={homeicon} alt="Home Icon" className="home-icon" />
+            Home
+          </Link>
+        </li>
+        <li>
+          <Link to="/task">
+            <img src={taskicon} alt="Task Icon" className="task-icon" />
+            Tasks
+          </Link>
+        </li>
+        <li>
+          <Link to="/project">
+            <img src={projicon} alt="Project Icon" className="proj-icon" />
+            Projects
+          </Link>
+        </li>
+      </ul>
+      </div>
+    </div>
+  );
+};
+
+export default Sidebar;

@@ -5,10 +5,20 @@ import Nav from "./components/Nav";
 import Home from "./pages/Home";
 import Register from "./pages/Register";
 import Login from "./pages/Login";
+import Sidebar from "./components/Sidebar";
+import Task from "./pages/Task";
+import App from "./pages/App";
+import Project from "./pages/Project";
+import menuicon from './assets/menu.svg';
 
 function Test() {
   const [email, setName] = useState("");
   const [username, setUser] = useState("");
+  const [isSidebarOpen, setIsSidebarOpen] = useState(false);
+  
+  const toggleSidebar = () => {
+    setIsSidebarOpen(!isSidebarOpen);
+  };
 
 
   const fetchUser = async () => {
@@ -34,11 +44,27 @@ function Test() {
   return (
     <Router>
       <Nav email={email} setName={setName}/>
+
+      <Sidebar toggleSidebar={toggleSidebar} isSidebarOpen={isSidebarOpen} />
+
+     
+            {!isSidebarOpen && (
+                <img
+                    src={menuicon}
+                    alt="Menu Icon"
+                    className="menu-icon toggle-icon"
+                    onClick={toggleSidebar}
+                />
+            )}
+
       <main className="form-signin">
         <Routes>
-          <Route path="/" element={<Home username={username} />} />
+          {/* <Route path="/" element={<Home username={username} />} /> */}
           <Route path="/login" element={<Login setName={setName} fetchUser={fetchUser}/>} />
           <Route path="/register" element={<Register />} />
+          <Route path="/" element={<App isSidebarOpen={isSidebarOpen} username={username}/>}/>
+          <Route path="/task" element={<Task isSidebarOpen={isSidebarOpen}/>}/>
+          <Route path="/project" element={<Project isSidebarOpen={isSidebarOpen}/>}/>
         </Routes>
       </main>
     </Router>

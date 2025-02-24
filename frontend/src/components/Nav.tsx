@@ -1,6 +1,7 @@
 import React from 'react';
 import {Link, useFetcher} from "react-router-dom";
 import "bootstrap/dist/css/bootstrap.min.css";
+import '../assets/Nav.css'
 
 const Nav = (props: { email: string, setName: (email: string) => void}) => {
     const logout = async () => {
@@ -18,7 +19,7 @@ const Nav = (props: { email: string, setName: (email: string) => void}) => {
 
     if (!email) {
         menu = (
-            <ul className="navbar-nav me-auto mb-2 mb-md-0">
+            <ul className="navbar-nav bg-transparent">
                 <li className="nav-item active">
                     <Link to="/login" className="nav-link">Login</Link>
                 </li>
@@ -29,7 +30,7 @@ const Nav = (props: { email: string, setName: (email: string) => void}) => {
         )
     } else if (email.length > 0){
         menu = (
-            <ul className="navbar-nav me-auto mb-2 mb-md-0">
+            <ul className="navbar-nav bg-transparent">
                 <li className="nav-item active">
                     <Link to="/login" className="nav-link" onClick={logout}>Logout</Link>
                 </li>
@@ -38,9 +39,9 @@ const Nav = (props: { email: string, setName: (email: string) => void}) => {
     }
 
     return (
-        <nav className="navbar navbar-expand-md navbar-dark bg-dark mb-4">
+        <nav className="navbar navbar-expand-md navbar-dark bg-dark mb-4 bg-transparent">
             <div className="container-fluid">
-                <Link to="/" className="navbar-brand">Home</Link>
+                {/* <Link to="/" className="navbar-brand">Home</Link> */}
                 <div>
                     {menu}
                 </div>

@@ -72,7 +72,7 @@ const Login = (props: { setName: (name: string) => void; fetchUser: () => void }
   };
 
   if (redirect) {
-    return <Navigate to="/" />;
+    return <Navigate to="/home" />;
   }
 
   return (
