@@ -5,9 +5,9 @@ import "time"
 type Projects struct {
 	ID          uint      `json:"id" gorm:"primaryKey"`
 	Name        string    `json:"name" gorm:"size:500;not null"`
-	Status      string    `json:"status" gorm:"type:enum('active', 'completed', 'archived');not null"`
+	Status      string    `json:"status" gorm:"type:varchar(10);not null"`
 	Description string    `json:"description" gorm:"type:text;not null"`
-	DueDateAt     time.Time  `json:"due_date" gorm:"column:due_date"`
+	DueDateAt  time.Time  `json:"due_date" gorm:"column:due_date"`
     CompletedAt *time.Time `json:"complete_date" gorm:"column:complete_date"`
 	CreatedAt   time.Time `json:"created_at" gorm:"autoCreateTime"`
 	UpdatedAt   time.Time `json:"updated_at" gorm:"autoUpdateTime"`

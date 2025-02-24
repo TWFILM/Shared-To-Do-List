@@ -3,15 +3,15 @@ package models
 import "time"
 
 type Tasks struct {
-	ID          uint   `gorm:"primaryKey"`
-	ProjectID   uint   `gorm:"not null"`
-	Name        string `gorm:"size:500;not null"`
-	Description string `gorm:"type:text;not null"`
-	Status      string `gorm:"type:enum('todo', 'in_progress', 'done');not null"`
-	DueDateAt   time.Time
-	CompletedAt *time.Time
-	CreatedAt   time.Time
-	UpdatedAt   *time.Time
+	ID          uint   	`json:"id" gorm:"primaryKey"`
+	ProjectID   *uint   	`json:"project_id" gorm:"default:null"`
+	Name        string  `json:"name" gorm:"size:500;not null"`
+	Description string  `json:"description" gorm:"type:text;"`
+	Status      string 	`json:"status" gorm:"type:varchar(10)"`	
+	DueDateAt     time.Time  `json:"due_date" gorm:"column:due_date"`
+    CompletedAt *time.Time `json:"complete_date" gorm:"column:complete_date"`
+	CreatedAt   time.Time `json:"created_at" gorm:"autoCreateTime"`
+	UpdatedAt   time.Time `json:"updated_at" gorm:"autoUpdateTime"`
 }
 
 type TaskUser struct {

@@ -12,4 +12,6 @@ func SetProjectRoutes(router *gin.RouterGroup, db *gorm.DB) {
 
 	router.GET("projects", ctrls.GetProject)  // GET
 	router.POST("projects", ctrls.CreateProject)  // POST
+	router.PATCH("projects", ctrls.UpdateProject	)  // PATCH
+	router.DELETE("projects/:id", ctrls.DeleteProject)  // DELETE
 }

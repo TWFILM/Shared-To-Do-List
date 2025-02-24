@@ -43,6 +43,27 @@ func (db *DBController) CreateProject(c *gin.Context) {
 	c.JSON(http.StatusCreated, gin.H{"results": project})
 }
 
+// PATCH
+func (db *DBController) UpdateProject(c *gin.Context) {
 
+	var projects models.Projects
+	err := c.ShouldBind(&projects)
 
+	result := db.Database.Updates(projects)
+
+	if result.Error != nil || err != nil {
+		c.JSON(http.StatusBadRequest, gin.H{"meassage": "Bad request."})
+	} else {
+		c.JSON(http.StatusOK, gin.H{"results": &projects})
+	}
+}
+
+// DELETE
+func (db *DBController) DeleteProject(c *gin.Context) {
+	id := c.Param("id")
+	var projects models.Projects
+	db.Database.Delete(&projects, id)
+
+	c.JSON(http.StatusOK, gin.H{"message": http.StatusOK})
+}
 
