@@ -21,6 +21,7 @@ function App({isSidebarOpen, username}) {
           <div className='cards-container'>
             <TaskCard />
             <Projectcard />
+            
           </div>
         </div>
       </div>

@@ -52,6 +52,7 @@ function Test() {
           alt="Menu Icon"
           className="menu-icon toggle-icon"
           onClick={toggleSidebar}
+          style={{ position: "absolute", top: "17px", left: "20px" }}
         />
       )}
 

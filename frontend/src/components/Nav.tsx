@@ -19,7 +19,7 @@ const Nav = (props: { email: string, setName: (email: string) => void}) => {
 
     if (!email) {
         menu = (
-            <ul className="navbar-nav bg-transparent">
+            <ul className="navbar-nav bg-transparent ms-auto">
                 <li className="nav-item active">
                     <Link to="/login" className="nav-link">Login</Link>
                 </li>
@@ -30,7 +30,7 @@ const Nav = (props: { email: string, setName: (email: string) => void}) => {
         )
     } else if (email.length > 0){
         menu = (
-            <ul className="navbar-nav bg-transparent">
+            <ul className="navbar-nav bg-transparent ms-auto">
                 <li className="nav-item active">
                     <Link to="/login" className="nav-link" onClick={logout}>Logout</Link>
                 </li>
@@ -42,7 +42,7 @@ const Nav = (props: { email: string, setName: (email: string) => void}) => {
         <nav className="navbar navbar-expand-md navbar-dark bg-dark mb-4 bg-transparent">
             <div className="container-fluid">
                 {/* <Link to="/" className="navbar-brand">Home</Link> */}
-                <div>
+                <div className="collapse navbar-collapse justify-content-end">
                     {menu}
                 </div>
             </div>

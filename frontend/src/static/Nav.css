@@ -1,9 +1,19 @@
 .nav-item {
     display: flex;
-    float: right;
+    justify-content: flex-end;
+    width: 100%;
     /* border: red solid 1px; */
 }
 
-nav {
-    float: right;
+.navbar-nav {
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    gap: 10px; /* Adds spacing between items */
+}
+
+/* Ensure the container respects flex positioning */
+.container-fluid {
+    display: flex;
+    align-items: center;
 }
