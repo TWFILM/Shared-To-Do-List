@@ -48,7 +48,7 @@ func main() {
 		log.Fatalf("Failed to connect to database: %s", err)
 	}
 	models.MigrateDB(db)
-	models.Seeds(db)
+	// models.Seeds(db)
 
 	// API routes
 	api := router.Group("/api")
