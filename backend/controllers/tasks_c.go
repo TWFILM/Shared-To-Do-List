@@ -4,11 +4,11 @@ import (
 	"net/http"
 	"strconv"
 
-	"example.com/golang-restfulapi/models"
+	"github.com/CSCMU66/24cs212g10/models"
 	"github.com/gin-gonic/gin"
 )
 
-// GET	
+// GET
 func (db *DBController) GetTask(c *gin.Context) {
 	projectID := c.Query("project_id")
 	status := c.Query("status")

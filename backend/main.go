@@ -11,9 +11,9 @@ import (
 	"gorm.io/driver/postgres"
 	"gorm.io/gorm"
 
-	"example.com/golang-restfulapi/auth"
-	"example.com/golang-restfulapi/models"
-	routers "example.com/golang-restfulapi/routers"
+	"github.com/CSCMU66/24cs212g10/auth"
+	"github.com/CSCMU66/24cs212g10/models"
+	routers "github.com/CSCMU66/24cs212g10/routers"
 )
 
 func SetupRoutes() *gin.Engine {
@@ -48,7 +48,7 @@ func main() {
 		log.Fatalf("Failed to connect to database: %s", err)
 	}
 	models.MigrateDB(db)
-	// models.Seeds(db)
+	models.Seeds(db)
 
 	// API routes
 	api := router.Group("/api")

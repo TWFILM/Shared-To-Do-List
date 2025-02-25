@@ -1,4 +1,4 @@
-module example.com/golang-restfulapi
+module github.com/CSCMU66/24cs212g10
 
 go 1.23.5
 

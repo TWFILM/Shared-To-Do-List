@@ -6,7 +6,7 @@ import (
 	"time"
 	// "fmt"
 
-	"example.com/golang-restfulapi/models"
+	"github.com/CSCMU66/24cs212g10/models"
 
 	"github.com/dgrijalva/jwt-go"
 	"github.com/gin-gonic/gin"
@@ -14,7 +14,6 @@ import (
 )
 
 const SecretKey = "secret"
-
 
 // Register user
 func (db *DBController) Register(c *gin.Context) {
@@ -36,7 +35,7 @@ func (db *DBController) Register(c *gin.Context) {
 	}
 
 	var existingUser models.User
-	if err := db.Database.Where("email = ?", data["email"]).First(&existingUser).Error; err == nil && 
+	if err := db.Database.Where("email = ?", data["email"]).First(&existingUser).Error; err == nil &&
 		existingUser.LoginMethod == "local" {
 		c.JSON(http.StatusConflict, gin.H{"error": "Email is already registered. Please log in instead."})
 		return
@@ -49,10 +48,10 @@ func (db *DBController) Register(c *gin.Context) {
 	}
 
 	user := models.User{
-		Username:	data["username"],
-		Email:    data["email"],
+		Username:    data["username"],
+		Email:       data["email"],
 		Password:    hashedPassword,
-		Avatar: "",
+		Avatar:      "",
 		LoginMethod: loginMethod,
 	}
 
@@ -63,7 +62,6 @@ func (db *DBController) Register(c *gin.Context) {
 
 	c.JSON(http.StatusOK, user)
 }
-
 
 // Login user
 func (db *DBController) Login(c *gin.Context) {
@@ -126,7 +124,7 @@ func (db *DBController) User(c *gin.Context) {
 		return
 	}
 
-	var user models.User	
+	var user models.User
 	if err := db.Database.Where("id = ?", claims.Issuer).First(&user).Error; err != nil {
 		c.JSON(http.StatusNotFound, gin.H{"error": "User not found"})
 		return
@@ -140,3 +138,4 @@ func (db *DBController) Logout(c *gin.Context) {
 	c.SetCookie("jwt", "", -1, "/", "", false, true)
 	c.JSON(http.StatusOK, gin.H{"message": "success"})
 }
+

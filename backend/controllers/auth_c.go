@@ -8,7 +8,7 @@ import (
 	"strconv"
 	"time"
 
-	"example.com/golang-restfulapi/models"
+	"github.com/CSCMU66/24cs212g10/models"
 	"github.com/dgrijalva/jwt-go"
 	"github.com/gin-gonic/gin"
 	"github.com/markbates/goth/gothic"
@@ -33,7 +33,7 @@ func (db *DBController) GetAuthCallbackFunction(c *gin.Context) {
 	var existingUser models.User
 	err = db.Database.Where("email = ?", user.Email).First(&existingUser).Error
 
-	if (err != nil) { // if there is an error quering user by email
+	if err != nil { // if there is an error quering user by email
 		if err == gorm.ErrRecordNotFound {
 			// User does not exist, create a new user
 			newUser := models.User{
@@ -102,7 +102,6 @@ func (db *DBController) GetAuthCallbackFunction(c *gin.Context) {
 	c.Redirect(http.StatusFound, "http://localhost:8080")
 }
 
-
 // Start OAuth Authentication Flow
 func (db *DBController) BeginAuthProviderCallback(c *gin.Context) {
 	provider := c.Param("provider")
@@ -110,7 +109,6 @@ func (db *DBController) BeginAuthProviderCallback(c *gin.Context) {
 	req := c.Request.WithContext(context.WithValue(c.Request.Context(), "provider", provider))
 	gothic.BeginAuthHandler(c.Writer, req)
 }
-
 
 // Logout the User
 func (db *DBController) LogoutAuth(c *gin.Context) {

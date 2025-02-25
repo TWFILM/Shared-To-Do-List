@@ -4,7 +4,7 @@ import (
 	"net/http"
 	// "time"
 
-	"example.com/golang-restfulapi/models"
+	"github.com/CSCMU66/24cs212g10/models"
 	"github.com/gin-gonic/gin"
 )
 
@@ -66,4 +66,3 @@ func (db *DBController) DeleteProject(c *gin.Context) {
 
 	c.JSON(http.StatusOK, gin.H{"message": http.StatusOK})
 }
-
