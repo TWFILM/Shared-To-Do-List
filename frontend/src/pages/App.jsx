@@ -17,14 +17,6 @@ function App({ isSidebarOpen, username }) {
           <h2>Good afternoon, {username}</h2>
         </div>
 
-<<<<<<< HEAD
-          {/* Buttons */}
-          <div className='cards-container'>
-            <TaskCard />
-            <Projectcard />
-            
-          </div>
-=======
         {/* Buttons */}
         <div className="cards-container">
           <TaskCard />
@@ -32,7 +24,6 @@ function App({ isSidebarOpen, username }) {
         </div>
         <div className="cards-container">
           <CalendarApp />
->>>>>>> 5f5a72b (update theme for calendar)
         </div>
       </div>
     </div>
