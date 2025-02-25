@@ -1,4 +1,5 @@
 import React, { useEffect, useState } from "react";
+import { viewMonthGrid } from "@schedule-x/calendar";
 import { useCalendarApp, ScheduleXCalendar } from "@schedule-x/react";
 import {
   createViewDay,
@@ -9,6 +10,7 @@ import {
 import { createEventsServicePlugin } from "@schedule-x/events-service";
 
 import "@schedule-x/theme-default/dist/index.css";
+import "../static/CalendarApp.css";
 
 function CalendarApp() {
   const eventsService = useState(() => createEventsServicePlugin())[0];
@@ -20,6 +22,13 @@ function CalendarApp() {
       createViewMonthGrid(),
       createViewMonthAgenda(),
     ],
+
+    // isDark: true,
+
+    defaultView: viewMonthGrid.name, // Set default view to month
+
+    // theme: "shadcn", // ✅ Apply Shadcn theme
+
     events: [
       {
         id: "1",
@@ -32,8 +41,7 @@ function CalendarApp() {
   });
 
   useEffect(() => {
-    // get all events
-    eventsService.getAll();
+    eventsService.getAll(); // ✅ Fetch all events
   }, []);
 
   return (
