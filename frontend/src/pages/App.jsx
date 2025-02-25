@@ -1,6 +1,6 @@
 import TaskCard from '../components/Taskcard';
 import Projectcard from '../components/Projectcard';
-import '../assets/App.css';
+import '../static/App.css';
 
 function App({isSidebarOpen, username}) {
 

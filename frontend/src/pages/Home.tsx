@@ -1,5 +1,5 @@
 import React, { useEffect } from 'react';
-import '../assets/Home.css';
+import '../static/Home.css';
 
 const Home = (props: { username: string }) => {
     useEffect(() => {

@@ -1,7 +1,7 @@
 import React, { SyntheticEvent, useState, useEffect } from "react";
 import { Navigate, Link } from "react-router-dom";
 import Particles from '../react-bits/Backgrounds/Particles/Particles';
-import "../assets/Auth.css";
+import "../static/Auth.css";
 import googleLogo from "../assets/google-logo.svg";
 import githubLogo from "../assets/github-logo.svg";
 

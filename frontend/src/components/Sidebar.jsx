@@ -1,4 +1,4 @@
-import '../assets/Sidebar.css';
+import '../static/Sidebar.css';
 import { Link } from 'react-router-dom';
 import menuicon from '../assets/menu.svg';
 import homeicon from '../assets/home.svg';

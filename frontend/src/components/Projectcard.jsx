@@ -1,5 +1,5 @@
 // import '../assets/Card.css';
-import '../assets/Projectcard.css';
+import '../static/Projectcard.css';
 
 const Projectcard = () => {
   const projects = ["t", "Greeting", "sdsdsd", "sdsd"];

@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import '../assets/Card.css';
-import '../assets/Taskcard.css';
+import '../static/Card.css';
+import '../static/Taskcard.css';
 
 const TaskCard = () => {
   const [tasks, setTasks] = useState([

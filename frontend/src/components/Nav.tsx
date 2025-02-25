@@ -1,7 +1,7 @@
 import React from 'react';
 import {Link, useFetcher} from "react-router-dom";
 import "bootstrap/dist/css/bootstrap.min.css";
-import '../assets/Nav.css'
+import '../static/Nav.css'
 
 const Nav = (props: { email: string, setName: (email: string) => void}) => {
     const logout = async () => {

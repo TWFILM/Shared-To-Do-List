@@ -1,4 +1,4 @@
-import '../assets/Task.css';
+import '../static/Task.css';
 function Task({ isSidebarOpen }) {
     return (
         <div className={`task-container ${isSidebarOpen ? 'sidebar-open' : 'sidebar-closed'}`}>
