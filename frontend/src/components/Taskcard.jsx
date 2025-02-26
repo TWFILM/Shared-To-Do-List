@@ -5,22 +5,37 @@ import '../static/Taskcard.css';
 
 const TaskCard = () => {
   const [tasks, setTasks] = useState([
-    { id: 1, text: "55544444444", completed: false, dueDate: null, project: null}
+    { id: 1, text: "55544444444", completed: false, dueDate: null, project: null},
+    { id: 2, text: "55544444444", completed: false, dueDate: null, project: null},
+    { id: 3, text: "55544444444", completed: false, dueDate: null, project: null},
+    { id: 4, text: "55544444444", completed: false, dueDate: null, project: null}
   ]);
 
   const [taskInput, setTaskInput] = useState('');
   const [taskDueDate, setTaskDueDate] = useState('');
-  const [taskProject, setTaskProject] = useState('project1');
+  const [taskProject, setTaskProject] = useState('');
   const [isAdding, setIsAdding] = useState(false);
   const [newlyAddedTaskId, setNewlyAddedTaskId] = useState(null);
+
+  
+ 
+  const completeTask = (taskId) => {
+    setTasks((prevTasks) =>
+        prevTasks.map(task =>
+            task.id === taskId ? { ...task, completed: !task.completed } : task
+        )
+    );
+
+ 
+    setTimeout(() => {
+        setTasks((prevTasks) => prevTasks.filter(task => task.id !== taskId));
+    }, 600); 
+  };
 
   const startAddingTask = () => {
     setIsAdding(true);
   };
 
-  const deleteTask = (taskId) => {
-    setTasks((prevTasks) => prevTasks.filter(task => task.id !== taskId));
-  };
 
   const addTask = () => {
     if (taskInput.trim() !== '') {
@@ -34,12 +49,13 @@ const TaskCard = () => {
       setTasks((prevTasks) => [newTask, ...prevTasks]);
       setTaskInput('');
       setTaskDueDate('');
-      setTaskProject('');
+      // setTaskProject('');
       setNewlyAddedTaskId(newTask.id);
     }
     setIsAdding(false);
   };
 
+  console.log(tasks);
   return (
     <div className="task-card">
       <div className="task-header">
@@ -60,11 +76,11 @@ const TaskCard = () => {
         {isAdding && (
           <li>
             <input
+              className="new-task"
               type="text"
               placeholder="Write a task name"
               value={taskInput}
               onChange={(e) => setTaskInput(e.target.value)}
-  
               onKeyDown={(e) => e.key === "Enter" && addTask()}
               autoFocus
             />
@@ -73,14 +89,14 @@ const TaskCard = () => {
               className="date-picker"
               type="date"
               value={taskDueDate}
-              onKeyDown={(e) => e.key === "Enter" && addTask()}
+              // onKeyDown={(e) => e.key === "Enter" && addTask()}
               onChange={(e) => setTaskDueDate(e.target.value)}
             />
 
             <select 
               name="project" id="projects"
               value = {taskProject}
-              onKeyDown={(e) => e.key === "Enter" && addTask()}
+              // onKeyDown={(e) => e.key === "Enter" && addTask()}
               onChange={(e) => setTaskProject(e.target.value)}
             >
               <option value="project1">project1</option>
@@ -97,12 +113,12 @@ const TaskCard = () => {
               animate={{ opacity: 1, x: 0 }}
               exit={{ opacity: 0, x: 50 }}
               transition={{ duration: 0.3 }}
-              className="task-item"
+              className={`task-item ${task.completed ? "task-completed" : ""}`}
             >
               <input
                 type="checkbox"
                 checked={task.completed}
-                onChange={() => deleteTask(task.id)}
+                onChange={() => completeTask(task.id)}
               />
               <span className="task-text">{task.text}</span>
               {task.project && <span className="task-project">{task.project}</span>}

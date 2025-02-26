@@ -7,6 +7,7 @@
   position: fixed;
   left: 0;
   top: 0;
+  z-index: 2;
   border-right: rgba(116, 116, 116, 0.5) solid 0.3px;
   transition: transform 0.3s ease-in-out, opacity 0.3s ease-in-out;
 }
@@ -75,12 +76,14 @@
 
 
 .sidebar-open {
-  margin-left: 250px;
+  margin-left: 100px;
   /* transition: margin-left 0.3s ease-in-out; */
 }
 
 .sidebar-closed {
   margin-left: 0;
 }
+
+
 
 
