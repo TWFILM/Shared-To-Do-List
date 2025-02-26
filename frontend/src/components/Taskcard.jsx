@@ -1,61 +1,104 @@
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import '../static/Card.css';
 import '../static/Taskcard.css';
 
 const TaskCard = () => {
-  const [tasks, setTasks] = useState([
-    { id: 1, text: "55544444444", completed: false, dueDate: null, project: null},
-    { id: 2, text: "55544444444", completed: false, dueDate: null, project: null},
-    { id: 3, text: "55544444444", completed: false, dueDate: null, project: null},
-    { id: 4, text: "55544444444", completed: false, dueDate: null, project: null}
-  ]);
-
+  const [tasks, setTasks] = useState([]);
   const [taskInput, setTaskInput] = useState('');
   const [taskDueDate, setTaskDueDate] = useState('');
   const [taskProject, setTaskProject] = useState('');
+  const [filterTaskStatus, setFilterTaskStatus] = useState('not_started');
   const [isAdding, setIsAdding] = useState(false);
   const [newlyAddedTaskId, setNewlyAddedTaskId] = useState(null);
-
   
- 
-  const completeTask = (taskId) => {
-    setTasks((prevTasks) =>
-        prevTasks.map(task =>
-            task.id === taskId ? { ...task, completed: !task.completed } : task
-        )
-    );
+  useEffect(() => {
+    fetchTasks();
+  }, [filterTaskStatus]);
 
- 
-    setTimeout(() => {
-        setTasks((prevTasks) => prevTasks.filter(task => task.id !== taskId));
-    }, 600); 
+  const fetchTasks = async () => {
+    try {
+      const response = await fetch("http://localhost:3000/api/tasks");
+      const data = await response.json();
+      console.log(data.results)
+      const filteredTasks = (data.results || []).filter(task => task.status === filterTaskStatus);
+      setTasks(filteredTasks || []);
+    } catch (error) {
+      console.error("Error fetching tasks:", error);
+    }
   };
 
-  const startAddingTask = () => {
-    setIsAdding(true);
+
+  const completeTask = async (taskId, currentStatus) => {
+    try {      
+      if (currentStatus === "completed") {
+        await fetch(`http://localhost:3000/api/tasks/${taskId}`, {
+          method: "DELETE",
+        });
+  
+        // setTasks((prevTasks) => prevTasks.filter((task) => task.id !== taskId));
+      } else {
+        const updatedTask = {
+          id: taskId,
+          status: "completed",
+        };
+  
+        await fetch(`http://localhost:3000/api/tasks`, {
+          method: "PATCH",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(updatedTask),
+        });
+  
+        // setTasks((prevTasks) =>
+        //   prevTasks.map((task) =>
+        //     task.id === taskId ? { ...task, status: "completed" } : task
+        //   )
+        // );
+      }
+
+      // setTimeout(() => {
+      //   setTasks((prevTasks) => prevTasks.filter((task) => task.id !== taskId));
+      // }, 400);
+      fetchTasks();
+    } catch (error) {
+      console.error("Error updating task:", error);
+    }
   };
 
-
-  const addTask = () => {
+  const addTask = async () => {
     if (taskInput.trim() !== '') {
       const newTask = {
-        id: tasks.length + 1,
-        text: taskInput,
-        completed: false,
-        dueDate: taskDueDate,
-        project: taskProject
+        name: taskInput,
+        description: "",
+        status: "not_started",
+        due_date: new Date(taskDueDate).toISOString(),
+        project_id: null,
       };
-      setTasks((prevTasks) => [newTask, ...prevTasks]);
-      setTaskInput('');
-      setTaskDueDate('');
-      // setTaskProject('');
-      setNewlyAddedTaskId(newTask.id);
+
+      try {
+        const response = await fetch("http://localhost:3000/api/tasks", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(newTask),
+        });
+
+        const data = await response.json();
+        setTasks((prevTasks) => [data.results, ...prevTasks]);
+
+        setTaskInput('');
+        setTaskDueDate('');
+        setNewlyAddedTaskId(data.results.id);
+      } catch (error) {
+        console.error("Error adding task:", error);
+      }
     }
     setIsAdding(false);
   };
 
-  console.log(tasks);
+  const upcoming = () => setFilterTaskStatus("not_started");
+  const overdue = () => setFilterTaskStatus("processing");
+  const completed = () => setFilterTaskStatus("completed");
+
   return (
     <div className="task-card">
       <div className="task-header">
@@ -63,45 +106,44 @@ const TaskCard = () => {
       </div>
 
       <div className="task-tabs">
-        <span>Upcoming</span>
-        <span>Overdue</span>
-        <span>Completed</span>
+        <span onClick={upcoming}>Upcoming</span>
+        <span onClick={overdue}>Overdue</span>
+        <span onClick={completed}>Completed</span>
       </div>
 
-      <div className="create-task" onClick={startAddingTask}>
+      <div className="create-task" onClick={() => setIsAdding(true)}>
         + Create task
       </div>
 
       <ul className="task-list">
         {isAdding && (
-          <li>
-            <input
-              className="new-task"
-              type="text"
-              placeholder="Write a task name"
-              value={taskInput}
-              onChange={(e) => setTaskInput(e.target.value)}
-              onKeyDown={(e) => e.key === "Enter" && addTask()}
-              autoFocus
-            />
-
+         <li>
+          <input
+            className="new-task"
+            type="text"
+            placeholder="Write a task name"
+            value={taskInput}
+            onChange={(e) => setTaskInput(e.target.value)}
+            onKeyDown={(e) => e.key === "Enter" && addTask()}
+            autoFocus
+          />
             <input
               className="date-picker"
               type="date"
               value={taskDueDate}
-              // onKeyDown={(e) => e.key === "Enter" && addTask()}
               onChange={(e) => setTaskDueDate(e.target.value)}
+              onKeyDown={(e) => e.key === "Enter" && addTask()}
             />
-
             <select 
-              name="project" id="projects"
-              value = {taskProject}
-              // onKeyDown={(e) => e.key === "Enter" && addTask()}
+              name="project"
+              id="projects"
+              value={taskProject}
               onChange={(e) => setTaskProject(e.target.value)}
+              onKeyDown={(e) => e.key === "Enter" && addTask()}
             >
-              <option value="project1">project1</option>
-              <option value="project2">project2</option>
-              <option value="project3">project3</option>
+              <option value="">Select Project</option>
+              <option value="1">Project 1</option>
+              <option value="2">Project 2</option>
             </select>
           </li>
         )}
@@ -109,20 +151,19 @@ const TaskCard = () => {
           {tasks.map((task) => (
             <motion.li
               key={task.id}
-              initial={task.id === newlyAddedTaskId ? { opacity: 0, x: -20 } : false}
+              initial={false} // Prevents initial animation
               animate={{ opacity: 1, x: 0 }}
               exit={{ opacity: 0, x: 50 }}
               transition={{ duration: 0.3 }}
-              className={`task-item ${task.completed ? "task-completed" : ""}`}
+              className={`task-item`}
             >
               <input
                 type="checkbox"
-                checked={task.completed}
-                onChange={() => completeTask(task.id)}
+                onChange={() => completeTask(task.id, task.status)}
               />
-              <span className="task-text">{task.text}</span>
-              {task.project && <span className="task-project">{task.project}</span>}
-              {task.dueDate && <span className="task-due-date">{task.dueDate}</span>}
+              <span className="task-text">{task.name}</span>
+              {task.project_id && <span className="task-project">Project {task.project_id}</span>}
+              {task.due_date && <span className="task-due-date">{task.due_date.split("T")[0]}</span>}
             </motion.li>
           ))}
         </AnimatePresence>
