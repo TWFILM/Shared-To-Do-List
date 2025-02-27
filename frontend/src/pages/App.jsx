@@ -30,7 +30,7 @@ function App({ isSidebarOpen, username, avatar }) {
         <div className="greeting">
           <p>{currentDate}</p>
           <div className="user-info">
-            {avatar && <img src={avatar} alt="User Avatar" className="user-avatar" referrerPolicy="no-referrer" crossOrigin="anonymous" />}
+            {avatar && <img src={avatar} alt="User Avatar" className="user-avatar" referrerPolicy="no-referrer"/>}
             <h2>{greeting}, {username}</h2>
           </div>
         </div>
