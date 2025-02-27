@@ -20,7 +20,7 @@ const TaskCard = () => {
     try {
       const response = await fetch("http://localhost:3000/api/tasks/user", {
         method: "GET",
-        credentials: "include", // ✅ Ensures cookies (JWT) are sent
+        credentials: "include",   
       });
       const data = await response.json();
       console.log(data.results);

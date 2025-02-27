@@ -1,4 +1,3 @@
-
 h1 {
     font-size: 150%;
     margin-bottom: 5px;
@@ -32,9 +31,6 @@ nav {
     border-radius: 10px;
     width: 100%;
     height: 500px;
-
-    /* width: 100vw; */
-    /* height: 100vh; */
     border: rgba(116, 116, 116, 0.5) solid 0.3px;
     transition:  box-shadow 0.2s ease;
     transition: border 0.3 ease;
@@ -142,6 +138,7 @@ nav {
     width: 100%;
     border-collapse: collapse;
     color: white;
+    margin-top: -12px;
 }
 
 .task-table th, .task-table td {
@@ -150,15 +147,36 @@ nav {
 }
 
 .task-table th {
-    border-bottom: 2px solid rgba(255, 255, 255, 0.3);
+    font-size: 120%;
+    font-weight: 500;
+    border-bottom: 0.3px solid rgba(255, 255, 255, 0.3);
+}
+
+.task-table th:nth-child(2), /* Due date */
+.task-table th:nth-child(3), /* Collaborators */
+.task-table th:nth-child(4)  /* Projects */ {
+    padding-left: 7%; /* Adjust the value as needed */
 }
 
 .task-table tr td:first-child {
     display: flex;
     align-items: center;
-    gap: 10px;
+    gap: 10px;   
 }
 
+.task-table td {
+    /* font-size: 90%; */
+}
+
+.task-table tbody tr:first-child td {
+    padding-top: 20px;
+}
+
+.task-table td:nth-child(2), /* Due date */
+.task-table td:nth-child(3), /* Collaborators */
+.task-table td:nth-child(4)  /* Projects */ {
+    padding-left: 7%; /* Adjust the value as needed */
+}
 
 .project-badge {
     padding: 3px 8px; 

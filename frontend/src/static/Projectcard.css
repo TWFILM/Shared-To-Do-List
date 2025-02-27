@@ -19,7 +19,7 @@ body {
 
   .project-card:hover {
     /* background-color: #292929; */
-    border: rgb(116, 116, 116, 0.8) solid 0.8px;
+    border: rgb(116, 116, 116, 0.8) solid 0.9px;
     box-shadow: 0 0 10px rgba(23, 23, 23, 0.5);
   }
     
