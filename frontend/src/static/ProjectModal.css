@@ -1,0 +1,15 @@
+.custom-modal .modal-content {
+    background-color: #323232;
+    color: white;
+    border-radius: 12px;
+  }
+  
+  .custom-modal .modal-header {
+    border-bottom: 1px solid rgba(164, 146, 146, 0.2);
+  }
+  
+  .custom-modal .modal-footer {
+    border-top: 1px solid rgba(255, 255, 255, 0.2);
+  }
+  
+  

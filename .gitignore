@@ -1,5 +1,5 @@
 # node package
-node_module
+node_modules
 
 # ความน่ารำคาญของ MAC
 .DS_Store

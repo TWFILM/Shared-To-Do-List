@@ -13,7 +13,7 @@ function Task({ isSidebarOpen }) {
     const [taskProject, setTaskProject] = useState('');
     const [taskCollaborator, setTaskCollaborator] = useState('');
     const [isAdding, setIsAdding] = useState(false);
-    const [newlyAddedTaskId, setNewlyAddedTaskId] = useState(null);
+    // const [newlyAddedTaskId, setNewlyAddedTaskId] = useState(null);
 
  
 
@@ -45,7 +45,7 @@ function Task({ isSidebarOpen }) {
           setTaskDueDate('');
           setTaskCollaborator('');
           // setTaskProject('');
-          setNewlyAddedTaskId(newTask.id);
+        //   setNewlyAddedTaskId(newTask.id);
         }
         setIsAdding(false);
     };
@@ -64,7 +64,7 @@ function Task({ isSidebarOpen }) {
                 <div className="bg-page">
                     <table className="task-table">
                         <thead>
-                            <tr>
+                            <tr className='topic'>
                                 <th>Task name</th>
                                 <th>Due date</th>
                                 <th>Collaborators</th>
