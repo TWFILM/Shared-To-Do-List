@@ -4,10 +4,9 @@ import (
 	"net/http"
 	"strconv"
 	"time"
-	// "fmt"
+	"fmt"
 
 	"github.com/CSCMU66/24cs212g10/models"
-
 	"github.com/dgrijalva/jwt-go"
 	"github.com/gin-gonic/gin"
 	"golang.org/x/crypto/bcrypt"
@@ -47,11 +46,14 @@ func (db *DBController) Register(c *gin.Context) {
 		return
 	}
 
+	avatarURL := GenerateAvatarURL(data["email"], data["username"])
+	fmt.Println("Avatar:", avatarURL)
+
 	user := models.User{
 		Username:    data["username"],
 		Email:       data["email"],
 		Password:    hashedPassword,
-		Avatar:      "",
+		Avatar:      avatarURL,
 		LoginMethod: loginMethod,
 	}
 
@@ -130,6 +132,10 @@ func (db *DBController) User(c *gin.Context) {
 		return
 	}
 
+	if user.Avatar == "" {
+		user.Avatar = GenerateAvatarURL(user.Email, user.Username)
+	}
+
 	c.JSON(http.StatusOK, user)
 }
 
@@ -151,3 +157,49 @@ func (db *DBController) GetAllUsers(c *gin.Context) {
 	c.JSON(http.StatusOK, users)
 }
 
+// GenerateAvatarURL สร้าง URL Avatar อัตโนมัติจากอีเมลและชื่อ
+func GenerateAvatarURL(email, name string) string {
+	fmt.Println("Generating Avatar for:", email, name) // ✅ Debug
+	bgcolor := "333333"  // สีเข้ม
+	fgcolor := "ffffff"  // สีขาว
+
+	fname := string(name[0])
+	lname := ""
+	nameParts := SplitName(name)
+	if len(nameParts) > 1 {
+		lname = string(nameParts[1][0])
+	}
+
+	avatarUrl := fmt.Sprintf("https://ui-avatars.com/api/?name=%s+%s&background=%s&color=%s",
+		fname, lname, bgcolor, fgcolor)
+
+	fmt.Println("Generated Avatar URL:", avatarUrl) // ✅ Debug
+	return avatarUrl
+}
+
+func SplitName(name string) []string {
+	var parts []string
+	for _, word := range SplitWords(name) {
+		parts = append(parts, word)
+	}
+	return parts
+}
+
+func SplitWords(s string) []string {
+	var words []string
+	word := ""
+	for _, r := range s {
+		if r == ' ' {
+			if word != "" {
+				words = append(words, word)
+				word = ""
+			}
+		} else {
+			word += string(r)
+		}
+	}
+	if word != "" {
+		words = append(words, word)
+	}
+	return words
+}

@@ -4,7 +4,7 @@ import Projectcard from "../components/Projectcard";
 import "../static/App.css";
 import CalendarApp from "../components/CalendarApp";
 
-function App({ isSidebarOpen, username }) {
+function App({ isSidebarOpen, username, avatar }) {
   const [currentDate, setCurrentDate] = useState("");
   const [greeting, setGreeting] = useState("");
 
@@ -29,7 +29,10 @@ function App({ isSidebarOpen, username }) {
         {/* greeting */}
         <div className="greeting">
           <p>{currentDate}</p>
-          <h2>{greeting}, {username}</h2>
+          <div className="user-info">
+            {avatar && <img src={avatar} alt="User Avatar" className="user-avatar" />}
+            <h2>{greeting}, {username}</h2>
+          </div>
         </div>
 
         {/* Buttons */}

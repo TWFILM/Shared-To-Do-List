@@ -15,6 +15,7 @@ import CalendarApp from "./components/CalendarApp";
 function Test() {
   const [email, setName] = useState("");
   const [username, setUser] = useState("");
+  const [avatar, setAvatar] = useState("");
   const [isSidebarOpen, setIsSidebarOpen] = useState(false);
 
   const toggleSidebar = () => {
@@ -31,6 +32,8 @@ function Test() {
       const content = await response.json();
       setUser(content.username);
       setName(content.email);
+      setAvatar(content.avatar);
+      console.log("Avatar URL:", content.avatar);
     } catch (error) {
       console.error("Error fetching user:", error);
     }
@@ -66,7 +69,7 @@ function Test() {
           <Route path="/register" element={<Register />} />
           <Route
             path="/"
-            element={<App isSidebarOpen={isSidebarOpen} username={username} />}
+            element={<App isSidebarOpen={isSidebarOpen} username={username} avatar={avatar} />}
           />
           <Route
             path="/task"
