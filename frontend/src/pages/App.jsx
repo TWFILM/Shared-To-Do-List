@@ -1,20 +1,35 @@
+import { useState, useEffect } from "react";
 import TaskCard from "../components/Taskcard";
 import Projectcard from "../components/Projectcard";
 import "../static/App.css";
 import CalendarApp from "../components/CalendarApp";
 
 function App({ isSidebarOpen, username }) {
+  const [currentDate, setCurrentDate] = useState("");
+  const [greeting, setGreeting] = useState("");
+
+  useEffect(() => {
+    const now = new Date();
+    const options = { weekday: "long", month: "long", day: "numeric" };
+    setCurrentDate(now.toLocaleDateString("en-US", options));
+
+    const hours = now.getHours();
+    if (hours < 12) {
+      setGreeting("Good morning");
+    } else if (hours < 18) {
+      setGreeting("Good afternoon");
+    } else {
+      setGreeting("Good evening");
+    }
+  }, []);
+
   return (
     <div className="app-container">
-      {/* Sidebar Component - Always Present */}
-      {/* <Sidebar toggleSidebar={toggleSidebar} isSidebarOpen={isSidebarOpen} /> */}
-      <div
-        className={`main-content ${isSidebarOpen ? "sidebar-open" : "sidebar-closed"}`}
-      >
+      <div className={`main-content ${isSidebarOpen ? "sidebar-open" : "sidebar-closed"}`}>
         {/* greeting */}
         <div className="greeting">
-          <p>Wednesday, January 22</p>
-          <h2>Good afternoon, {username}</h2>
+          <p>{currentDate}</p>
+          <h2>{greeting}, {username}</h2>
         </div>
 
         {/* Buttons */}
