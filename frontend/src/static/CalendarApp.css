@@ -1,42 +1,64 @@
-/* :root { */
-/*   --sx-color-primary: #6750a4; */
-/*   --sx-color-on-primary: #fff; */
-/*   --sx-color-primary-container: #eaddff; */
-/*   --sx-color-on-primary-container: #21005e; */
-/*   --sx-color-secondary: #625b71; */
-/*   --sx-color-on-secondary: #fff; */
-/*   --sx-color-secondary-container: #e8def8; */
-/*   --sx-color-on-secondary-container: #1e192b; */
-/*   --sx-color-tertiary: #7d5260; */
-/*   --sx-color-on-tertiary: #fff; */
-/*   --sx-color-tertiary-container: #ffd8e4; */
-/*   --sx-color-on-tertiary-container: #370b1e; */
-/*   --sx-color-surface: #fef7ff; */
-/*   --sx-color-surface-dim: #ded8e1; */
-/*   --sx-color-surface-bright: #fef7ff; */
-/*   --sx-color-on-surface: #1c1b1f; */
-/*   --sx-color-surface-container: #f3edf7; */
-/*   --sx-color-surface-container-low: #f7f2fa; */
-/*   --sx-color-surface-container-high: #ece6f0; */
-/*   --sx-color-background: #000; */
-/*   --sx-color-on-background: #1c1b1f; */
-/*   --sx-color-outline: #79747e; */
-/*   --sx-color-outline-variant: #c4c7c5; */
-/*   --sx-color-shadow: #000; */
-/*   --sx-color-surface-tint: #6750a4; */
-/*   --sx-color-neutral: var(--sx-color-outline); */
-/*   --sx-color-neutral-variant: var(--sx-color-outline-variant); */
-/**/
-/*   --sx-internal-color-gray-ripple-background: #e0e0e0; */
-/*   --sx-internal-color-light-gray: #fafafa; */
-/*   --sx-internal-color-text: #000; */
-/* } */
+.calendar-container {
+  text-align: center;
+  padding: 10px;
+}
 
-:root {
-  --sx-color-primary: #ff5733; /* Change primary color */
-  --sx-color-on-primary: #ffffff;
-  --sx-color-background: #1e1e1e; /* Dark mode background */
-  --sx-color-on-background: #ffffff;
-  --sx-color-event-background: #007bff; /* Event color */
-  --sx-color-event-text: #ffffff;
+.add-event-button {
+  background-color: #252525;
+  color: white;
+  padding: 10px 15px;
+  border: 0.3px solid #74747480;
+  border-radius: 5px;
+  cursor: pointer;
+  margin-bottom: 10px;
+}
+
+.add-event-button:hover {
+  background-color: #0056b3;
+}
+
+.modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.5);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.modal-content {
+  background: #252525;
+  padding: 20px;
+  border-radius: 10px;
+  width: 300px;
+  text-align: center;
+  color: white;
+}
+
+.modal-content input {
+  display: block;
+  width: 100%;
+  margin: 10px 0;
+  padding: 8px;
+}
+
+.modal-buttons {
+  display: flex;
+  justify-content: space-between;
+}
+
+.modal-buttons button {
+  background-color: #28a745;
+  color: white;
+  border: none;
+  padding: 8px 15px;
+  border-radius: 5px;
+  cursor: pointer;
+}
+
+.modal-buttons button:last-child {
+  background-color: #dc3545;
 }
