@@ -14,5 +14,6 @@ func SetUserRoutes(router *gin.RouterGroup, db *gorm.DB) {
 	router.POST("login", ctrls.Login)       // POST
 	router.POST("register", ctrls.Register) // POST
 	router.POST("logout", ctrls.Logout)     // POST
+	router.GET("users", ctrls.GetAllUsers)
 }
 

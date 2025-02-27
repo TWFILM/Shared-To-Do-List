@@ -14,6 +14,7 @@ import (
 	"github.com/CSCMU66/24cs212g10/auth"
 	"github.com/CSCMU66/24cs212g10/models"
 	routers "github.com/CSCMU66/24cs212g10/routers"
+	middleware "github.com/CSCMU66/24cs212g10/middleware"
 )
 
 func SetupRoutes() *gin.Engine {
@@ -56,6 +57,7 @@ func main() {
 	routers.SetTaskRoutes(api, db)
 	routers.SetUserRoutes(api, db)
 	routers.SetAuthRoutes(api, db)
+	middleware.SetMiddleWareRoutes(api, db)
 
 	router.Run(":3000")
 }

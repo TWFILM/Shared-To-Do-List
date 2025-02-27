@@ -34,21 +34,40 @@ func (db *DBController) GetTask(c *gin.Context) {
 	c.JSON(http.StatusOK, gin.H{"results": tasks})
 }
 
-// POST
+// POST: Create Task and Assign to Current User
 func (db *DBController) CreateTask(c *gin.Context) {
 	var task models.Tasks
-	if err := c.ShouldBind(&task); err != nil {
+	if err := c.ShouldBindJSON(&task); err != nil {
 		c.JSON(http.StatusBadRequest, gin.H{"message": "Invalid request body."})
 		return
 	}
 
+	// Extract user ID from JWT token or session
+	userID, exists := c.Get("user_id") // Assuming user_id is set in middleware
+	if !exists {
+		c.JSON(http.StatusUnauthorized, gin.H{"message": "Unauthorized"})
+		return
+	}
+
+	// Create the task
 	if err := db.Database.Create(&task).Error; err != nil {
 		c.JSON(http.StatusInternalServerError, gin.H{"message": "Failed to create task."})
 		return
 	}
 
-	c.JSON(http.StatusCreated, gin.H{"results": task})
+	// Assign the task to the current user
+	taskUser := models.TaskUser{
+		UserID: uint(userID.(int)), // Convert interface{} to uint
+		TaskID: task.ID,
+	}
+	if err := db.Database.Create(&taskUser).Error; err != nil {
+		c.JSON(http.StatusInternalServerError, gin.H{"message": "Task created, but failed to assign user."})
+		return
+	}
+
+	c.JSON(http.StatusCreated, gin.H{"results": task, "assigned_to": taskUser})
 }
+
 
 // PATCH
 func (db *DBController) UpdateTask(c *gin.Context) {

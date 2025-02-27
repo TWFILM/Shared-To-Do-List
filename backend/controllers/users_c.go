@@ -96,7 +96,7 @@ func (db *DBController) Login(c *gin.Context) {
 	}
 
 	// Set token as a cookie
-	c.SetCookie("jwt", token, 86400, "/", "", false, true)
+	c.SetCookie("jwt", token, 86400, "/", "localhost:8080", false, true)
 
 	c.JSON(http.StatusOK, gin.H{"message": "success"})
 }
@@ -137,5 +137,17 @@ func (db *DBController) User(c *gin.Context) {
 func (db *DBController) Logout(c *gin.Context) {
 	c.SetCookie("jwt", "", -1, "/", "", false, true)
 	c.JSON(http.StatusOK, gin.H{"message": "success"})
+}
+
+// get all user
+func (db *DBController) GetAllUsers(c *gin.Context) {
+	var users []models.User
+
+	if err := db.Database.Find(&users).Error; err != nil {
+		c.JSON(http.StatusInternalServerError, gin.H{"error": "Could not fetch users"})
+		return
+	}
+
+	c.JSON(http.StatusOK, users)
 }
 

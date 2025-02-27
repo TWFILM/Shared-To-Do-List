@@ -18,11 +18,11 @@ type Tasks struct {
 }
 
 type TaskUser struct {
-	ID        uint `gorm:"primaryKey"`
-	UserID    uint `gorm:"not null"`
-	TaskID    uint `gorm:"not null"`
-	CreatedAt time.Time
-	UpdatedAt *time.Time
+	ID        uint       `json:"id" gorm:"primaryKey"`
+	UserID    uint       `json:"user_id" gorm:"not null"`
+	TaskID    uint 		 `json:"task_id" gorm:"not null"`
+	CreatedAt time.Time  `json:"created_at" gorm:"autoCreateTime"`
+	UpdatedAt time.Time  `json:"updated_at" gorm:"autoUpdateTime"`
 }
 
 type taskStatus string

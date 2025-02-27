@@ -4,14 +4,14 @@
     padding: 25px;
     border-radius: 10px;
     width: 550px;
-    border: rgba(116, 116, 116, 0.5) solid 0.3px;
+    border: #74747480 solid 0.3px;
     transition:  box-shadow 0.2s ease;
     transition: border 0.3 ease;
     /* box-shadow: 0 4px 8px rgba(0, 0, 0, 0.3); */
   }
 
   .task-card:hover {
-    border: rgb(116, 116, 116, 0.8) solid 0.8px;
+    border: rgba(116, 116, 116, 0.8) solid 0.8px;
     box-shadow: 0 0 10px rgba(23, 23, 23, 0.5);
   }
 
