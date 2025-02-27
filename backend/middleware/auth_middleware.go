@@ -52,7 +52,7 @@ func AuthMiddleware() gin.HandlerFunc {
 func SetMiddleWareRoutes(router *gin.RouterGroup, db *gorm.DB) {
 	ctrls := controllers.DBController{Database: db}
 
-	router.POST("/tasks", AuthMiddleware(), ctrls.CreateTask)
+	router.POST("/middleware_tasks", AuthMiddleware(), ctrls.CreateTask)
 }
 
 
