@@ -17,21 +17,21 @@ type Projects struct {
 }
 
 type ProjectRole struct {
-	ID        uint   `gorm:"primaryKey"`
-	ProjectID uint   `gorm:"not null"`
-	Name      string `gorm:"size:500;not null"`
-	IsAdmin   bool   `gorm:"not null"`
-	CreatedBy time.Time
-	UpdatedBy *time.Time
+	ID        uint       `json:"id" gorm:"primaryKey"`
+	ProjectID uint 	     `json:"project_id" gorm:"not null"`
+	Name      string     `json:"name" gorm:"size:500;not null"`
+	IsAdmin   bool   	 `json:"is_admin" gorm:"not null"`
+	CreatedAt time.Time  `json:"created_at" gorm:"autoCreateTime"`
+	UpdatedAt time.Time  `json:"updated_at" gorm:"autoUpdateTime"`
 }
 
 type ProjectUser struct {
-	ID        uint `gorm:"primaryKey"`
-	UserID    uint `gorm:"not null"`
-	ProjectID uint `gorm:"not null"`
-	RoleID    uint `gorm:"not null"`
-	CreatedAt time.Time
-	UpdatedAt *time.Time
+	ID        uint       `json:"id" gorm:"primaryKey"`
+	UserID    uint       `json:"user_id" gorm:"not null"`
+	ProjectID uint 		 `json:"project_id" gorm:"not null"`
+	RoleID    uint 		 `json:"role_id" gorm:"not null"`
+	CreatedAt time.Time  `json:"created_at" gorm:"autoCreateTime"`
+	UpdatedAt time.Time  `json:"updated_at" gorm:"autoUpdateTime"`	
 }
 
 type projectStatus string
