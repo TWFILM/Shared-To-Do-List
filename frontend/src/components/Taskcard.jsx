@@ -18,9 +18,12 @@ const TaskCard = () => {
 
   const fetchTasks = async () => {
     try {
-      const response = await fetch("http://localhost:3000/api/tasks");
+      const response = await fetch("http://localhost:3000/api/tasks/user", {
+        method: "GET",
+        credentials: "include", // ✅ Ensures cookies (JWT) are sent
+      });
       const data = await response.json();
-      console.log(data.results)
+      console.log(data.results);
       const filteredTasks = (data.results || []).filter(task => task.status === filterTaskStatus);
       setTasks(filteredTasks || []);
     } catch (error) {
@@ -34,6 +37,7 @@ const TaskCard = () => {
       if (currentStatus === "completed") {
         await fetch(`http://localhost:3000/api/tasks/${taskId}`, {
           method: "DELETE",
+          credentials: "include",
         });
   
         // setTasks((prevTasks) => prevTasks.filter((task) => task.id !== taskId));
@@ -47,6 +51,7 @@ const TaskCard = () => {
           method: "PATCH",
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify(updatedTask),
+          credentials: "include",
         });
   
         // setTasks((prevTasks) =>
@@ -79,8 +84,15 @@ const TaskCard = () => {
         const response = await fetch("http://localhost:3000/api/tasks", {
           method: "POST",
           headers: { "Content-Type": "application/json" },
+          credentials: "include",
           body: JSON.stringify(newTask),
         });
+
+        if (response.status === 401) {
+          alert("Please log in before creating task."); 
+          window.location.href = "/login";
+          return;
+        }
 
         const data = await response.json();
         setTasks((prevTasks) => [data.results, ...prevTasks]);

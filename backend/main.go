@@ -54,7 +54,7 @@ func main() {
 	// API routes
 	api := router.Group("/api")
 	routers.SetProjectRoutes(api, db)
-	routers.SetTaskRoutes(api, db)
+	// routers.SetTaskRoutes(api, db)
 	routers.SetUserRoutes(api, db)
 	routers.SetAuthRoutes(api, db)
 	middleware.SetMiddleWareRoutes(api, db)

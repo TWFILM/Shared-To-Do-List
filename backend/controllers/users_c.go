@@ -96,7 +96,7 @@ func (db *DBController) Login(c *gin.Context) {
 	}
 
 	// Set token as a cookie
-	c.SetCookie("jwt", token, 86400, "/", "localhost:8080", false, true)
+	c.SetCookie("jwt", token, 86400, "/", "", false, true)
 
 	c.JSON(http.StatusOK, gin.H{"message": "success"})
 }

@@ -34,6 +34,30 @@ func (db *DBController) GetTask(c *gin.Context) {
 	c.JSON(http.StatusOK, gin.H{"results": tasks})
 }
 
+// GET: Get tasks assigned to the current user
+func (db *DBController) GetUserTasks(c *gin.Context) {
+	// Extract user ID from JWT token (middleware sets "user_id")
+	userID, exists := c.Get("user_id")
+	if !exists {
+		c.JSON(http.StatusUnauthorized, gin.H{"message": "Unauthorized"})
+		return
+	}
+
+	// Query tasks assigned to the current user using TaskUser table
+	var tasks []models.Tasks
+	err := db.Database.Joins("JOIN task_users ON tasks.id = task_users.task_id").
+		Where("task_users.user_id = ?", userID).
+		Find(&tasks).Error
+
+	if err != nil {
+		c.JSON(http.StatusInternalServerError, gin.H{"message": "Failed to fetch user tasks."})
+		return
+	}
+
+	c.JSON(http.StatusOK, gin.H{"results": tasks})
+}
+
+
 // POST: Create Task and Assign to Current User
 func (db *DBController) CreateTask(c *gin.Context) {
 	var task models.Tasks
@@ -97,3 +121,4 @@ func (db *DBController) DeleteTask(c *gin.Context) {
 
 	c.JSON(http.StatusOK, gin.H{"message": "Task deleted successfully."})
 }
+
