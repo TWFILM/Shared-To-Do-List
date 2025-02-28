@@ -18,6 +18,8 @@ function CalendarApp() {
   const eventModal = createEventModalPlugin();
 
   const calendar = useCalendarApp({
+    // isDark: true,
+
     views: [
       createViewDay(),
       createViewWeek(),

@@ -34,6 +34,7 @@
   --sx-color-surface-tint: #6750a4;
   --sx-color-neutral: var(--sx-color-outline);
   --sx-color-neutral-variant: var(--sx-color-outline-variant);
+  --sx-border: #74747480 solid 0.3px;
 
   --sx-internal-color-gray-ripple-background: #e0e0e0;
   --sx-internal-color-light-gray: #fafafa;
