@@ -11,15 +11,50 @@ import {
 import { createEventsServicePlugin } from "@schedule-x/events-service";
 
 import "@schedule-x/theme-default/dist/index.css";
-// import "../static/CalendarApp.css";
 
-function CalendarApp() {
+// Define TypeScript interfaces for your existing models
+interface Todo {
+  id: number;
+  name: string;
+  status: string;
+  description: string;
+  created_at: string;
+  updated_at?: string | null;
+}
+
+interface Project {
+  id: number;
+  name: string;
+  status: string;
+  description: string;
+  due_date: string;
+  created_at: string;
+  completed_at?: string | null;
+}
+
+interface Task {
+  id: number;
+  name: string;
+  description: string;
+  status: string;
+  due_date: string;
+  created_at: string;
+  completed_at?: string | null;
+}
+
+// Define the structure expected by the calendar
+interface CalendarEvent {
+  id: string;
+  title: string;
+  start: string;
+  end: string;
+}
+
+const CalendarApp: React.FC = () => {
   const eventsService = useState(() => createEventsServicePlugin())[0];
   const eventModal = createEventModalPlugin();
 
   const calendar = useCalendarApp({
-    // isDark: true,
-
     views: [
       createViewDay(),
       createViewWeek(),
@@ -27,51 +62,67 @@ function CalendarApp() {
       createViewMonthAgenda(),
     ],
 
-    defaultView: viewMonthGrid.name, // Default view to month
-
-    plugins: [eventsService, eventModal], // Attach the event modal plugin
-    // plugins: [eventsService], // Attach the event modal plugin
-
-    events: [
-      {
-        id: "1",
-        title: "Project Meeting",
-        start: "2025-02-26",
-        end: "2025-02-26",
-      },
-      {
-        id: "1",
-        title: "Project Meeting",
-        start: "2025-02-26",
-        end: "2025-02-26",
-      },
-      {
-        id: "2",
-        title: "Code Review",
-        start: "2025-02-28",
-        end: "2025-02-28",
-      },
-    ],
-
-    // onEventClick: (event) => {
-    //   eventModal.open(event); // Open modal on event click
-    // },
-
-    // onCreateEvent: (eventData) => {
-    //   const newEvent = {
-    //     id: Math.random().toString(), // Unique ID
-    //     title: eventData.title,
-    //     start: eventData.start,
-    //     end: eventData.end,
-    //   };
-    //
-    //   eventsService.add(newEvent); // Save event to the service
-    //   eventModal.close(); // Close modal after saving
-    // },
+    defaultView: viewMonthGrid.name,
+    plugins: [eventsService, eventModal],
   });
+  console.log(calendar.events.getAll());
 
   useEffect(() => {
-    eventsService.getAll();
+    const fetchEvents = async () => {
+      try {
+        const resTodo = await fetch("http://localhost:3000/api/tasks", {
+          method: "GET",
+          credentials: "include",
+        });
+
+        const resTask = await fetch("http://localhost:3000/api/tasks", {
+          method: "GET",
+          credentials: "include",
+        });
+
+        const resProject = await fetch("http://localhost:3000/api/projects", {
+          method: "GET",
+          credentials: "include",
+        });
+
+        console.log(resTodo);
+        const dataTodo = (await resTodo.json()).results as Todo[];
+        const dataTask = (await resTask.json()).results as Task[];
+        const dataProject = (await resProject.json()).results as Project[];
+
+        console.log("Mapped Events:", [dataTodo, dataTask, dataProject]); // Log events before setting state
+        // Convert database models into calendar-compatible events
+        const todos: CalendarEvent[] = dataTodo.map((todo) => ({
+          id: `todo-${todo.id}`,
+          title: `📌 Todo: ${todo.name}`,
+          start: todo.created_at,
+          end: todo.updated_at || todo.created_at,
+        }));
+
+        const tasks: CalendarEvent[] = dataTask.map((task) => ({
+          id: `task-${task.id}`,
+          title: `📝 Task: ${task.name}`,
+          start: task.created_at,
+          end: task.due_date || task.created_at,
+        }));
+
+        const projects: CalendarEvent[] = dataProject.map((project) => ({
+          id: `project-${project.id}`,
+          title: `📂 Project: ${project.name}`,
+          start: project.created_at,
+          end: project.due_date || project.created_at, // Ensure an end date exists
+        }));
+
+        // for checking
+        // console.log("Mapped Events:", [...todos, ...projects, ...tasks]); // Log events before setting state
+
+        calendar.events.set([...todos, ...projects, ...tasks]);
+      } catch (error) {
+        console.error("Error fetching events:", error);
+      }
+    };
+
+    fetchEvents();
   }, []);
 
   return (
@@ -79,6 +130,6 @@ function CalendarApp() {
       <ScheduleXCalendar calendarApp={calendar} />
     </div>
   );
-}
+};
 
 export default CalendarApp;
