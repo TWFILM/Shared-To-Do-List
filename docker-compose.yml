@@ -37,6 +37,8 @@ services:
       - "./frontend:/app"
     ports:
       - "8080:8080"
+    networks:
+      - backend
     depends_on:
       - go-api
     env_file:
@@ -44,4 +46,3 @@ services:
 networks:
   backend:
     driver: bridge
-
