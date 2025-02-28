@@ -69,15 +69,21 @@ function Test() {
           />
           <Route path="/register" element={<Register />} />
           <Route
-            path="/"
-            element={<App isSidebarOpen={isSidebarOpen} username={username} avatar={avatar} />}
+            path="/home"
+            element={
+              <App
+                isSidebarOpen={isSidebarOpen}
+                username={username}
+                avatar={avatar}
+              />
+            }
           />
           <Route
-            path="/task"
+            path="/tasks"
             element={<Task isSidebarOpen={isSidebarOpen} />}
           />
           <Route
-            path="/project"
+            path="/projects"
             element={<Project isSidebarOpen={isSidebarOpen} />}
           />
           <Route path="/calendar" element={<CalendarApp />} />
