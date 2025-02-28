@@ -1,10 +1,14 @@
 import '../static/Project.css';
+import { Link } from "react-router-dom";
 import { useState } from 'react';
 import ProjectModal from '../components/ProjectModal';
 
 function Project({ isSidebarOpen }) {
     const [modalShow, setModalShow] = useState(false);
-    const [projects, setProjects] = useState([]);
+    const [projects, setProjects] = useState([
+        { id: 1, name: "Website Redesign", icon: "🌐" },
+        { id: 2, name: "Marketing Campaign", icon: "📢" },
+    ]);
 
     const addProject = (newProject) => {
         const newProjectinfo = { id: projects.length + 1, ...newProject };
@@ -20,19 +24,25 @@ function Project({ isSidebarOpen }) {
                 
                 <div className="project-bg">
                     <div className="card-container">
-                        {/* ✅ Show message if no projects exist */}
+                        {/* show message if project is not exist*/}
                         {projects.length === 0 ? (
                             <p className="empty-message">No projects yet. Add one now! 🚀</p>
                         ) : (
                             projects.map((project) => (
-                                <div key={project.id} className="custom-card">
-                                    <div className="card-header gradient-header">
-                                        <span className="icon">{project.icon}</span>
-                                    </div> 
-                                    <div className="card-body">
-                                        <h5 className="card-title">{project.name}</h5>
+                                <Link 
+                                key={project.id} 
+                                to={`/project/${project.id}`} 
+                                state={{ name: project.name}}
+                                className="custom-card-link">
+                                    <div className="custom-card">
+                                        <div className="card-header gradient-header">
+                                            <span className="icon">{project.icon}</span>
+                                        </div> 
+                                        <div className="card-body">
+                                            <h5 className="card-title">{project.name}</h5>
+                                        </div>
                                     </div>
-                                </div>
+                                </Link>
                             ))
                         )}
                     </div>

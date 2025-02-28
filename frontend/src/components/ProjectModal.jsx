@@ -17,7 +17,7 @@ function ProjectModal({ show, onHide, onSave }) {
     
     console.log("Project Name:", projectName);
     console.log("Description:", description);
-    onHide(); // Close modal after saving
+    onHide(); 
   };
 
   return (

@@ -11,6 +11,7 @@ import App from "./pages/App";
 import Project from "./pages/Project";
 import menuicon from "./assets/menu.svg";
 import CalendarApp from "./components/CalendarApp";
+import ProjectDetails from "./pages/ProjectDetails";
 
 function Test() {
   const [email, setName] = useState("");
@@ -80,6 +81,7 @@ function Test() {
             element={<Project isSidebarOpen={isSidebarOpen} />}
           />
           <Route path="/calendar" element={<CalendarApp />} />
+          <Route path="/project/:id" element={<ProjectDetails isSidebarOpen={isSidebarOpen} />}/>
         </Routes>
       </main>
     </Router>
