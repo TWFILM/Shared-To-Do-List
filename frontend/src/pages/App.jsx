@@ -25,13 +25,24 @@ function App({ isSidebarOpen, username, avatar }) {
 
   return (
     <div className="app-container">
-      <div className={`main-content ${isSidebarOpen ? "sidebar-open" : "sidebar-closed"}`}>
+      <div
+        className={`main-content ${isSidebarOpen ? "sidebar-open" : "sidebar-closed"}`}
+      >
         {/* greeting */}
         <div className="greeting">
           <p>{currentDate}</p>
           <div className="user-info">
-            {avatar && <img src={avatar} alt="User Avatar" className="user-avatar" referrerPolicy="no-referrer"/>}
-            <h2>{greeting}, {username}</h2>
+            {avatar && (
+              <img
+                src={avatar}
+                alt="User Avatar"
+                className="user-avatar"
+                referrerPolicy="no-referrer"
+              />
+            )}
+            <h2>
+              {greeting}, {username}
+            </h2>
           </div>
         </div>
 

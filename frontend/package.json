@@ -15,6 +15,7 @@
     "@schedule-x/react": "^2.20.0",
     "@schedule-x/theme-default": "^2.20.0",
     "@schedule-x/theme-shadcn": "^2.20.0",
+    "axios": "^1.8.1",
     "bootstrap": "^5.3.3",
     "bootstrap-table": "^1.18.3",
     "framer-motion": "^12.4.7",
@@ -27,6 +28,7 @@
   },
   "devDependencies": {
     "@eslint/js": "^9.17.0",
+    "@types/axios": "^0.9.36",
     "@types/react": "^18.3.18",
     "@types/react-dom": "^18.3.5",
     "@vitejs/plugin-react": "^4.3.4",

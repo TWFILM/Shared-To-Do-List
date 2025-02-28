@@ -1,11 +1,14 @@
 import React, { SyntheticEvent, useState, useEffect } from "react";
 import { Navigate, Link } from "react-router-dom";
-import Particles from '../react-bits/Backgrounds/Particles/Particles';
+import Particles from "../react-bits/Backgrounds/Particles/Particles";
 import "../static/Auth.css";
 import googleLogo from "../assets/google-logo.svg";
 import githubLogo from "../assets/github-logo.svg";
 
-const Login = (props: { setName: (name: string) => void; fetchUser: () => void }) => {
+const Login = (props: {
+  setName: (name: string) => void;
+  fetchUser: () => void;
+}) => {
   useEffect(() => {
     document.title = "Login";
   }, []);
@@ -49,21 +52,21 @@ const Login = (props: { setName: (name: string) => void; fetchUser: () => void }
     const result = await response.json();
 
     if (response.ok) {
-        props.fetchUser();
-        setRedirect(true);
+      props.fetchUser();
+      setRedirect(true);
     } else {
-        if (result.error) {
-            if (result.error === "User not found") {
-                setEmailError(" * No account found with this email.");
-            }
-            
-            if (result.error === "Incorrect password") {
-                setPasswordError(" * Incorrect password. Please try again.");
-            }   
-            
-            console.error("Login failed:", result.error);
-            return;
+      if (result.error) {
+        if (result.error === "User not found") {
+          setEmailError(" * No account found with this email.");
         }
+
+        if (result.error === "Incorrect password") {
+          setPasswordError(" * Incorrect password. Please try again.");
+        }
+
+        console.error("Login failed:", result.error);
+        return;
+      }
     }
   };
 
@@ -92,8 +95,10 @@ const Login = (props: { setName: (name: string) => void; fetchUser: () => void }
         <h2 className="auth-title">Sign In</h2>
         <h3 className="auth-subtitle">Login and collaborate with your team</h3>
         <form className="auth-form" onSubmit={submit}>
-
-          <label>Email {emailError && <small className="auth-error">{emailError}</small>}</label>
+          <label>
+            Email{" "}
+            {emailError && <small className="auth-error">{emailError}</small>}
+          </label>
           <input
             type="email"
             className={`auth-input ${emailError ? "input-error" : ""}`}
@@ -104,8 +109,13 @@ const Login = (props: { setName: (name: string) => void; fetchUser: () => void }
               setEmailError(" * Invalid email format");
             }}
           />
-          
-          <label>Password {passwordError && <small className="auth-error">{passwordError}</small>}</label>
+
+          <label>
+            Password{" "}
+            {passwordError && (
+              <small className="auth-error">{passwordError}</small>
+            )}
+          </label>
           <input
             type="password"
             className={`auth-input ${passwordError ? "input-error" : ""}`}
@@ -118,14 +128,19 @@ const Login = (props: { setName: (name: string) => void; fetchUser: () => void }
           </button>
         </form>
         <p className="auth-text">
-          Don't have an account? <Link to="/register" className="auth-link">Sign Up</Link>
+          Don't have an account?{" "}
+          <Link to="/register" className="auth-link">
+            Sign Up
+          </Link>
         </p>
         <div className="auth-divider">OR</div>
         <button className="auth" onClick={handleLogin}>
-          <img src={googleLogo} alt="Google Logo" className="logo" /> Sign in with Google
+          <img src={googleLogo} alt="Google Logo" className="logo" />
+          Sign in with Google
         </button>
         <button className="auth">
-          <img src={githubLogo} alt="Github Logo" className="logo" /> Sign in with Github
+          <img src={githubLogo} alt="Github Logo" className="logo" />
+          Sign in with Github
         </button>
       </div>
     </div>

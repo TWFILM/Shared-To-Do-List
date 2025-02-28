@@ -1,22 +1,23 @@
+.card {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 300px;
+  height: 100px;
+  background-color: #5a5a5a;
+  color: white;
+  font-size: 20px;
+  /* font-weight: bold; */
+  border-radius: 10px;
+  text-decoration: none;
+  transition:
+    background-color 0.3s ease-in-out,
+    transform 0.2s ease-in-out;
+}
 
-  .card {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    width: 300px;
-    height: 100px;
-    background-color: #5a5a5a;
-    color: white;
-    font-size: 20px;
-    /* font-weight: bold; */
-    border-radius: 10px;
-    text-decoration: none;
-    transition: background-color 0.3s ease-in-out, transform 0.2s ease-in-out;
-  }
-  
-  .card:hover {
-    background-color: #5a5a5a;
-    color: white;
-    transform: scale(1.05);
-  }
-  
+.card:hover {
+  background-color: #5a5a5a;
+  color: white;
+  transform: scale(1.05);
+}
+
