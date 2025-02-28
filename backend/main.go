@@ -12,22 +12,21 @@ import (
 	"gorm.io/gorm"
 
 	"github.com/CSCMU66/24cs212g10/auth"
+	middleware "github.com/CSCMU66/24cs212g10/middleware"
 	"github.com/CSCMU66/24cs212g10/models"
 	routers "github.com/CSCMU66/24cs212g10/routers"
-	middleware "github.com/CSCMU66/24cs212g10/middleware"
 )
 
 func SetupRoutes() *gin.Engine {
 	// Use Gin as router
 	router := gin.Default()
-	router.Use(cors.New(cors.Config{
-		AllowOrigins:     []string{"http://localhost:8080"}, // Only allow frontend
-		AllowMethods:     []string{"GET", "POST", "PUT", "DELETE", "OPTIONS", "PATCH"},
-		AllowHeaders:     []string{"Content-Type", "Authorization"},
-		AllowCredentials: true, // Allow cookies/sessions
-		// MaxAge:           12 * time.Hour,
-	}))
-
+	corsCfg := cors.DefaultConfig()
+	corsCfg.AllowOrigins = []string{"http://localhost:8080"}
+	corsCfg.ExposeHeaders = []string{"*"}
+	corsCfg.AllowCredentials = true
+	corsCfg.AllowMethods = []string{"GET", "POST", "PUT", "DELETE", "OPTIONS", "PATCH"}
+	corsCfg.AllowHeaders = []string{"Content-Type", "Authorization"}
+	router.Use(cors.New(corsCfg))
 	// Root route
 	router.GET("/", func(c *gin.Context) {
 		c.JSON(200, gin.H{"message": "HELLO GOLANG RESTFUL API."})

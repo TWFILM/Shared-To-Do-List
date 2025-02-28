@@ -57,7 +57,6 @@ func (db *DBController) GetUserTasks(c *gin.Context) {
 	c.JSON(http.StatusOK, gin.H{"results": tasks})
 }
 
-
 // POST: Create Task and Assign to Current User
 func (db *DBController) CreateTask(c *gin.Context) {
 	var task models.Tasks
@@ -92,7 +91,6 @@ func (db *DBController) CreateTask(c *gin.Context) {
 	c.JSON(http.StatusCreated, gin.H{"results": task, "assigned_to": taskUser})
 }
 
-
 // PATCH
 func (db *DBController) UpdateTask(c *gin.Context) {
 	var task models.Tasks
@@ -121,4 +119,3 @@ func (db *DBController) DeleteTask(c *gin.Context) {
 
 	c.JSON(http.StatusOK, gin.H{"message": "Task deleted successfully."})
 }
-

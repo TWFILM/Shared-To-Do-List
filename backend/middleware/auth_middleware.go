@@ -4,9 +4,9 @@ import (
 	"net/http"
 	"strconv"
 
+	"github.com/CSCMU66/24cs212g10/controllers" // import controllers package
 	"github.com/dgrijalva/jwt-go"
 	"github.com/gin-gonic/gin"
-	"github.com/CSCMU66/24cs212g10/controllers" // import controllers package
 	"gorm.io/gorm"
 )
 
@@ -58,6 +58,3 @@ func SetMiddleWareRoutes(router *gin.RouterGroup, db *gorm.DB) {
 	router.PATCH("/tasks", AuthMiddleware(), ctrls.UpdateTask)
 	router.DELETE("/tasks/:id", AuthMiddleware(), ctrls.DeleteTask)
 }
-
-
-
