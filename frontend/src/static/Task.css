@@ -143,7 +143,7 @@ nav {
 }
 
 .task-table th, .task-table td {
-    padding: 10px;
+    padding: 6px 10px;
     text-align: left;
 }
 
@@ -213,4 +213,25 @@ nav {
 .project-task option {
     background-color: #252525;
     color: white;
+}
+
+.task-name-cell {
+    cursor: pointer;
+    position: relative;
+    padding: 0;
+    width: 125%;
+}
+
+.task-name-wrapper {
+    display: flex;
+    align-items: center;
+    width: 100%;
+    height: 100%;
+    padding: 6px;
+}
+
+.task-name-content {
+    flex-grow: 1;
+    /* ทำให้ชื่อ Task ขยายเต็มพื้นที่ */
+    padding: 8px 12px;
 }

@@ -1,6 +1,7 @@
 import '../static/Task.css';
 import { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
+import TaskModal from "../components/TaskModal";
 
 function Task({ isSidebarOpen }) {
     const [tasks, setTasks] = useState([]);
@@ -9,7 +10,8 @@ function Task({ isSidebarOpen }) {
     const [taskProject, setTaskProject] = useState('');
     const [taskCollaborator, setTaskCollaborator] = useState('');
     const [isAdding, setIsAdding] = useState(false);
-    // const [newlyAddedTaskId, setNewlyAddedTaskId] = useState(null);
+    const [selectedTask, setSelectedTask] = useState(null);
+    const [modalShow, setModalShow] = useState(false);
 
     useEffect(() => {
         fetchTasks();
@@ -85,6 +87,18 @@ function Task({ isSidebarOpen }) {
         setIsAdding(false);
     };
 
+    const handleUpdateTask = (updatedTask) => {
+        setTasks((prevTasks) =>
+            prevTasks.map((task) =>
+                task.id === updatedTask.id ? { ...task, ...updatedTask } : task
+            )
+        );
+
+        if (updatedTask.status === "completed") {
+            completeTask(updatedTask.id, updatedTask.status);
+        }
+    };
+
     return (
         <div className={`task-container ${isSidebarOpen ? 'sidebar-open' : 'sidebar-closed'}`}>
             <div className="container">
@@ -155,15 +169,23 @@ function Task({ isSidebarOpen }) {
                                         animate={{ opacity: 1, y: 0 }}
                                         exit={{ opacity: 0, x: 50 }} 
                                         transition={{ duration: 0.3 }}
-                                        className={`${task.status === "completed" ? "task-completed" : ""}`}
                                     >
-                                        <td>
-                                            <input
-                                                type="checkbox"
-                                                checked={task.status === "completed"}
-                                                onChange={() => completeTask(task.id, task.status)}
-                                            />
-                                            {task.name}
+                                        <td className="task-name-cell" onClick={(e) => {
+                                            if (!e.target.closest("input[type='checkbox']")) {
+                                                setSelectedTask(task);
+                                                setModalShow(true);
+                                            }
+                                        }}>
+                                            <div className="task-name-wrapper">
+                                                <input
+                                                    type="checkbox"
+                                                    checked={task.status === "completed"}
+                                                    onChange={() => completeTask(task.id, task.status)}
+                                                />
+                                                <div className="task-name-content">
+                                                    {task.name}
+                                                </div>
+                                            </div>
                                         </td>
                                         <td>{task.due_date?.split("T")[0]}</td>
                                         <td>{task.collaborator || "N/A"}</td>
@@ -178,6 +200,12 @@ function Task({ isSidebarOpen }) {
                         </tbody>
                     </table>
                 </div>
+                <TaskModal 
+                    show={modalShow} 
+                    onHide={() => setModalShow(false)} 
+                    task={selectedTask} 
+                    onSave={handleUpdateTask}
+                />
             </div>
         </div>
     );
