@@ -1,5 +1,6 @@
 import { useParams, useLocation } from "react-router-dom";
 import '../static/ProjectDetails.css';
+import InviteModal from '../components/InviteModal';
 import { useState } from "react";
 import TaskModal from "../components/TaskModal";
 
@@ -23,6 +24,18 @@ function ProjectDetails({ isSidebarOpen }) {
         { id: 2, name: "Fix Login Issue", assignee: "Bob", dueDate: "2025-03-10", completed: false }
     ]);
 
+    const [isInviteOpen, setIsInviteOpen] = useState(false);
+    const [members, setMembers] = useState([
+        { name: "Alice", email: "alice@example.com", role: "Editor" },
+        { name: "Bob", email: "bob@example.com", role: "Viewer" }
+    ]);
+
+    const addMember = (newMember) => {
+        setMembers((prev) => [...prev, newMember]);
+    };
+
+
+    
     const addTask = () => {
         if (taskInput.trim() !== '') {
             const newTask = {
@@ -78,10 +91,14 @@ function ProjectDetails({ isSidebarOpen }) {
     return (
         <div className={`projectDetails-container ${isSidebarOpen ? 'sidebar-open' : 'sidebar-closed'}`}>
             <div className="container">
-                <div className="project-header">
-                    <h1>{projectName}</h1>
-                    <div className="add-task-btn" onClick={() => setIsAdding(true)}>+ Add task</div>
+            <div className="project-header">
+                <h1>{projectName}</h1>
+                <div className="header-actions">
+                    <div className="add-task-proj" onClick={() => setIsAdding(true)}>+ Add task</div> 
+                    <div className="invite-btn" onClick={() => setIsInviteOpen(true)}>+ Invite</div>
                 </div>
+            </div>
+
 
                 <div className="project-content">
                     <div className="task-section">
@@ -163,6 +180,14 @@ function ProjectDetails({ isSidebarOpen }) {
                             ✅ Completed: <strong>{completedTask}</strong>
                         </div>
                     )}
+                 {/* Invite Modal */}
+                    <InviteModal 
+                        show={isInviteOpen} 
+                        onHide={() => setIsInviteOpen(false)} 
+                        members={members} //pass list of members to modal
+                        setMembers={setMembers} //pass function of members
+                        addMember={addMember} //pass function of addmembers
+                    />
             </div>
         </div>
     );

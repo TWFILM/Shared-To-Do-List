@@ -1,0 +1,58 @@
+.invite-select-container {
+    display: flex;
+    align-items: center;
+    gap: 10px; /* Space between dropdowns */
+    width: 100%;
+}
+
+/* Dropdown Button Styles */
+.people-dropdown .dropdown-toggle,
+.role-dropdown .dropdown-toggle {
+    width: 100%;
+    text-align: left;
+    background: #222 !important;
+    border: 1px solid #555 !important;
+    color: white !important;
+    padding: 10px;
+    border-radius: 6px;
+    font-size: 14px; /* Ensures consistent text size */
+}
+
+/* Adjust the role dropdown button specifically */
+.role-dropdown .dropdown-toggle {
+    background: #333 !important;
+    padding: 5px 10px; /* More compact padding */
+    text-align: center; /* Center role dropdown text */
+}
+
+/* Dropdown Menu Styles */
+.role-dropdown .dropdown-menu,
+.people-dropdown .dropdown-menu {
+    background: #2a2a2a;
+    border-radius: 5px;
+    border: #555 solid 1px;
+}
+
+/* Dropdown Items (items in people dropdown & role drop down)*/
+.role-dropdown .dropdown-item,
+.people-dropdown .dropdown-item {
+    color: white;
+    font-size: 14px;
+}
+
+.role-dropdown .dropdown-item:hover,
+.people-dropdown .dropdown-item:hover {
+    background: #444;
+}
+
+/* Styles for the member list */
+.list-group-item {
+    background: #222;
+    color: white;
+    font-size: 14px;
+    border: 1px solid #444;
+}
+
+.custom-modal .btn-close {
+    filter: invert(1); /* Makes the X button white */
+}

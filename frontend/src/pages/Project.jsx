@@ -3,6 +3,7 @@ import { Link } from "react-router-dom";
 import { useState, useEffect } from 'react';
 import ProjectModal from '../components/ProjectModal';
 
+
 function Project({ isSidebarOpen }) {
     const [modalShow, setModalShow] = useState(false);
     const [projects, setProjects] = useState([]);
