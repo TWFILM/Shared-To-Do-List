@@ -99,7 +99,7 @@ func (db *DBController) GetAuthCallbackFunction(c *gin.Context) {
 
 	// Redirect to frontend after successful login
 	fmt.Println("IRON MANN")
-	c.Redirect(http.StatusFound, "http://localhost:8080")
+	c.Redirect(http.StatusFound, "http://localhost:8080/home")
 }
 
 // Start OAuth Authentication Flow
