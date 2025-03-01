@@ -160,6 +160,7 @@ const TaskCard = () => {
             </select>
           </li>
         )}
+        
         <AnimatePresence>
           {tasks.map((task) => (
             <motion.li

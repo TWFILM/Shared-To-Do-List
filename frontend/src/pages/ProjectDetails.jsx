@@ -1,30 +1,145 @@
 import { useParams, useLocation } from "react-router-dom";
-import '../static/ProjectDetails.css'
+import '../static/ProjectDetails.css';
+import { useState } from "react";
 
-function ProjectDetails({isSidebarOpen={isSidebarOpen}}) {
+function ProjectDetails({ isSidebarOpen }) {
     const { id } = useParams();
-    const location = useLocation(); //Get project data from Link
+    const location = useLocation();
 
-    console.log(location);
+    const projectName = location.state?.name || "Unknown Project";
 
-    const projectName = location.state?.name || "Unknown Project" 
+    const [isAdding, setIsAdding] = useState(false);
+    const [taskInput, setTaskInput] = useState('');
+    const [taskAssignee, setTaskAssignee] = useState('');
+    const [taskDueDate, setTaskDueDate] = useState('');
+    const [completedTask, setCompletedTask] = useState(null); // Track completed task
+   
 
+    const [tasks, setTasks] = useState([
+        { id: 1, name: "Design Homepage", assignee: "Alice", dueDate: "2025-03-05", completed: false },
+        { id: 2, name: "Fix Login Issue", assignee: "Bob", dueDate: "2025-03-10", completed: false }
+    ]);
+
+    const addTask = () => {
+        if (taskInput.trim() !== '') {
+            const newTask = {
+                id: tasks.length + 1,
+                name: taskInput,
+                assignee: taskAssignee,
+                dueDate: taskDueDate,
+                completed: false,
+            };
+            setTasks((prevTasks) => [newTask, ...prevTasks]); // Add to top
+            setTaskInput('');
+            setTaskAssignee('');
+            setTaskDueDate('');
+            setIsAdding(false); // Hide input row after adding
+        }
+    };
+
+    const completeTask = (taskId) => {
+        const task = tasks.find(t => t.id === taskId);
+        if (task) {
+            setCompletedTask(task.name); // Show the popup with the task name
+        }
     
-    return(
+        setTasks((prevTasks) =>
+            prevTasks.map(task =>
+                task.id === taskId ? { ...task, completed: !task.completed } : task
+            )
+        );
+    
+        // Keep the popup visible for 3 seconds, then hide 
+        setTimeout(() => {
+            setCompletedTask(null);
+        }, 3000);
+    
+        // Remove task 
+        // setTimeout(() => {
+        //     setTasks((prevTasks) => prevTasks.filter(task => task.id !== taskId));
+        // }, 600);
+    };
+
+    return (
         <div className={`projectDetails-container ${isSidebarOpen ? 'sidebar-open' : 'sidebar-closed'}`}>
-           <div className="container">
-                <div className="projectDetails-bg">
-                    <div style={{ padding: "20px", color: "white" }}>
-                        <h1>{projectName}</h1>
-                        <p>Project ID: {id}</p>
-                        <p>Hello from ProjectDetails page 💀</p>
+            <div className="container">
+                <div className="project-header">
+                    <h1>{projectName}</h1>
+                    <div className="add-task-btn" onClick={() => setIsAdding(true)}>+ Add task</div>
+                </div>
+
+                <div className="project-content">
+                    <div className="task-section">
+                        <table className="task-table">
+                            <thead className="table-head">
+                                <tr>
+                                    <th>Task Name</th>
+                                    <th>Assignee</th>
+                                    <th>Due Date</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                {/* Show Input Row when Adding */}
+                                {isAdding && (
+                                    <tr className="new-task-row">
+                                        <td>
+                                            <input
+                                                type="text"
+                                                placeholder="Enter task name"
+                                                value={taskInput}
+                                                onChange={(e) => setTaskInput(e.target.value)}
+                                                onKeyDown={(e) => e.key === "Enter" && addTask()} 
+                                                autoFocus
+                                            />
+                                        </td>
+                                        <td>
+                                            <input
+                                                type="text"
+                                                placeholder="Assign to..."
+                                                value={taskAssignee}
+                                                onChange={(e) => setTaskAssignee(e.target.value)}
+                                                onKeyDown={(e) => e.key === "Enter" && addTask()}
+                                            />
+                                        </td>
+                                        <td>
+                                            <input
+                                                type="date"
+                                                value={taskDueDate}
+                                                onChange={(e) => setTaskDueDate(e.target.value)}
+                                                onKeyDown={(e) => e.key === "Enter" && addTask()}
+                                            />
+                                        </td>
+                                    </tr>
+                                )}
+
+                                {/* Existing Tasks */}
+                                {tasks.map(task => (
+                                    <tr key={task.id}>
+                                        <td>
+                                            <input
+                                                type="checkbox"
+                                                checked={task.completed}
+                                                onChange={() => completeTask(task.id)}
+                                            />
+                                            {task.name}
+                                        </td>
+                                        <td>{task.assignee}</td>
+                                        <td>{task.dueDate}</td>
+                                    </tr>
+                                ))}
+                            </tbody>
+                        </table>
                     </div>
                 </div>
-           </div>
-            
+                {/* Popup Notification */}
+                    {completedTask && (
+                        <div className="task-popup">
+                            ✅ Completed: <strong>{completedTask}</strong>
+                        </div>
+                    )}
+            </div>
         </div>
-        
-    )
+    );
 }
 
 export default ProjectDetails;

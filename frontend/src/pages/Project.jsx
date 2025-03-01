@@ -6,8 +6,8 @@ import ProjectModal from '../components/ProjectModal';
 function Project({ isSidebarOpen }) {
     const [modalShow, setModalShow] = useState(false);
     const [projects, setProjects] = useState([
-        { id: 1, name: "Website Redesign", icon: "🌐" },
-        { id: 2, name: "Marketing Campaign", icon: "📢" },
+        { id: 1, name: "Website Redesign", icon: "🌐", description: "welcome in this project we will..."},
+        { id: 2, name: "Marketing Campaign", icon: "📢", description: "hey time to promot, we wil..."},
     ]);
 
     const addProject = (newProject) => {
@@ -32,7 +32,7 @@ function Project({ isSidebarOpen }) {
                                 <Link 
                                 key={project.id} 
                                 to={`/project/${project.id}`} 
-                                state={{ name: project.name}}
+                                state={{ name: project.name, description: project.description}}
                                 className="custom-card-link">
                                     <div className="custom-card">
                                         <div className="card-header gradient-header">

@@ -49,7 +49,7 @@ nav {
 }
 
 .name-task::placeholder {
-    color: rgb(202, 202, 202);
+    color: rgb(137, 137, 137);
 }
 
 .collaborator-task {
@@ -67,7 +67,7 @@ nav {
 
 
 .date-picker-task {
-    background-color: #333;  /* Dark theme */
+    /* background-color: #333;  Dark theme */
     color: white;
     /* border: 1px solid #555; */
     border: none;
@@ -78,9 +78,9 @@ nav {
     cursor: pointer;
 }
 
-.date-picker-task:hover {
+/* .date-picker-task:hover {
     background-color: #444;
-}
+} */
 
 .date-picker-task::-webkit-calendar-picker-indicator {
     filter: invert(1);
@@ -132,10 +132,13 @@ nav {
     opacity: 1;
 }
 
+* {
+    box-sizing: border-box;
+}
+
   
 /* table styling */
 .task-table {
-    margin-top: -8px;
     width: 100%;
     border-collapse: collapse;
     color: white;
@@ -145,6 +148,7 @@ nav {
 .task-table th, .task-table td {
     padding: 6px 10px;
     text-align: left;
+    /* border: 1px solid rgba(255, 255, 255, 0.5); */
 }
 
 .task-table th {
@@ -165,12 +169,10 @@ nav {
     gap: 10px;   
 }
 
-.task-table td {
-    /* font-size: 90%; */
-}
+
 
 .task-table tbody tr:first-child td {
-    padding-top: 20px;
+    /* padding-top: 20px; */
 }
 
 .task-table td:nth-child(2), /* Due date */
@@ -215,12 +217,12 @@ nav {
     color: white;
 }
 
-.task-name-cell {
+/* .task-name-cell {
     cursor: pointer;
     position: relative;
     padding: 0;
     width: 125%;
-}
+} */
 
 .task-name-wrapper {
     display: flex;
