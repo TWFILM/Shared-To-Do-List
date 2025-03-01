@@ -54,5 +54,28 @@
 }
 
 .custom-modal .btn-close {
-    filter: invert(1); /* Makes the X button white */
+    filter: invert(1); 
+}
+
+/* Avatar image styling */
+.member-avatar {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%; 
+    margin-right: 10px;
+}
+
+/* Member info container */
+.member-info {
+    flex-grow: 1; /* Pushes the role dropdown to the right */
+}
+
+/* Member role dropdown styling */
+.role-dropdown .dropdown-toggle {
+    background: #333 !important;
+    border: 1px solid #555 !important;
+    color: white !important;
+    padding: 5px 10px;
+    border-radius: 6px;
+    font-size: 14px;
 }

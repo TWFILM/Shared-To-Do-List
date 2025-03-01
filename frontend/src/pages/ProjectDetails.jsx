@@ -3,13 +3,14 @@ import '../static/ProjectDetails.css';
 import InviteModal from '../components/InviteModal';
 import { useState } from "react";
 import TaskModal from "../components/TaskModal";
+import OverviewModal from "../components/OverviewModal";
 
 function ProjectDetails({ isSidebarOpen }) {
     const { id } = useParams();
     const location = useLocation();
 
     const projectName = location.state?.name || "Unknown Project";
-
+    const [projectDescription, setProjectDescription] = useState(location.state?.description || "No description available.");
     const [isAdding, setIsAdding] = useState(false);
     const [taskInput, setTaskInput] = useState('');
     const [taskAssignee, setTaskAssignee] = useState('');
@@ -17,6 +18,9 @@ function ProjectDetails({ isSidebarOpen }) {
     const [completedTask, setCompletedTask] = useState(null); // Track completed task
     const [selectedTask, setSelectedTask] = useState(null);
     const [modalShow, setModalShow] = useState(false);
+    const [isOverviewOpen, setIsOverviewOpen] = useState(false);
+    
+
    
 
     const [tasks, setTasks] = useState([
@@ -92,12 +96,17 @@ function ProjectDetails({ isSidebarOpen }) {
         <div className={`projectDetails-container ${isSidebarOpen ? 'sidebar-open' : 'sidebar-closed'}`}>
             <div className="container">
             <div className="project-header">
-                <h1>{projectName}</h1>
+                <div className="project-title">
+                    <h1>{projectName}</h1> <span className="sep">|</span>
+                    <span className="overview" onClick={() => setIsOverviewOpen(true)}>Overview</span>
+
+                </div>
                 <div className="header-actions">
                     <div className="add-task-proj" onClick={() => setIsAdding(true)}>+ Add task</div> 
                     <div className="invite-btn" onClick={() => setIsInviteOpen(true)}>+ Invite</div>
                 </div>
             </div>
+
 
 
                 <div className="project-content">
@@ -187,6 +196,14 @@ function ProjectDetails({ isSidebarOpen }) {
                         members={members} //pass list of members to modal
                         setMembers={setMembers} //pass function of members
                         addMember={addMember} //pass function of addmembers
+                    />
+                     {/* Overview Modal */}
+                    <OverviewModal 
+                        show={isOverviewOpen} 
+                        onHide={() => setIsOverviewOpen(false)} 
+                        projectDescription={projectDescription} 
+                        setProjectDescription={setProjectDescription}
+                        members={members}
                     />
             </div>
         </div>

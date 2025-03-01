@@ -58,28 +58,36 @@ function InviteModal({ show, onHide, members, setMembers, addMember }) {
 
         <h5 className="mt-3">Project Members</h5>
         <ul className="list-group">
-          {members.map((member, index) => (
-            <li key={index} className="list-group-item d-flex justify-content-between align-items-center">
-              <div>
-                <strong>{member.name}</strong> <br />
-                <small>{member.email}</small>
-              </div>
-              <DropdownButton
-                title={member.role}
-                className="role-dropdown"
-                onSelect={(eventKey) => updateMemberRole(member.email, eventKey)}
-              >
-                <Dropdown.Item eventKey="Editor">Editor</Dropdown.Item>
-                <Dropdown.Item eventKey="Viewer">Viewer</Dropdown.Item>
-              </DropdownButton>
-            </li>
-          ))}
-        </ul>
+        {members.map((member, index) => (
+          <li key={index} className="list-group-item d-flex align-items-center">
+            {/* Avatar Image */}
+            <img
+              src={`https://i.pravatar.cc/40?img=${index + 1}`} 
+              alt="Member Avatar"
+              className="member-avatar"
+            />
+            
+            <div className="member-info">
+              <strong>{member.name}</strong> <br />
+              <small>{member.email}</small>
+            </div>
+            <DropdownButton
+              title={member.role}
+              className="role-dropdown"
+              onSelect={(eventKey) => updateMemberRole(member.email, eventKey)}
+            >
+              <Dropdown.Item eventKey="Editor">Editor</Dropdown.Item>
+              <Dropdown.Item eventKey="Viewer">Viewer</Dropdown.Item>
+            </DropdownButton>
+          </li>
+        ))}
+      </ul>
+
       </Modal.Body>
 
       <Modal.Footer>
         <Button variant="secondary" onClick={onHide}>Close</Button>
-        <Button variant="primary" onClick={handleInvite} disabled={!selectedPerson}>
+        <Button variant="primary" onClick={handleInvite} disabled={!selectedPerson}> { /*if selectedPerson is NULL the button is disabled */}
           Invite
         </Button>
       </Modal.Footer>
