@@ -79,7 +79,7 @@ const Login = (props: {
   };
 
   if (redirect) {
-    return <Navigate to="/" />;
+    return <Navigate to="/home" />;
   }
 
   return (
