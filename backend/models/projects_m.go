@@ -37,7 +37,6 @@ type ProjectUser struct {
 type projectStatus string
 
 const (
-	notStarted_p projectStatus = "not_started"
 	processing_p projectStatus = "processing"
 	reviewing_p  projectStatus = "reviewing"
 	completed_p  projectStatus = "completed"

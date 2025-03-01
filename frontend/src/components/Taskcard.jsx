@@ -8,7 +8,7 @@ const TaskCard = () => {
   const [taskInput, setTaskInput] = useState("");
   const [taskDueDate, setTaskDueDate] = useState("");
   const [taskProject, setTaskProject] = useState("");
-  const [filterTaskStatus, setFilterTaskStatus] = useState("not_started");
+  const [filterTaskStatus, setFilterTaskStatus] = useState("processing");
   const [isAdding, setIsAdding] = useState(false);
   const [newlyAddedTaskId, setNewlyAddedTaskId] = useState(null);
 
@@ -76,7 +76,7 @@ const TaskCard = () => {
       const newTask = {
         name: taskInput,
         description: "",
-        status: "not_started",
+        status: "processing",
         due_date: new Date(taskDueDate).toISOString(),
         project_id: null,
       };
@@ -108,8 +108,8 @@ const TaskCard = () => {
     setIsAdding(false);
   };
 
-  const upcoming = () => setFilterTaskStatus("not_started");
-  const overdue = () => setFilterTaskStatus("processing");
+  // const upcoming = () => setFilterTaskStatus("processing");
+  const ongoing = () => setFilterTaskStatus("processing");
   const completed = () => setFilterTaskStatus("completed");
 
   return (
@@ -119,8 +119,8 @@ const TaskCard = () => {
       </div>
 
       <div className="task-tabs">
-        <span onClick={upcoming}>Upcoming</span>
-        <span onClick={overdue}>Overdue</span>
+        {/* <span onClick={upcoming}>Upcoming</span> */}
+        <span onClick={ongoing}>Ongoing</span>
         <span onClick={completed}>Completed</span>
       </div>
 

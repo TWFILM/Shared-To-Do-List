@@ -28,7 +28,7 @@ function Project({ isSidebarOpen }) {
     const addProject = async (projectInfo) => {
         const newProject = {
             name: projectInfo.name,
-            status: "not_started",
+            status: "processing",
             description: projectInfo.description,
         };
         // setProjectIcon(projectInfo.icon)

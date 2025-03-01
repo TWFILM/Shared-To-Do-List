@@ -60,7 +60,7 @@ function Task({ isSidebarOpen }) {
             const newTask = {
                 name: taskInput,
                 description: "",
-                status: "not_started",
+                status: "processing",
                 due_date: new Date(taskDueDate).toISOString(),
                 project_id: null,
             };

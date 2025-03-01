@@ -28,7 +28,6 @@ type TaskUser struct {
 type taskStatus string
 
 const (
-	notStarted_t taskStatus = "not_started"
 	processing_t taskStatus = "processing"
 	reviewing_t  taskStatus = "reviewing"
 	completed_t  taskStatus = "completed"
