@@ -1,11 +1,18 @@
 import "../static/Sidebar.css";
 import { Link } from "react-router-dom";
+import { useState } from "react";
 import menuicon from "../assets/menu.svg";
 import homeicon from "../assets/home.svg";
 import taskicon from "../assets/check.svg";
 import projicon from "../assets/book.svg";
 
 const Sidebar = ({ toggleSidebar, isSidebarOpen }) => {
+  const [activeLink, setActiveLink] = useState(""); 
+
+  const handleClick = (link) => {
+    setActiveLink(link); 
+  };
+
   return (
     <div className={`sidebar ${isSidebarOpen ? "visible" : "hidden"}`}>
       <div className="menu-header">
@@ -20,19 +27,31 @@ const Sidebar = ({ toggleSidebar, isSidebarOpen }) => {
       <div className="options">
         <ul>
           <li>
-            <Link to="/home">
+            <Link
+              to="/home"
+              className={activeLink === "home" ? "active" : ""}
+              onClick={() => handleClick("home")}
+            >
               <img src={homeicon} alt="Home Icon" className="home-icon" />
               Home
             </Link>
           </li>
           <li>
-            <Link to="/tasks">
+            <Link
+              to="/tasks"
+              className={activeLink === "tasks" ? "active" : ""}
+              onClick={() => handleClick("tasks")}
+            >
               <img src={taskicon} alt="Task Icon" className="task-icon" />
               Tasks
             </Link>
           </li>
           <li>
-            <Link to="/projects">
+            <Link
+              to="/projects"
+              className={activeLink === "projects" ? "active" : ""}
+              onClick={() => handleClick("projects")}
+            >
               <img src={projicon} alt="Project Icon" className="proj-icon" />
               Projects
             </Link>

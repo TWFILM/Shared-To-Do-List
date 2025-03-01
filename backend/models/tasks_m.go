@@ -37,7 +37,7 @@ func (p *taskStatus) Scan(value interface{}) error {
 	*p = taskStatus(value.([]byte))
 	return nil
 }
-
+	
 func (p taskStatus) Value() (driver.Value, error) {
 	return string(p), nil
 }

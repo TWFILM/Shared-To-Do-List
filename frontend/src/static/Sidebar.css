@@ -3,7 +3,7 @@
   height: 100vh;
   background-color: #292929;
   color: white;
-  padding: 20px;
+  padding: 18px;
   position: fixed;
   left: 0;
   top: 0;
@@ -22,10 +22,12 @@
 }
 
 .menu-header h3 {
+  margin-left: 10px;
   font-size: 140%;
 }
 
 .menu-icon {
+  margin-bottom: 10px;
   width: 24px;
   height: 24px;
   cursor: pointer;
@@ -58,6 +60,14 @@
 .sidebar ul li a:hover {
   background-color: #44444490;
   margin-left: 5px; /* Now transitions smoothly */
+}
+
+.sidebar ul li a.active {
+  background-color: #44444490;
+  /* font-weight: 600; */
+  /* margin-left: 5px; */
+  /* border-left: 4px solid #ebeace; */
+  padding-left: 12px;
 }
 
 .options img {
