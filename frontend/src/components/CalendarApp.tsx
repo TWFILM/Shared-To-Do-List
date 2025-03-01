@@ -102,14 +102,14 @@ const CalendarApp: React.FC = () => {
         const tasks: CalendarEvent[] = dataTask.map((task) => ({
           id: `task-${task.id}`,
           title: `📝 Task: ${task.name}`,
-          start: task.created_at,
+          start: task.due_date,
           end: task.due_date || task.created_at,
         }));
 
         const projects: CalendarEvent[] = dataProject.map((project) => ({
           id: `project-${project.id}`,
           title: `📂 Project: ${project.name}`,
-          start: project.created_at,
+          start: project.due_date,
           end: project.due_date || project.created_at, // Ensure an end date exists
         }));
 
