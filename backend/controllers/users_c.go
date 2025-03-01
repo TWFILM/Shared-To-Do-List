@@ -157,6 +157,66 @@ func (db *DBController) GetAllUsers(c *gin.Context) {
 	c.JSON(http.StatusOK, users)
 }
 
+// Update user profile
+func (db *DBController) UpdateUserProfile(c *gin.Context) {
+	cookie, err := c.Cookie("jwt")
+	if err != nil {
+		c.JSON(http.StatusUnauthorized, gin.H{"error": "Unauthenticated"})
+		return
+	}
+
+	token, err := jwt.ParseWithClaims(cookie, &jwt.StandardClaims{}, func(token *jwt.Token) (interface{}, error) {
+		return []byte(SecretKey), nil
+	})
+
+	if err != nil {
+		c.JSON(http.StatusUnauthorized, gin.H{"error": "Invalid token"})
+		return
+	}
+
+	claims, ok := token.Claims.(*jwt.StandardClaims)
+	if !ok || !token.Valid {
+		c.JSON(http.StatusUnauthorized, gin.H{"error": "Invalid token"})
+		return
+	}
+
+	var user models.User
+	if err := db.Database.Where("id = ?", claims.Issuer).First(&user).Error; err != nil {
+		c.JSON(http.StatusNotFound, gin.H{"error": "User not found"})
+		return
+	}
+
+	// รับข้อมูลใหม่จาก body
+	var updateData map[string]string
+	if err := c.BindJSON(&updateData); err != nil {
+		c.JSON(http.StatusBadRequest, gin.H{"error": "Invalid request"})
+		return
+	}
+
+	// ตรวจสอบรหัสผ่านถ้าเป็น Local user
+	if user.LoginMethod == "local" {
+		if err := bcrypt.CompareHashAndPassword(user.Password, []byte(updateData["password"])); err != nil {
+			c.JSON(http.StatusUnauthorized, gin.H{"error": "Incorrect password"})
+			return
+		}
+	}
+
+	// ตรวจสอบว่ามีการเปลี่ยนชื่อหรือไม่
+	if user.Username != updateData["username"] {
+		user.Avatar = GenerateAvatarURL(user.Email, updateData["username"])
+	}
+
+	// อัปเดตข้อมูล
+	user.Username = updateData["username"]
+	user.Email = updateData["email"]
+	db.Database.Save(&user)
+
+	// ✅ ส่งข้อมูลใหม่กลับไป
+	c.JSON(http.StatusOK, gin.H{"message": "Profile updated successfully", "user": user})
+}
+
+
+
 // GenerateAvatarURL สร้าง URL Avatar อัตโนมัติจากอีเมลและชื่อ
 func GenerateAvatarURL(email, name string) string {
 	fmt.Println("Generating Avatar for:", email, name) // ✅ Debug

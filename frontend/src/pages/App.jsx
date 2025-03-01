@@ -3,10 +3,15 @@ import TaskCard from "../components/Taskcard";
 import Projectcard from "../components/Projectcard";
 import "../static/App.css";
 import CalendarApp from "../components/CalendarApp";
+import UserProfileModal from "../components/UserProfileModal"; // ✅ นำเข้า Modal ใหม่
 
-function App({ isSidebarOpen, username, avatar }) {
+function App({ isSidebarOpen, username: initialUsername, avatar: initialAvatar, email: initialEmail, login_method }) {
+  const [username, setUsername] = useState(initialUsername);
+  const [email, setEmail] = useState(initialEmail);
+  const [avatar, setAvatar] = useState(initialAvatar);
   const [currentDate, setCurrentDate] = useState("");
   const [greeting, setGreeting] = useState("");
+  const [showUserModal, setShowUserModal] = useState(false);
 
   useEffect(() => {
     const now = new Date();
@@ -21,7 +26,32 @@ function App({ isSidebarOpen, username, avatar }) {
     } else {
       setGreeting("Good evening");
     }
+
+    fetchUser();
   }, []);
+
+  const fetchUser = async () => {
+    try {
+        const response = await fetch("http://localhost:3000/api/user", {
+            headers: { "Content-Type": "application/json" },
+            credentials: "include",
+        });
+
+        const content = await response.json();
+        if (content) {
+            setUsername(content.username);  // ✅ แก้ไขให้ `setUsername` ใช้งานได้
+            setEmail(content.email);
+            setAvatar(content.avatar);
+        }
+        console.log("User updated:", content);
+    } catch (error) {
+        console.error("Error fetching updated user:", error);
+    }
+  };
+
+  const handleSaveProfile = async () => {
+      await fetchUser(); // ✅ รีเฟรชข้อมูลหลังจากอัปเดตเสร็จ
+  };
 
   return (
     <div className="app-container">
@@ -38,6 +68,8 @@ function App({ isSidebarOpen, username, avatar }) {
                 alt="User Avatar"
                 className="user-avatar"
                 referrerPolicy="no-referrer"
+                onClick={() => setShowUserModal(true)}
+                style={{ cursor: "pointer" }}
               />
             )}
             <h2>
@@ -55,6 +87,14 @@ function App({ isSidebarOpen, username, avatar }) {
           <CalendarApp />
         </div>
       </div>
+
+      {/* ✅ ใช้ Modal ใหม่ */}
+      <UserProfileModal
+        show={showUserModal}
+        onHide={() => setShowUserModal(false)}
+        user={{ username, email, avatar, login_method }}
+        onSave={handleSaveProfile}
+      />
     </div>
   );
 }

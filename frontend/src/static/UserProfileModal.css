@@ -1,0 +1,132 @@
+/* ✅ ปรับขนาด Modal ให้เล็กลงนิดนึง */
+.user-profile-modal .modal-dialog {
+    max-width: 750px;
+    /* ✅ ลดขนาดจาก 900px เป็น 750px */
+    width: 85vw;
+    /* ✅ ปรับให้สัมพันธ์กับหน้าจอ */
+}
+
+.user-profile-modal .modal-content {
+    background-color: #1e1e1e;
+    color: white;
+    border-radius: 12px;
+    border: none;
+    padding: 20px;
+    width: 100%;
+    /* ✅ ให้เต็มขนาดที่กำหนด */
+}
+
+/* ✅ ปรับ Layout ให้กะทัดรัดขึ้น */
+.profile-container {
+    display: grid;
+    grid-template-columns: 200px 1fr;
+    /* ✅ Avatar 200px + เนื้อหา */
+    gap: 30px;
+    align-items: center;
+}
+
+/* ✅ ปรับขนาด Avatar ให้ลดลงเล็กน้อย */
+.modal-avatar {
+    width: 150px;
+    height: 150px;
+    border-radius: 50%;
+    object-fit: cover;
+    display: block;
+    margin: 0 auto;
+}
+
+/* ✅ ปรับขนาด Input ให้เหมาะสม */
+.info-section input {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #444;
+    background-color: #2a2a2a;
+    color: white;
+    border-radius: 6px;
+    font-size: 16px;
+    outline: none;
+    margin-bottom: 12px;
+}
+
+/* ✅ ปรับให้ Input ที่ Read-Only ดูเหมือนปกติ */
+.info-section input[readonly] {
+    background-color: #2a2a2a;
+    color: white;
+    border: 1px solid #444;
+    cursor: not-allowed;
+}
+
+/* ✅ ปุ่มปิดมุมขวาบน */
+.close-button {
+    position: absolute;
+    top: 15px;
+    right: 15px;
+    background: none;
+    border: none;
+    font-size: 22px;
+    color: white;
+    cursor: pointer;
+}
+
+/* ✅ เปลี่ยนปุ่มเป็นสีขาว */
+.save-button {
+    background-color: white;
+    color: black;
+    border: none;
+    padding: 12px 24px;
+    border-radius: 6px;
+    font-size: 18px;
+    font-weight: bold;
+    transition: all 0.3s ease;
+}
+
+.save-button:hover {
+    background-color: #f1f1f1;
+}
+
+/* ✅ ทำให้ปุ่ม Loading เปลี่ยนสี */
+.save-button.loading {
+    background-color: #d1d1d1;
+    color: gray;
+    cursor: not-allowed;
+}
+
+/* ✅ เปลี่ยนสีเส้นขอบเมื่ออีเมลผิด */
+.input-error {
+    border: 1px solid red;
+}
+
+/* ✅ ข้อความแจ้งเตือน error */
+.error-text {
+    color: red;
+    font-size: 14px;
+    margin-top: 5px;
+}
+
+/* ✅ Responsive สำหรับจอเล็ก */
+@media (max-width: 992px) {
+    .user-profile-modal .modal-dialog {
+        max-width: 90vw;
+    }
+
+    .profile-container {
+        grid-template-columns: 1fr;
+        /* ✅ ซ้อนกันแนวตั้ง */
+        text-align: center;
+    }
+
+    .modal-avatar {
+        width: 120px;
+        height: 120px;
+    }
+
+    .info-section input {
+        font-size: 14px;
+        padding: 10px;
+    }
+
+    .save-button {
+        width: 100%;
+        /* ✅ ให้ปุ่มเต็มความกว้าง */
+    }
+}

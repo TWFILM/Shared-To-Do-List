@@ -14,9 +14,10 @@ import CalendarApp from "./components/CalendarApp";
 import ProjectDetails from "./pages/ProjectDetails";
 
 function Test() {
-  const [email, setName] = useState("");
-  const [username, setUser] = useState("");
+  const [email, setEmail] = useState("");
+  const [username, setUsername] = useState("");
   const [avatar, setAvatar] = useState("");
+  const [loginMethod, setLoginMethod] = useState(""); // ✅ เพิ่ม state สำหรับ login_method
   const [isSidebarOpen, setIsSidebarOpen] = useState(false);
 
   const toggleSidebar = () => {
@@ -31,10 +32,12 @@ function Test() {
       });
 
       const content = await response.json();
-      setUser(content.username);
-      setName(content.email);
+      setUsername(content.username);
+      setEmail(content.email);
       setAvatar(content.avatar);
-      console.log("Avatar URL:", content.avatar);
+      setLoginMethod(content.login_method); // ✅ ดึง login_method จาก API
+
+      console.log("User Data:", content);
     } catch (error) {
       console.error("Error fetching user:", error);
     }
@@ -46,8 +49,7 @@ function Test() {
 
   return (
     <Router>
-      <Nav email={email} setName={setName} />
-
+      <Nav email={email} setName={setEmail} />
       <Sidebar toggleSidebar={toggleSidebar} isSidebarOpen={isSidebarOpen} />
 
       {!isSidebarOpen && (
@@ -62,10 +64,9 @@ function Test() {
 
       <main className="form-signin">
         <Routes>
-          {/* <Route path="/" element={<Home username={username} />} /> */}
           <Route
             path="/login"
-            element={<Login setName={setName} fetchUser={fetchUser} />}
+            element={<Login setName={setEmail} fetchUser={fetchUser} />}
           />
           <Route path="/register" element={<Register />} />
           <Route
@@ -75,6 +76,8 @@ function Test() {
                 isSidebarOpen={isSidebarOpen}
                 username={username}
                 avatar={avatar}
+                email={email}
+                login_method={loginMethod} // ✅ ส่งค่า login_method ไปที่ App.jsx
               />
             }
           />
@@ -87,7 +90,7 @@ function Test() {
             element={<Project isSidebarOpen={isSidebarOpen} />}
           />
           <Route path="/calendar" element={<CalendarApp />} />
-          <Route path="/project/:id" element={<ProjectDetails isSidebarOpen={isSidebarOpen} />}/>
+          <Route path="/project/:id" element={<ProjectDetails isSidebarOpen={isSidebarOpen} />} />
         </Routes>
       </main>
     </Router>

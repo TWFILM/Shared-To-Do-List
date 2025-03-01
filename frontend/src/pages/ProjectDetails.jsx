@@ -1,6 +1,7 @@
 import { useParams, useLocation } from "react-router-dom";
 import '../static/ProjectDetails.css';
 import { useState } from "react";
+import TaskModal from "../components/TaskModal";
 
 function ProjectDetails({ isSidebarOpen }) {
     const { id } = useParams();
@@ -13,6 +14,8 @@ function ProjectDetails({ isSidebarOpen }) {
     const [taskAssignee, setTaskAssignee] = useState('');
     const [taskDueDate, setTaskDueDate] = useState('');
     const [completedTask, setCompletedTask] = useState(null); // Track completed task
+    const [selectedTask, setSelectedTask] = useState(null);
+    const [modalShow, setModalShow] = useState(false);
    
 
     const [tasks, setTasks] = useState([
@@ -58,6 +61,18 @@ function ProjectDetails({ isSidebarOpen }) {
         // setTimeout(() => {
         //     setTasks((prevTasks) => prevTasks.filter(task => task.id !== taskId));
         // }, 600);
+    };
+
+    const handleUpdateTask = (updatedTask) => {
+        setTasks((prevTasks) =>
+            prevTasks.map((task) =>
+                task.id === updatedTask.id ? { ...task, ...updatedTask } : task
+            )
+        );
+
+        if (updatedTask.status === "completed") {
+            completeTask(updatedTask.id, updatedTask.status);
+        }
     };
 
     return (
@@ -115,7 +130,12 @@ function ProjectDetails({ isSidebarOpen }) {
                                 {/* Existing Tasks */}
                                 {tasks.map(task => (
                                     <tr key={task.id}>
-                                        <td>
+                                        <td onClick={(e) => {
+                                            if (!e.target.closest("input[type='checkbox']")) {
+                                                setSelectedTask(task);
+                                                setModalShow(true);
+                                            }
+                                        }}>
                                             <input
                                                 type="checkbox"
                                                 checked={task.completed}
@@ -130,6 +150,12 @@ function ProjectDetails({ isSidebarOpen }) {
                             </tbody>
                         </table>
                     </div>
+                    <TaskModal 
+                        show={modalShow} 
+                        onHide={() => setModalShow(false)} 
+                        task={selectedTask} 
+                        onSave={handleUpdateTask}
+                    />
                 </div>
                 {/* Popup Notification */}
                     {completedTask && (

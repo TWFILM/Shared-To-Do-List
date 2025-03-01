@@ -70,6 +70,13 @@ body {
   /* ขยายขนาดเล็กน้อยเมื่อ hover */
 }
 
+/* ปรับ Avatar ใน Modal */
+.modal-avatar {
+  width: 100px;
+  height: 100px;
+  border-radius: 50%;
+}
+
 .greeting {
   text-align: center;
   color: white;
