@@ -74,6 +74,10 @@ const Login = (props: {
     window.location.href = "http://localhost:3000/api/auth/google";
   };
 
+  const handleLoginGit = () => {
+    window.location.href = "http://localhost:3000/api/auth/github";
+  };
+
   if (redirect) {
     return <Navigate to="/" />;
   }
@@ -138,9 +142,8 @@ const Login = (props: {
           <img src={googleLogo} alt="Google Logo" className="logo" />
           Sign in with Google
         </button>
-        <button className="auth">
-          <img src={githubLogo} alt="Github Logo" className="logo" />
-          Sign in with Github
+        <button className="auth" onClick={handleLoginGit}>
+          <img src={githubLogo} alt="Github Logo" className="logo" /> Sign in with Github
         </button>
       </div>
     </div>

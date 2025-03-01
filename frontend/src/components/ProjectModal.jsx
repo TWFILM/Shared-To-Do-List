@@ -10,14 +10,11 @@ function ProjectModal({ show, onHide, onSave }) {
   const handleSave = () => {
     if (projectName.trim() === "") return;
 
-    onSave({ name: projectName, icon: "📄" });
+    onSave({ name: projectName, description, icon: "📄" });
 
     setProjectName("");
     setDescription("");
-    
-    console.log("Project Name:", projectName);
-    console.log("Description:", description);
-    onHide(); 
+    onHide();
   };
 
   return (

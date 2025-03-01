@@ -9,6 +9,7 @@ import (
 	"github.com/markbates/goth"
 	"github.com/markbates/goth/gothic"
 	"github.com/markbates/goth/providers/google"
+	"github.com/markbates/goth/providers/github"
 )
 
 const (
@@ -26,6 +27,8 @@ func NewAuth() {
 
 	googleClientId := os.Getenv("GOOGLE_CLIENT_ID")
 	googleClientSecret := os.Getenv("GOOGLE_CLIENT_SECRET")
+	githubClientID := os.Getenv("GITHUB_CLIENT_ID")
+	gitbubClientSecret := os.Getenv("GITHUB_CLIENT_SECRET")
 
 	// Create a session store
 	store := sessions.NewCookieStore([]byte(key))
@@ -42,5 +45,6 @@ func NewAuth() {
 	goth.UseProviders(
 		google.New(googleClientId, googleClientSecret, "http://localhost:3000/api/auth/google/callback",
 		"email", "profile"),
+		github.New(githubClientID, gitbubClientSecret, "http://localhost:3000/api/auth/github/callback", "user"),
 	)
 }
