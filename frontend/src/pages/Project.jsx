@@ -27,6 +27,22 @@ function Project({ isSidebarOpen }) {
       }
     };
 
+    const deleteProject = async (projectId) => {
+        if (!window.confirm("Are you sure you want to delete this project?")) return;
+      
+        try {
+          await fetch(`http://localhost:3000/api/projects/${projectId}`, {
+            method: "DELETE",
+            credentials: "include",
+          });
+      
+          
+          setProjects((prevProjects) => prevProjects.filter(project => project.id !== projectId));
+        } catch (error) {
+          console.error("Error deleting project:", error);
+        }// Remove project from UI without reloading
+      };
+
     const addProject = async (projectInfo) => {
         const newProject = {
             name: projectInfo.name,
@@ -68,28 +84,33 @@ function Project({ isSidebarOpen }) {
                 <div className="add-task-btn" onClick={() => setModalShow(true)}>+ Add project</div>
                 
                 <div className="project-bg">
-                    <div className="card-container">
-                        {/* show message if project is not exist*/}
-                        {projects.length === 0 ? (
-                            <p className="empty-message">No projects yet. Add one now! 🚀</p>
-                        ) : (
-                            projects.map((project) => (
-                                <Link 
-                                key={project.id} 
+                <div className="card-container">
+                    {projects.length === 0 ? (
+                        <p className="empty-message">No projects yet. Add one now! 🚀</p>
+                    ) : (
+                        projects.map((project) => (
+                        <div key={project.id} className="custom-card-wrapper">
+                            {/* Project Card */}
+                            <Link 
                                 to={`/project/${project.id}`} 
                                 state={{ name: project.name, description: project.description}}
-                                className="custom-card-link">
-                                    <div className="custom-card">
-                                        <div className="card-header gradient-header">
-                                            <span className="icon">📄</span>
-                                        </div> 
-                                        <div className="card-body">
-                                            <h5 className="card-title">{project.name}</h5>
-                                        </div>
-                                    </div>
-                                </Link>
-                            ))
-                        )}
+                                className="custom-card-link"
+                            >
+                            <div className="custom-card">
+                                <div className="card-header gradient-header">
+                                <span className="icon">📄</span>
+                                </div> 
+                                <div className="card-body">
+                                <h5 className="card-title">{project.name}</h5>
+                                </div>
+                            </div>
+                            </Link>
+
+                            {/* Delete Button */}
+                            <button className="delete-button" onClick={() => deleteProject(project.id)}>✖</button>
+                        </div>
+                        ))
+                    )}
                     </div>
                 </div>
                 

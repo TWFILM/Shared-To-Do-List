@@ -25,6 +25,8 @@ const Projectcard = () => {
     }
   };
 
+  
+
   const handleSaveProject = async (projectInfo) => {
     const newProject = {
       name: projectInfo.name,

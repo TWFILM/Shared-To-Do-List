@@ -102,3 +102,35 @@
   text-decoration: none; 
 }
 
+.custom-card-wrapper {
+  position: relative;
+  display: inline-block;
+}
+
+.delete-button {
+  position: absolute;
+  top: 5px;
+  right: 5px;
+  background-color: red;
+  color: white;
+  border: none;
+  border-radius: 50%;
+  width: 24px;
+  height: 24px;
+  font-size: 16px;
+  font-weight: bold;
+  cursor: pointer;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  opacity: 0; /* Start invisible */
+  transform: scale(0.8); /* Start slightly smaller */
+  transition: opacity 0.3s ease, transform 0.2s ease; /* Smooth transition */
+}
+
+.custom-card-wrapper:hover .delete-button {
+  opacity: 1; /* Fade in */
+  transform: scale(1); /* Scale to normal size */
+}
+
+
