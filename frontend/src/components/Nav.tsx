@@ -51,7 +51,7 @@ const Nav = ({ email, avatar, setName, setShowProfileModal }) => {
                     <img
                         src={avatar || "https://ui-avatars.com/api/?name=User"}
                         alt="User Avatar"
-                        className="user-avatar"
+                        className="nav-user-avatar"
                         referrerPolicy="no-referrer"
                         onClick={toggleDropdown}
                     />

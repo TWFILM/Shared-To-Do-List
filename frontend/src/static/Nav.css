@@ -4,10 +4,10 @@
     align-items: center;
 }
 
-.user-avatar {
-    width: 70px !important;
+.nav-user-avatar {
+    width: 65px !important;
     /* ✅ ปรับให้เท่ากับ App.css */
-    height: 70px !important;
+    height: 65px !important;
     border-radius: 50%;
     object-fit: cover;
     /* ✅ ป้องกันภาพบิดเบี้ยว */
@@ -17,7 +17,7 @@
     background-color: transparent !important;
 }
 
-.user-avatar:hover {
+.nav-user-avatar:hover {
     transform: scale(1.1);
 }
 
