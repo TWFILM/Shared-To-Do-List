@@ -145,26 +145,41 @@ nav {
     margin-top: -12px;
 }
 
+.task-table {
+    width: 100%;
+    border-collapse: collapse;
+    table-layout: fixed; /* Ensures columns stay even */
+}
+
 .task-table th, .task-table td {
     padding: 6px 10px;
     text-align: left;
-    /* border: 1px solid rgba(255, 255, 255, 0.5); */
 }
 
 .task-table th {
     font-size: 120%;
     font-weight: 400;
-    /* border-bottom: 0.3px solid rgba(255, 255, 255, 0.3); */
+}
+
+.task-table th {
+    text-align: center;
+    padding: 10px;
+}
+.task-table td {
+    /* padding-bottom: 50px; */
+    vertical-align: middle;
+}
+
+/* Fix extra gap in first column */
+
+
+.task-table tr {
+    height: auto;
 }
 
 
 
-/* .task-table tr td:first-child {
-    display: flex;
-    align-items: center;
-    gap: 10px;   
-} */
-
+/* Ensure first column doesn’t have extra width */
 
 
 .project-badge {
@@ -210,25 +225,28 @@ nav {
     width: 125%;
 } */
 
-.task-name-wrapper {
-    display: flex;
-    align-items: center;
-    width: 100%;
-    height: 100%;
-    padding: 6px;
-}
-
-.task-name-content {
-    flex-grow: 1;
-    /* ทำให้ชื่อ Task ขยายเต็มพื้นที่ */
-    padding: 8px 12px;
-    
-}
 
 .task-name-content {
     white-space: nowrap; 
     overflow: hidden; 
-    text-overflow: ellipsis; /* Adds "..." for long text */
-    max-width: 250px; /* Adjust based on your column width */
-    display: inline-block;
+    text-overflow: ellipsis; 
+    max-width: 150px; 
+    /* display: inline-block; */
 }
+
+.task-name-cell {
+    /* display: flex; */
+    align-items: center;
+    /* gap: 10px; */
+    padding-left: 10px;
+    
+}
+
+.task-name-wrapper {
+    /* border: rgba(255, 0, 0, 0) solid 1px; */
+    display: flex;
+    gap: 10px;
+    align-items: center;
+} 
+
+

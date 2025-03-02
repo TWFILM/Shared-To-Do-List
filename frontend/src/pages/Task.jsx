@@ -190,25 +190,23 @@ function Task({ isSidebarOpen }) {
                                         exit={{ opacity: 0, x: 50 }} 
                                         transition={{ duration: 0.3 }}
                                     >
-                                        <td className="task-name-cell" onClick={(e) => {
+                                        <td onClick={(e) => {
                                             if (!e.target.closest("input[type='checkbox']")) {
                                                 setSelectedTask(task);
                                                 setModalShow(true);
                                             }
                                         }}>
-                                            <div className="task-name-wrapper">
-                                                <input
-                                                    type="checkbox"
-                                                    checked={task.status === "completed"}
-                                                    onChange={() => completeTask(task.id, task.status)}
-                                                />
-                                                <div className="task-name-content">
-                                                    {task.name}
-                                                </div>
-                                            </div>
+                                            <input
+                                                type="checkbox"
+                                                checked={task.status === "completed"}
+                                                onChange={() => completeTask(task.id, task.status)}
+                                            />
+                                            <span className="task-name-content">
+                                                {task.name}
+                                            </span>
                                         </td>
-                                        <td>{task.due_date?.split("T")[0]}</td>
-                                        <td>{task.collaborator || "N/A"}</td>
+                                        <td><span>{task.due_date?.split("T")[0]}</span></td>
+                                        <td><span>{task.collaborator || "N/A"}</span></td>
                                         <td>
                                             <span className="project-badge">
                                                 {task.name || "N/A"}
