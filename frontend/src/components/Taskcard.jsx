@@ -1,5 +1,6 @@
 import { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
+import { useNavigate } from "react-router-dom";
 import "../static/Card.css";
 import "../static/Taskcard.css";
 
@@ -10,11 +11,13 @@ const TaskCard = () => {
   const [taskProject, setTaskProject] = useState("");
   const [filterTaskStatus, setFilterTaskStatus] = useState("processing");
   const [isAdding, setIsAdding] = useState(false);
-  const [newlyAddedTaskId, setNewlyAddedTaskId] = useState(null);
+  const navigate = useNavigate();
+  // const [newlyAddedTaskId, setNewlyAddedTaskId] = useState(null);
 
   useEffect(() => {
     fetchTasks();
   }, [filterTaskStatus]);
+  
 
   const fetchTasks = async () => {
     try {
@@ -100,7 +103,7 @@ const TaskCard = () => {
 
         setTaskInput("");
         setTaskDueDate("");
-        setNewlyAddedTaskId(data.results.id);
+        // setNewlyAddedTaskId(data.results.id);
       } catch (error) {
         console.error("Error adding task:", error);
       }
@@ -161,14 +164,16 @@ const TaskCard = () => {
           </li>
         )}
         
-        <AnimatePresence>
+        <AnimatePresence mode="popLayout">
           {tasks.map((task) => (
             <motion.li
               key={task.id}
-              initial={false} // Prevents initial animation
+              layout  // Keeps layout smooth without triggering animations
+              initial={{ opacity: 0, x: 50 }} 
               animate={{ opacity: 1, x: 0 }}
-              exit={{ opacity: 0, x: 50 }}
+              exit={{ opacity: 0, x: 50 }} 
               transition={{ duration: 0.3 }}
+              onClick={() => navigate("/tasks")}
               className={`task-item`}
             >
               <input
@@ -187,6 +192,8 @@ const TaskCard = () => {
             </motion.li>
           ))}
         </AnimatePresence>
+
+
       </ul>
     </div>
   );
