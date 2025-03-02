@@ -8,71 +8,148 @@ function TaskModal({ show, onHide, task, onSave }) {
   const [dueDate, setDueDate] = useState("");
   const [description, setDescription] = useState("");
   const [isCompleted, setIsCompleted] = useState(false);
-  const [selectedProject, setSelectedProject] = useState(""); 
+  const [selectedProject, setSelectedProject] = useState("");
   const [availableCollaborators, setAvailableCollaborators] = useState([]);
   const [collaborators, setCollaborators] = useState([]);
   const [showDropdown, setShowDropdown] = useState(false);
+  const [projects, setProjects] = useState([]);
   const dropdownRef = useRef(null);
 
-  // ✅ Hardcoded Projects and Members
-  const projectData = {
-    "Project Alpha": [
-      { id: "1", name: "Alice", email: "alice@example.com", avatar: "https://i.pravatar.cc/40?img=1" },
-      { id: "2", name: "Bob", email: "bob@example.com", avatar: "https://i.pravatar.cc/40?img=2" }
-    ],
-    "Project Beta": [
-      { id: "3", name: "Charlie", email: "charlie@example.com", avatar: "https://i.pravatar.cc/40?img=3" },
-      { id: "4", name: "David", email: "david@example.com", avatar: "https://i.pravatar.cc/40?img=4" }
-    ],
-    "Project Gamma": [
-      { id: "5", name: "Eve", email: "eve@example.com", avatar: "https://i.pravatar.cc/40?img=5" }
-    ]
+  // ✅ Fetch projects from backend
+  const fetchProjects = async () => {
+    try {
+      const response = await fetch("http://localhost:3000/api/projects/user", {
+        method: "GET",
+        credentials: "include",
+      });
+      if (!response.ok) throw new Error("Failed to fetch projects.");
+      const data = await response.json();
+      setProjects(data.results || []);
+    } catch (error) {
+      console.error("Error fetching projects:", error);
+    }
   };
-  const projectList = Object.keys(projectData);
 
   useEffect(() => {
-    if (task) {
-      setTaskName(task.name || "");
-      setDueDate(task.due_date?.split("T")[0] || "");
-      setDescription(task.description || "");
-      setIsCompleted(task.status === "completed");
-      setSelectedProject(task.project || "");
-      setCollaborators(task.collaborators || []);
+    if (show) {
+      fetchProjects();
+      if (task) {
+        loadTaskDetails();
+      }
     }
-  }, [task]);
+  }, [show, task]);
 
-  // ✅ อัปเดตรายชื่อ Collaborators ตามโปรเจคที่เลือก
+  const loadTaskDetails = () => {
+    setTaskName(task.name || "");
+    setDueDate(task.due_date || "");
+    setDescription(task.description || "");
+    setIsCompleted(task.status === "completed");
+    setSelectedProject(task.project_id || null);
+    setCollaborators(task.collaborators || []);
+  };
+
+  // ✅ Fetch collaborators when project changes
   useEffect(() => {
     if (selectedProject) {
-      setAvailableCollaborators(projectData[selectedProject] || []);
-      setCollaborators([]); // Reset when project changes
+      fetchProjectUser(selectedProject);
     } else {
       setAvailableCollaborators([]);
       setCollaborators([]);
     }
   }, [selectedProject]);
 
-  const handleSave = () => {
+  const fetchProjectUser = async (projectId) => {
+    try {
+      const membersResponse = await fetch(`http://localhost:3000/api/project_user?project_id=${projectId}`, {        method: "GET",
+        credentials: "include",
+      });
+      if (!membersResponse.ok) throw new Error("Failed to fetch project members.");
+      const membersData = await membersResponse.json();
+      // const data = await response.json();
+      const usersResponse = await fetch("http://localhost:3000/api/users", {
+        method: "GET",
+        credentials: "include",
+      });
+  
+      if (!usersResponse.ok) {
+        throw new Error("Failed to fetch users.");
+      }
+  
+      const usersData = await usersResponse.json();
+  
+      // Merge user details with members list
+      const updatedMembers = membersData.results.map(member => {
+        const userDetails = usersData.find(user => user.id === member.user_id);
+        return {
+          ...member,
+          username: userDetails ? userDetails.username : "Unknown User",
+          email: userDetails ? userDetails.email : "Unknown Email",
+        };
+      });
+
+      setAvailableCollaborators(updatedMembers);
+    } catch (error) {
+      console.error("Error fetching project members:", error);
+    }
+  };
+
+  // ✅ Save Task
+  const handleSave = async () => {
+    console.log(selectedProject)
     const updatedTask = {
-      ...task,
+      id: task.id, // Use existing ID if updating
+      project_id: parseInt(selectedProject),
       name: taskName,
-      due_date: dueDate,
-      description,
-      status: isCompleted ? "completed" : " ",
-      collaborators,
-      project: selectedProject
+      description: description,
+      status: isCompleted ? "completed" : "reviewing",
+      due_date: new Date(dueDate).toISOString(),
+      // collaborators,
     };
-    onSave(updatedTask);
-    onHide();
+
+    try {
+      const response = await fetch("http://localhost:3000/api/tasks", {
+        method: "PATCH",
+        credentials: "include",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify(updatedTask),
+      });
+
+      if (!response.ok) throw new Error("Failed to save task.");
+
+      // ✅ Assign collaborators in TaskUser table
+      const collaboratorResponse = await fetch("http://localhost:3000/api/tasks/assign_collaborators", {
+        method: "POST",
+        credentials: "include",
+        headers: {
+            "Content-Type": "application/json",
+        },
+        body: JSON.stringify({
+            task_id: task.id,
+            collaborator_ids: collaborators, // List of user IDs
+        }),
+      });
+
+      if (!collaboratorResponse.ok) throw new Error("Failed to assign collaborators.");
+
+      onSave(updatedTask);
+      onHide();
+    } catch (error) {
+      console.error("Error saving task:", error);
+    }
   };
 
-  const addCollaborator = (email) => {
-    setCollaborators([...collaborators, email]);
-    setShowDropdown(false);
+  // ✅ Add & Remove Collaborators
+  const addCollaborator = (userId) => {
+    if (!collaborators.includes(userId)) {
+      setCollaborators([...collaborators, userId]);
+      setShowDropdown(false);
+    }
   };
 
-  const removeCollaborator = (email) => {
-    setCollaborators(collaborators.filter(a => a !== email));
+  const removeCollaborator = (userId) => {
+    setCollaborators(collaborators.filter(id => id !== userId));
   };
 
   return (
@@ -117,27 +194,26 @@ function TaskModal({ show, onHide, task, onSave }) {
               onChange={(e) => setSelectedProject(e.target.value)}
             >
               <option value="">Select a project</option>
-              {projectList.map((project, index) => (
-                <option key={index} value={project}>{project}</option>
+              {projects.map((project) => (
+                <option key={project.id} value={project.id}>{project.name}</option>
               ))}
             </Form.Select>
           </div>
         </div>
 
-        {/* Collaborators Dropdown - แสดงเฉพาะเมื่อเลือกโปรเจคแล้ว */}
+        {/* Collaborators Dropdown */}
         {selectedProject && (
           <div className="task-section-container" style={{ position: "relative" }}>
             <label>Collaborators</label>
             <div className="custom-assignee-dropdown" onClick={() => setShowDropdown(!showDropdown)}>
               <div className="selected-assignees-container">
                 {collaborators.length > 0 ? 
-                  collaborators.map(email => {
-                    const member = availableCollaborators.find(m => m.email === email);
+                  collaborators.map(userId => {
+                    const member = availableCollaborators.find(m => m.user_id === userId);
                     return member ? (
-                      <div key={member.email} className="selected-assignee">
-                        <img src={member.avatar} alt={member.name} className="assignee-avatar" />
-                        <span>{member.name}</span>
-                        <button className="remove-assignee-btn" onClick={() => removeCollaborator(member.email)}>✖</button>
+                      <div key={member.user_id} className="selected-assignee">
+                        <span>{member.username}</span>
+                        <button className="remove-assignee-btn" onClick={() => removeCollaborator(member.user_id)}>✖</button>
                       </div>
                     ) : null;
                   })
@@ -148,15 +224,14 @@ function TaskModal({ show, onHide, task, onSave }) {
             {showDropdown && (
               <div ref={dropdownRef} className="assignee-dropdown-list">
                 {availableCollaborators
-                  .filter(member => !collaborators.includes(member.email))
+                  .filter(member => !collaborators.includes(member.user_id))
                   .map(member => (
                   <div 
-                    key={member.email} 
+                    key={member.user_id} 
                     className="assignee-option"
-                    onClick={() => addCollaborator(member.email)}
+                    onClick={() => addCollaborator(member.user_id)}
                   >
-                    <img src={member.avatar} alt={member.name} className="assignee-avatar" />
-                    <span>{member.name} ({member.email})</span>
+                    <span>{member.username}</span>
                   </div>
                 ))}
               </div>

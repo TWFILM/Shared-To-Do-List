@@ -119,3 +119,36 @@ func (db *DBController) DeleteTask(c *gin.Context) {
 
 	c.JSON(http.StatusOK, gin.H{"message": "Task deleted successfully."})
 }
+
+// POST: Assign collaborators to a task
+func (db *DBController) AssignCollaborators(c *gin.Context) {
+	var request struct {
+		TaskID       uint   `json:"task_id" binding:"required"`
+		CollaboratorIDs []uint `json:"collaborator_ids" binding:"required"`
+	}
+
+	if err := c.ShouldBindJSON(&request); err != nil {
+		c.JSON(http.StatusBadRequest, gin.H{"message": "Invalid request body."})
+		return
+	}
+
+	// Delete existing collaborators for this task
+	if err := db.Database.Where("task_id = ?", request.TaskID).Delete(&models.TaskUser{}).Error; err != nil {
+		c.JSON(http.StatusInternalServerError, gin.H{"message": "Failed to remove previous collaborators."})
+		return
+	}
+
+	// Assign new collaborators
+	for _, userID := range request.CollaboratorIDs {
+		taskUser := models.TaskUser{
+			TaskID: request.TaskID,
+			UserID: userID,
+		}
+		if err := db.Database.Create(&taskUser).Error; err != nil {
+			c.JSON(http.StatusInternalServerError, gin.H{"message": "Failed to assign collaborators."})
+			return
+		}
+	}
+
+	c.JSON(http.StatusOK, gin.H{"message": "Collaborators assigned successfully."})
+}

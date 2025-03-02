@@ -78,7 +78,9 @@ const Projectcard = () => {
           <p className="no-project-message">There are no current projects.</p>
         ) : (
           projects.map((project, idx) => (
-            <div key={idx} className="project-item">
+            <div key={idx} className="project-item" 
+              onClick={() => navigate(`/project/${project.id}`, { state: { name: project.name } })} 
+            >
               <div className="project-icon">📄</div>
               <span className="project-name">{project.name}</span>
             </div>

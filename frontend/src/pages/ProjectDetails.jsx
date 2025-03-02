@@ -6,124 +6,129 @@ import TaskModal from "../components/TaskModal";
 import OverviewModal from "../components/OverviewModal";
 
 function ProjectDetails({ isSidebarOpen }) {
-    const { id } = useParams();
+    const { id } = useParams(); // Project ID
     const location = useLocation();
-
+    
     const projectName = location.state?.name || "Unknown Project";
     const [projectDescription, setProjectDescription] = useState(location.state?.description || "No description available.");
+    
+    const [tasks, setTasks] = useState([]);
     const [isAdding, setIsAdding] = useState(false);
     const [taskInput, setTaskInput] = useState('');
     const [taskAssignee, setTaskAssignee] = useState('');
     const [taskDueDate, setTaskDueDate] = useState('');
-    const [completedTask, setCompletedTask] = useState(null); // Track completed task
+    const [completedTask, setCompletedTask] = useState(null);
     const [selectedTask, setSelectedTask] = useState(null);
     const [modalShow, setModalShow] = useState(false);
     const [isOverviewOpen, setIsOverviewOpen] = useState(false);
     const taskRef = useRef(null);
 
-    useEffect(() => {
-        document.title = `My Project - ${projectName}`;
-    }, [projectName])
-    
-    const [tasks, setTasks] = useState([
-        { id: 1, name: "Design Homepage", assignee: "Alice", dueDate: "2025-03-05", completed: false },
-        { id: 2, name: "Fix Login Issue", assignee: "Bob", dueDate: "2025-03-10", completed: false }
-    ]);
-
     const [isInviteOpen, setIsInviteOpen] = useState(false);
     const [members, setMembers] = useState([]);
 
-    const addMember = (newMember) => {
-        setMembers((prev) => [...prev, newMember]);
+    useEffect(() => {
+        document.title = `My Project - ${projectName}`;
+        fetchTasks(); // Fetch tasks when component mounts
+    }, [id]); // Re-run when `id` (project_id) changes
+
+    // ✅ Fetch tasks from API
+    const fetchTasks = async () => {
+        try {
+            const response = await fetch(`http://localhost:3000/api/tasks?project_id=${id}`, {
+                method: "GET",
+                credentials: "include",
+            });
+
+            if (!response.ok) throw new Error("Failed to fetch tasks.");
+
+            const data = await response.json();
+            setTasks(data.results || []);
+        } catch (error) {
+            console.error("Error fetching tasks:", error);
+        }
     };
 
-
-    useEffect(() => {
-        function handleClickOutside(event) {
-            if (taskRef.current && !taskRef.current.contains(event.target)) {
-                setIsAdding(false);
-            }
-        }
-
-        if (isAdding) {
-            document.addEventListener("mousedown", handleClickOutside);
-        }
-
-        return () => {
-            document.removeEventListener("mousedown", handleClickOutside);
-        };
-    }, [isAdding]);
-
-
-    
-    const addTask = () => {
+    const addTask = async () => {
         if (taskInput.trim() !== '') {
             const newTask = {
-                id: tasks.length + 1,
                 name: taskInput,
-                assignee: taskAssignee,
-                dueDate: taskDueDate,
-                completed: false,
+                status: "processing",
+                due_date: taskDueDate ? new Date(taskDueDate).toISOString() : null,
+                project_id: parseInt(id), // Ensure project_id is sent correctly
             };
-            setTasks((prevTasks) => [newTask, ...prevTasks]); // Add to top
-            setTaskInput('');
-            setTaskAssignee('');
-            setTaskDueDate('');
-            setIsAdding(false); // Hide input row after adding
+
+            try {
+                const response = await fetch("http://localhost:3000/api/tasks", {
+                    method: "POST",
+                    headers: { "Content-Type": "application/json" },
+                    credentials: "include",
+                    body: JSON.stringify(newTask),
+                });
+
+                if (!response.ok) throw new Error("Failed to create task.");
+
+                fetchTasks(); // Refresh tasks after adding
+            } catch (error) {
+                console.error("Error adding task:", error);
+            }
+        }
+        setIsAdding(false);
+    };
+
+    const completeTask = async (taskId, currentStatus) => {
+        try {
+            if (currentStatus === "completed") {
+                await fetch(`http://localhost:3000/api/tasks/${taskId}`, {
+                    method: "DELETE",
+                    credentials: "include",
+                });
+            } else {
+                const updatedTask = { id: taskId, status: "completed" };
+
+                await fetch("http://localhost:3000/api/tasks", {
+                    method: "PATCH",
+                    headers: { "Content-Type": "application/json" },
+                    credentials: "include",
+                    body: JSON.stringify(updatedTask),
+                });
+            }
+
+            fetchTasks(); // Refresh tasks after update
+        } catch (error) {
+            console.error("Error updating task:", error);
         }
     };
 
-    const completeTask = (taskId) => {
-        const task = tasks.find(t => t.id === taskId);
-        if (task) {
-            setCompletedTask(task.name); // Show the popup with the task name
-        }
-    
-        setTasks((prevTasks) =>
-            prevTasks.map(task =>
-                task.id === taskId ? { ...task, completed: !task.completed } : task
-            )
-        );
-    
-        // Keep the popup visible for 3 seconds, then hide 
-        setTimeout(() => {
-            setCompletedTask(null);
-        }, 3000);
-    
-        // Remove task 
-        // setTimeout(() => {
-        //     setTasks((prevTasks) => prevTasks.filter(task => task.id !== taskId));
-        // }, 600);
-    };
+    const handleUpdateTask = async (updatedTask) => {
+        try {
+            const response = await fetch("http://localhost:3000/api/tasks", {
+                method: "PATCH",
+                headers: { "Content-Type": "application/json" },
+                credentials: "include",
+                body: JSON.stringify(updatedTask),
+            });
 
-    const handleUpdateTask = (updatedTask) => {
-        setTasks((prevTasks) =>
-            prevTasks.map((task) =>
-                task.id === updatedTask.id ? { ...task, ...updatedTask } : task
-            )
-        );
-
-        if (updatedTask.status === "completed") {
-            completeTask(updatedTask.id, updatedTask.status);
+            if (!response.ok) throw new Error("Failed to update task.");
+            
+            fetchTasks(); // Refresh tasks
+        } catch (error) {
+            console.error("Error updating task:", error);
         }
     };
 
     return (
         <div className={`projectDetails-container ${isSidebarOpen ? 'sidebar-open' : 'sidebar-closed'}`}>
             <div className="container">
-            <div className="project-header">
-                <div className="project-title">
-                    <h1>{projectName}</h1> <span className="sep">|</span>
-                    <span className="overview" onClick={() => setIsOverviewOpen(true)}>Overview</span>
-
+                <div className="project-header">
+                    <div className="project-title">
+                        <h1>{projectName}</h1> <span className="sep">|</span>
+                        <span className="overview" onClick={() => setIsOverviewOpen(true)}>Overview</span>
+                    </div>
+                    <div className="header-actions">
+                        <div className="add-task-proj" onClick={() => setIsAdding(true)}>+ Add task</div> 
+                        <div className="invite-btn" onClick={() => setIsInviteOpen(true)}>+ Invite</div>
+                    </div>
                 </div>
-                <div className="header-actions">
-                    <div className="add-task-proj" onClick={() => setIsAdding(true)}>+ Add task</div> 
-                    <div className="invite-btn" onClick={() => setIsInviteOpen(true)}>+ Invite</div>
-                </div>
-            </div>
-
-
 
                 <div className="project-content">
                     <div className="task-section">
@@ -136,7 +141,6 @@ function ProjectDetails({ isSidebarOpen }) {
                                 </tr>
                             </thead>
                             <tbody>
-                                {/* Show Input Row when Adding */}
                                 {isAdding && (
                                     <tr className="new-task-row" ref={taskRef}>
                                         <td>
@@ -151,15 +155,6 @@ function ProjectDetails({ isSidebarOpen }) {
                                         </td>
                                         <td>
                                             <input
-                                                type="text"
-                                                placeholder="Assign to..."
-                                                value={taskAssignee}
-                                                onChange={(e) => setTaskAssignee(e.target.value)}
-                                                onKeyDown={(e) => e.key === "Enter" && addTask()}
-                                            />
-                                        </td>
-                                        <td>
-                                            <input
                                                 type="date"
                                                 value={taskDueDate}
                                                 onChange={(e) => setTaskDueDate(e.target.value)}
@@ -169,24 +164,18 @@ function ProjectDetails({ isSidebarOpen }) {
                                     </tr>
                                 )}
 
-                                {/* Existing Tasks */}
                                 {tasks.map(task => (
                                     <tr key={task.id}>
-                                        <td onClick={(e) => {
-                                            if (!e.target.closest("input[type='checkbox']")) {
-                                                setSelectedTask(task);
-                                                setModalShow(true);
-                                            }
-                                        }}>
+                                        <td onClick={() => { setSelectedTask(task); setModalShow(true); }}>
                                             <input
                                                 type="checkbox"
-                                                checked={task.completed}
-                                                onChange={() => completeTask(task.id)}
+                                                checked={task.status === "completed"}
+                                                onChange={() => completeTask(task.id, task.status)}
                                             />
-                                            <span className="task-proj-name">{task.name}</span> {/* Apply class here */}
+                                            <span className="task-proj-name">{task.name}</span>
                                         </td>
-                                        <td>{task.assignee}</td>
-                                        <td>{task.dueDate}</td>
+                                        <td>{task.assignee || "N/A"}</td>
+                                        <td>{task.due_date ? task.due_date.split("T")[0] : "N/A"}</td>
                                     </tr>
                                 ))}
                             </tbody>
@@ -199,20 +188,13 @@ function ProjectDetails({ isSidebarOpen }) {
                         onSave={handleUpdateTask}
                     />
                 </div>
-                {/* Popup Notification */}
-                    {completedTask && (
-                        <div className="task-popup">
-                            ✅ Completed: <strong>{completedTask}</strong>
-                        </div>
-                    )}
-                 {/* Invite Modal */}
-                 <InviteModal 
+
+                <InviteModal 
                     show={isInviteOpen} 
                     onHide={() => setIsInviteOpen(false)} 
                     members={members} 
                     setMembers={setMembers}
-                    addMember={addMember}
-                    projectId={id} // Ensure this is passed
+                    projectId={id}
                 />
                 <OverviewModal 
                     show={isOverviewOpen} 

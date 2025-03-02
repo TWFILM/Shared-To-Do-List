@@ -82,7 +82,6 @@ function Task({ isSidebarOpen }) {
                 due_date: new Date(taskDueDate).toISOString(),
                 project_id: null,
             };
-
             try {
                 const response = await fetch("http://localhost:3000/api/tasks", {
                     method: "POST",
@@ -212,7 +211,7 @@ function Task({ isSidebarOpen }) {
                                         <td>{task.collaborator || "N/A"}</td>
                                         <td>
                                             <span className="project-badge">
-                                                {task.project_id || "N/A"}
+                                                {task.name || "N/A"}
                                             </span>
                                         </td>
                                     </motion.tr>
