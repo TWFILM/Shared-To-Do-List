@@ -30,10 +30,7 @@ function ProjectDetails({ isSidebarOpen }) {
     ]);
 
     const [isInviteOpen, setIsInviteOpen] = useState(false);
-    const [members, setMembers] = useState([
-        { name: "Alice", email: "alice@example.com", role: "Editor" },
-        { name: "Bob", email: "bob@example.com", role: "Viewer" }
-    ]);
+    const [members, setMembers] = useState([]);
 
     const addMember = (newMember) => {
         setMembers((prev) => [...prev, newMember]);
@@ -191,21 +188,14 @@ function ProjectDetails({ isSidebarOpen }) {
                         </div>
                     )}
                  {/* Invite Modal */}
-                    <InviteModal 
-                        show={isInviteOpen} 
-                        onHide={() => setIsInviteOpen(false)} 
-                        members={members} //pass list of members to modal
-                        setMembers={setMembers} //pass function of members
-                        addMember={addMember} //pass function of addmembers
-                    />
-                     {/* Overview Modal */}
-                    <OverviewModal 
-                        show={isOverviewOpen} 
-                        onHide={() => setIsOverviewOpen(false)} 
-                        projectDescription={projectDescription} 
-                        setProjectDescription={setProjectDescription}
-                        members={members}
-                    />
+                 <InviteModal 
+                    show={isInviteOpen} 
+                    onHide={() => setIsInviteOpen(false)} 
+                    members={members} 
+                    setMembers={setMembers}
+                    addMember={addMember}
+                    projectId={id} // Ensure this is passed
+                />
             </div>
         </div>
     );

@@ -73,6 +73,7 @@ func (db *DBController) CreateProject(c *gin.Context) {
 	projectUser := models.ProjectUser{
 		UserID: uint(userID.(int)), // Convert interface{} to uint
 		ProjectID: project.ID,
+		Role: "admin",
 	}
 	if err := db.Database.Create(&projectUser).Error; err != nil {
 		c.JSON(http.StatusInternalServerError, gin.H{"message": "project created, but failed to assign user."})
@@ -104,4 +105,62 @@ func (db *DBController) DeleteProject(c *gin.Context) {
 	db.Database.Delete(&projects, id)
 
 	c.JSON(http.StatusOK, gin.H{"message": http.StatusOK})
+}
+
+
+func (db *DBController) GetProjectUsers(c *gin.Context) {
+	var projectUsers []models.ProjectUser
+	userID := c.Query("user_id")
+	projectID := c.Query("project_id")
+
+	query := db.Database
+
+	if userID != "" {
+		query = query.Where("user_id = ?", userID)
+	}
+
+	if projectID != "" {
+		query = query.Where("project_id = ?", projectID)
+	}
+
+	if err := query.Find(&projectUsers).Error; err != nil {
+		c.JSON(http.StatusInternalServerError, gin.H{"message": "Failed to fetch project users."})
+		return
+	}
+
+	c.JSON(http.StatusOK, gin.H{"results": projectUsers})
+}
+
+// POST: Add a member to a project
+// POST: Add a member to a project OR update role if already exists
+func (db *DBController) AddProjectMember(c *gin.Context) {
+	var projectUser models.ProjectUser
+	if err := c.ShouldBindJSON(&projectUser); err != nil {
+		c.JSON(http.StatusBadRequest, gin.H{"message": "Invalid request body."})
+		return
+	}
+
+	// Check if the user is already in the project
+	var existingProjectUser models.ProjectUser
+	err := db.Database.Where("project_id = ? AND user_id = ?", projectUser.ProjectID, projectUser.UserID).
+		First(&existingProjectUser).Error
+
+	if err == nil {
+		// User already exists -> Update role instead
+		existingProjectUser.Role = projectUser.Role
+		if err := db.Database.Save(&existingProjectUser).Error; err != nil {
+			c.JSON(http.StatusInternalServerError, gin.H{"message": "Failed to update member role."})
+			return
+		}
+		c.JSON(http.StatusOK, gin.H{"message": "Member role updated successfully.", "results": existingProjectUser})
+		return
+	}
+
+	// If user is not in the project, add as a new member
+	if err := db.Database.Create(&projectUser).Error; err != nil {
+		c.JSON(http.StatusInternalServerError, gin.H{"message": "Failed to add member to project."})
+		return
+	}
+
+	c.JSON(http.StatusCreated, gin.H{"message": "Member added successfully.", "results": projectUser})
 }

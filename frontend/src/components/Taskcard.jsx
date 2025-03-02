@@ -91,7 +91,8 @@ const TaskCard = () => {
           credentials: "include",
           body: JSON.stringify(newTask),
         });
-
+        
+        console.log(response.status);
         if (response.status === 401) {
           alert("Please log in before creating task.");
           window.location.href = "/login";

@@ -15,6 +15,8 @@ func MigrateDB(db *gorm.DB) {
 	  CREATE TYPE task_status AS ENUM ('not_started', 'processing', 'reviewing', 'completed');
     DROP TYPE IF EXISTS project_status CASCADE;
 	  CREATE TYPE project_status AS ENUM ('not_started', 'processing', 'reviewing', 'completed');
+	DROP TYPE IF EXISTS project_role CASCADE;
+	  CREATE TYPE project_role AS ENUM ('admin', 'editor', 'viewer');	
 	`).Error; err != nil {
 		log.Fatalf("failed to create enum todo_status: %v", err)
 	}

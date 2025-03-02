@@ -145,17 +145,39 @@ func (db *DBController) Logout(c *gin.Context) {
 	c.JSON(http.StatusOK, gin.H{"message": "success"})
 }
 
-// get all user
+
 func (db *DBController) GetAllUsers(c *gin.Context) {
 	var users []models.User
+	id := c.Query("id")
 
+	if id != "" {
+		// Convert ID to integer
+		userID, err := strconv.Atoi(id)
+		if err != nil {
+			c.JSON(http.StatusBadRequest, gin.H{"error": "Invalid user ID"})
+			return
+		}
+
+		// Fetch single user
+		var user models.User
+		if err := db.Database.Where("id = ?", userID).First(&user).Error; err != nil {
+			c.JSON(http.StatusNotFound, gin.H{"error": "User not found"})
+			return
+		}
+
+		c.JSON(http.StatusOK, user) // Return single user
+		return
+	}
+
+	// Fetch all users if no ID provided
 	if err := db.Database.Find(&users).Error; err != nil {
 		c.JSON(http.StatusInternalServerError, gin.H{"error": "Could not fetch users"})
 		return
 	}
 
-	c.JSON(http.StatusOK, users)
+	c.JSON(http.StatusOK, users) // Return list of users
 }
+
 
 // Update user profile
 func (db *DBController) UpdateUserProfile(c *gin.Context) {

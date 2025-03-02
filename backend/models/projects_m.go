@@ -29,7 +29,7 @@ type ProjectUser struct {
 	ID        uint       `json:"id" gorm:"primaryKey"`
 	UserID    uint       `json:"user_id" gorm:"not null"`
 	ProjectID uint 		 `json:"project_id" gorm:"not null"`
-	RoleID    uint 		 `json:"role_id" gorm:"not null"`
+	Role    string 		 `json:"role" gorm:"type:project_role"`
 	CreatedAt time.Time  `json:"created_at" gorm:"autoCreateTime"`
 	UpdatedAt time.Time  `json:"updated_at" gorm:"autoUpdateTime"`	
 }
@@ -50,3 +50,22 @@ func (p *projectStatus) Scan(value interface{}) error {
 func (p projectStatus) Value() (driver.Value, error) {
 	return string(p), nil
 }
+
+type projectRole string
+
+const (
+	admin_p   projectRole = "admin"
+	editor_p  projectRole = "editor"
+	viewer_p  projectRole = "viewer"
+)
+
+
+func (p *projectRole) Scan(value interface{}) error {
+	*p = projectRole(value.([]byte))
+	return nil
+}
+
+func (p projectRole) Value() (driver.Value, error) {
+	return string(p), nil
+}
+

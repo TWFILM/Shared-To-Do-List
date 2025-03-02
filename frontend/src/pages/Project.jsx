@@ -59,7 +59,8 @@ function Project({ isSidebarOpen }) {
                 },
                 body: JSON.stringify(newProject),
             });
-    
+            
+            // console.log(response.status)
             if (response.status === 401) {
                 alert("Please log in before creating a project.");
                 window.location.href = "/login";

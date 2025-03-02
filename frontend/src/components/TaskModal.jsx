@@ -39,7 +39,7 @@ function TaskModal({ show, onHide, task, onSave }) {
       name: taskName,
       due_date: dueDate,
       description,
-      status: isCompleted ? "completed" : "not_started",
+      status: isCompleted ? "completed" : " ",
       assignees,
       project: selectedProject // ✅ บันทึกค่าโปรเจคที่เลือก
     };
