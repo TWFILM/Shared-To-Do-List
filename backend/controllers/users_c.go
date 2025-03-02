@@ -215,7 +215,21 @@ func (db *DBController) UpdateUserProfile(c *gin.Context) {
 	c.JSON(http.StatusOK, gin.H{"message": "Profile updated successfully", "user": user})
 }
 
+// CheckEmailExists ตรวจสอบว่าอีเมลมีอยู่แล้วหรือไม่
+func (db *DBController) CheckEmailExists(c *gin.Context) {
+	email := c.Query("email")
+	if email == "" {
+		c.JSON(http.StatusBadRequest, gin.H{"error": "Email parameter is required"})
+		return
+	}
 
+	var user models.User
+	if err := db.Database.Where("email = ?", email).First(&user).Error; err == nil {
+		c.JSON(http.StatusOK, gin.H{"exists": true}) // ✅ อีเมลซ้ำ
+	} else {
+		c.JSON(http.StatusOK, gin.H{"exists": false}) // ✅ อีเมลใช้ได้
+	}
+}
 
 // GenerateAvatarURL สร้าง URL Avatar อัตโนมัติจากอีเมลและชื่อ
 func GenerateAvatarURL(email, name string) string {

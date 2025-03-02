@@ -18,23 +18,39 @@ function UserProfileModal({ show, onHide, user, onSave }) {
     }
   }, [user]);
 
+  const checkEmailExists = async (email) => {
+    try {
+        const response = await fetch(`http://localhost:3000/api/check-email?email=${email}`);
+        const result = await response.json();
+        return result.exists; // ✅ คืนค่า true ถ้าอีเมลซ้ำ
+    } catch (error) {
+        console.error("Error checking email:", error);
+        return false; // ถ้าเกิด error ให้ถือว่าอีเมลไม่ซ้ำ
+    }
+  };
+
   // ✅ ฟังก์ชันตรวจสอบรูปแบบอีเมล
   const validateEmail = (email) => {
     const emailRegex = /^[^\s@]+@[^\s@]+$/;
     return emailRegex.test(email);
   };
 
-  // ✅ อัปเดตอีเมล และตรวจสอบความถูกต้อง
-  const handleEmailChange = (e) => {
+  const handleEmailChange = async (e) => {
     const newEmail = e.target.value;
     setEmail(newEmail);
-    
+
     if (!validateEmail(newEmail)) {
-        setEmailError("Invalid email format"); // ✅ แสดง error ถ้ารูปแบบไม่ถูกต้อง
+        setEmailError("Invalid email format");
     } else {
-        setEmailError(""); // ✅ ลบ error ถ้ารูปแบบถูกต้อง
+        const emailExists = await checkEmailExists(newEmail);
+        if (emailExists && newEmail !== user.email) {
+            setEmailError("Email is already in use"); // ✅ แจ้งเตือนถ้าอีเมลถูกใช้แล้ว
+        } else {
+            setEmailError(""); // ✅ ล้าง error ถ้าอีเมลสามารถใช้ได้
+        }
     }
   };
+
 
   const handleSave = async () => {
     if (isLocalUser && !password) {

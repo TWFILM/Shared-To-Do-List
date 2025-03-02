@@ -15,6 +15,7 @@ func SetUserRoutes(router *gin.RouterGroup, db *gorm.DB) {
 	router.POST("register", ctrls.Register) // POST
 	router.POST("logout", ctrls.Logout)     // POST
 	router.GET("users", ctrls.GetAllUsers)
-	router.PUT("user/update", ctrls.UpdateUserProfile) // ✅ API อัปเดตข้อมูลผู้ใช้
+	router.PUT("user/update", ctrls.UpdateUserProfile)
+	router.GET("check-email", ctrls.CheckEmailExists) 
 }
 
