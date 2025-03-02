@@ -8,19 +8,27 @@ function TaskModal({ show, onHide, task, onSave }) {
   const [dueDate, setDueDate] = useState("");
   const [description, setDescription] = useState("");
   const [isCompleted, setIsCompleted] = useState(false);
-  const [assignees, setAssignees] = useState([]); 
-  const [selectedProject, setSelectedProject] = useState(""); // ✅ เพิ่ม State สำหรับโปรเจค
+  const [selectedProject, setSelectedProject] = useState(""); 
+  const [availableCollaborators, setAvailableCollaborators] = useState([]);
+  const [collaborators, setCollaborators] = useState([]);
   const [showDropdown, setShowDropdown] = useState(false);
   const dropdownRef = useRef(null);
 
-  const projectMembers = [
-    { id: "1", name: "Alice", email: "alice@example.com", avatar: "https://i.pravatar.cc/40?img=1" },
-    { id: "2", name: "Bob", email: "bob@example.com", avatar: "https://i.pravatar.cc/40?img=2" },
-    { id: "3", name: "Charlie", email: "charlie@example.com", avatar: "https://i.pravatar.cc/40?img=3" },
-    { id: "4", name: "David", email: "david@example.com", avatar: "https://i.pravatar.cc/40?img=4" }
-  ];
-
-  const projectList = ["Project Alpha", "Project Beta", "Project Gamma", "Project Delta"]; // ✅ Mock Data
+  // ✅ Hardcoded Projects and Members
+  const projectData = {
+    "Project Alpha": [
+      { id: "1", name: "Alice", email: "alice@example.com", avatar: "https://i.pravatar.cc/40?img=1" },
+      { id: "2", name: "Bob", email: "bob@example.com", avatar: "https://i.pravatar.cc/40?img=2" }
+    ],
+    "Project Beta": [
+      { id: "3", name: "Charlie", email: "charlie@example.com", avatar: "https://i.pravatar.cc/40?img=3" },
+      { id: "4", name: "David", email: "david@example.com", avatar: "https://i.pravatar.cc/40?img=4" }
+    ],
+    "Project Gamma": [
+      { id: "5", name: "Eve", email: "eve@example.com", avatar: "https://i.pravatar.cc/40?img=5" }
+    ]
+  };
+  const projectList = Object.keys(projectData);
 
   useEffect(() => {
     if (task) {
@@ -28,10 +36,21 @@ function TaskModal({ show, onHide, task, onSave }) {
       setDueDate(task.due_date?.split("T")[0] || "");
       setDescription(task.description || "");
       setIsCompleted(task.status === "completed");
-      setAssignees(task.assignees || []);
-      setSelectedProject(task.project || ""); // ✅ โหลดค่าโปรเจค
+      setSelectedProject(task.project || "");
+      setCollaborators(task.collaborators || []);
     }
   }, [task]);
+
+  // ✅ อัปเดตรายชื่อ Collaborators ตามโปรเจคที่เลือก
+  useEffect(() => {
+    if (selectedProject) {
+      setAvailableCollaborators(projectData[selectedProject] || []);
+      setCollaborators([]); // Reset when project changes
+    } else {
+      setAvailableCollaborators([]);
+      setCollaborators([]);
+    }
+  }, [selectedProject]);
 
   const handleSave = () => {
     const updatedTask = {
@@ -40,20 +59,20 @@ function TaskModal({ show, onHide, task, onSave }) {
       due_date: dueDate,
       description,
       status: isCompleted ? "completed" : " ",
-      assignees,
-      project: selectedProject // ✅ บันทึกค่าโปรเจคที่เลือก
+      collaborators,
+      project: selectedProject
     };
     onSave(updatedTask);
     onHide();
   };
 
-  const addAssignee = (email) => {
-    setAssignees([...assignees, email]);
+  const addCollaborator = (email) => {
+    setCollaborators([...collaborators, email]);
     setShowDropdown(false);
   };
 
-  const removeAssignee = (email) => {
-    setAssignees(assignees.filter(a => a !== email));
+  const removeCollaborator = (email) => {
+    setCollaborators(collaborators.filter(a => a !== email));
   };
 
   return (
@@ -76,44 +95,6 @@ function TaskModal({ show, onHide, task, onSave }) {
             value={taskName}
             onChange={(e) => setTaskName(e.target.value)}
           />
-        </div>
-
-        {/* Assignees Dropdown */}
-        <div className="task-section-container" style={{ position: "relative" }}>
-          <label>Assignees</label>
-          <div className="custom-assignee-dropdown" onClick={() => setShowDropdown(!showDropdown)}>
-            <div className="selected-assignees-container">
-              {assignees.length > 0 ? 
-                assignees.map(email => {
-                  const member = projectMembers.find(m => m.email === email);
-                  return member ? (
-                    <div key={member.email} className="selected-assignee">
-                      <img src={member.avatar} alt={member.name} className="assignee-avatar" />
-                      <span>{member.name}</span>
-                      <button className="remove-assignee-btn" onClick={() => removeAssignee(member.email)}>✖</button>
-                    </div>
-                  ) : null;
-                })
-              : <span className="placeholder-text">Select assignees</span>}
-            </div>
-          </div>
-
-          {showDropdown && (
-            <div ref={dropdownRef} className="assignee-dropdown-list">
-              {projectMembers
-                .filter(member => !assignees.includes(member.email))
-                .map(member => (
-                <div 
-                  key={member.email} 
-                  className="assignee-option"
-                  onClick={() => addAssignee(member.email)}
-                >
-                  <img src={member.avatar} alt={member.name} className="assignee-avatar" />
-                  <span>{member.name} ({member.email})</span>
-                </div>
-              ))}
-            </div>
-          )}
         </div>
 
         {/* Due Date & Project Selection */}
@@ -142,6 +123,46 @@ function TaskModal({ show, onHide, task, onSave }) {
             </Form.Select>
           </div>
         </div>
+
+        {/* Collaborators Dropdown - แสดงเฉพาะเมื่อเลือกโปรเจคแล้ว */}
+        {selectedProject && (
+          <div className="task-section-container" style={{ position: "relative" }}>
+            <label>Collaborators</label>
+            <div className="custom-assignee-dropdown" onClick={() => setShowDropdown(!showDropdown)}>
+              <div className="selected-assignees-container">
+                {collaborators.length > 0 ? 
+                  collaborators.map(email => {
+                    const member = availableCollaborators.find(m => m.email === email);
+                    return member ? (
+                      <div key={member.email} className="selected-assignee">
+                        <img src={member.avatar} alt={member.name} className="assignee-avatar" />
+                        <span>{member.name}</span>
+                        <button className="remove-assignee-btn" onClick={() => removeCollaborator(member.email)}>✖</button>
+                      </div>
+                    ) : null;
+                  })
+                : <span className="placeholder-text">Select collaborators</span>}
+              </div>
+            </div>
+
+            {showDropdown && (
+              <div ref={dropdownRef} className="assignee-dropdown-list">
+                {availableCollaborators
+                  .filter(member => !collaborators.includes(member.email))
+                  .map(member => (
+                  <div 
+                    key={member.email} 
+                    className="assignee-option"
+                    onClick={() => addCollaborator(member.email)}
+                  >
+                    <img src={member.avatar} alt={member.name} className="assignee-avatar" />
+                    <span>{member.name} ({member.email})</span>
+                  </div>
+                ))}
+              </div>
+            )}
+          </div>
+        )}
 
         <div className="task-section-container">
           <Form.Label>Description</Form.Label>
