@@ -5,7 +5,7 @@ import "../static/App.css";
 import CalendarApp from "../components/CalendarApp";
 import UserProfileModal from "../components/UserProfileModal";
 
-function App({ isSidebarOpen, username: initialUsername, avatar: initialAvatar, email: initialEmail, login_method }) {
+function App({ isSidebarOpen, username: initialUsername, avatar: initialAvatar, email: initialEmail }) {
   const [username, setUsername] = useState(initialUsername);
   const [email, setEmail] = useState(initialEmail);
   const [avatar, setAvatar] = useState(initialAvatar);
@@ -20,12 +20,16 @@ function App({ isSidebarOpen, username: initialUsername, avatar: initialAvatar, 
     setCurrentDate(now.toLocaleDateString("en-US", options));
 
     const hours = now.getHours();
-    if (hours < 12) {
-      setGreeting("Good morning");
+    if (hours < 6) {
+      setGreeting("Good early morning 🌙☕");
+    } else if (hours < 12) {
+      setGreeting("Good morning ☀️🔋");
+    } else if (hours < 15) {
+      setGreeting("Good midday 🌞✨");
     } else if (hours < 18) {
-      setGreeting("Good afternoon");
+      setGreeting("Good afternoon 🌤️🪫");
     } else {
-      setGreeting("Good evening");
+      setGreeting("Good evening 🌙🌆");
     }
 
     setUsername(initialUsername);

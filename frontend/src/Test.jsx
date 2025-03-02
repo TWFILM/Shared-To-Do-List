@@ -99,7 +99,6 @@ function Test() {
                 username={username}
                 avatar={avatar}
                 email={email}
-                login_method={login_method} // ✅ ส่งค่า login_method ไปที่ App.jsx
               />
             }
           />
