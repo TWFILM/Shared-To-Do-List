@@ -1,5 +1,5 @@
 import '../static/Task.css';
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useRef } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import TaskModal from "../components/TaskModal";
 
@@ -12,6 +12,23 @@ function Task({ isSidebarOpen }) {
     const [isAdding, setIsAdding] = useState(false);
     const [selectedTask, setSelectedTask] = useState(null);
     const [modalShow, setModalShow] = useState(false);
+    const taskRef = useRef(null);
+
+    useEffect(() => {
+        function handleClickOutside(event) {
+            if (taskRef.current && !taskRef.current.contains(event.target)) {
+                setIsAdding(false);
+            }
+        }
+
+        if (isAdding) {
+            document.addEventListener("mousedown", handleClickOutside);
+        }
+
+        return () => {
+            document.removeEventListener("mousedown", handleClickOutside);
+        };
+    }, [isAdding]);
 
     useEffect(() => {
         fetchTasks();
@@ -83,6 +100,9 @@ function Task({ isSidebarOpen }) {
                 await fetchTasks(); // Refresh tasks after adding
             } catch (error) {
                 console.error("Error adding task:", error);
+            } finally {
+                setTaskInput('');
+                setTaskDueDate('');
             }
         }
         setIsAdding(false);
@@ -112,13 +132,13 @@ function Task({ isSidebarOpen }) {
                             <tr className='topic'>
                                 <th>Task name</th>
                                 <th>Due date</th>
-                                <th>Collaborators</th>
                                 <th>Projects</th>
+                                <th>Collaborators</th>
                             </tr>
                         </thead>
                         <tbody>
                             {isAdding && (
-                                <tr className='new-task-row'>
+                                <tr className='new-task-row' ref={taskRef}>
                                     <td>
                                         <input  
                                             className='name-task'
@@ -139,6 +159,18 @@ function Task({ isSidebarOpen }) {
                                         />
                                     </td>
                                     <td>
+                                        <select 
+                                            className="project-task"
+                                            value={taskProject}
+                                            onChange={(e) => setTaskProject(e.target.value)}
+                                            onKeyDown={(e) => e.key === "Enter" && addTask()}
+                                        >   <option value="N/A">N/A</option>
+                                            <option value="project1">Project 1</option>
+                                            <option value="project2">Project 2</option>
+                                            <option value="project3">Project 3</option>
+                                        </select> 
+                                    </td>
+                                    <td>
                                         <input  
                                             className="collaborator-task"
                                             type="text"
@@ -147,18 +179,6 @@ function Task({ isSidebarOpen }) {
                                             onChange={(e) => setTaskCollaborator(e.target.value)}
                                             onKeyDown={(e) => e.key === "Enter" && addTask()}
                                         />
-                                    </td>
-                                    <td>
-                                        <select 
-                                            className="project-task"
-                                            value={taskProject}
-                                            onChange={(e) => setTaskProject(e.target.value)}
-                                            onKeyDown={(e) => e.key === "Enter" && addTask()}
-                                        >
-                                            <option value="project1">Project 1</option>
-                                            <option value="project2">Project 2</option>
-                                            <option value="project3">Project 3</option>
-                                        </select> 
                                     </td>
                                 </tr>
                             )}

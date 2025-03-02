@@ -152,6 +152,13 @@
     border-left: none;
 }
 
+.task-table td:first-child {
+    display: flex;
+    align-items: center;
+    gap: 10px; /* Adds spacing between checkbox and task name */
+    padding-left: 10px; /* Slight padding to improve alignment */
+}
+
 /* Remove rightmost border from last column */
 .task-table th:last-child,
 .task-table td:last-child {
@@ -235,7 +242,13 @@
 }
 
 
-
+.task-proj-name {
+    white-space: nowrap; 
+    overflow: hidden; 
+    text-overflow: ellipsis; /* Adds "..." for long text */
+    max-width: 200px; /* Adjust based on your column width */
+    display: inline-block;
+}
 
 
 

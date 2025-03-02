@@ -1,7 +1,7 @@
 import { useParams, useLocation } from "react-router-dom";
 import '../static/ProjectDetails.css';
 import InviteModal from '../components/InviteModal';
-import { useState, useEffect } from "react";
+import { useState, useEffect, useRef } from "react";
 import TaskModal from "../components/TaskModal";
 import OverviewModal from "../components/OverviewModal";
 
@@ -19,6 +19,7 @@ function ProjectDetails({ isSidebarOpen }) {
     const [selectedTask, setSelectedTask] = useState(null);
     const [modalShow, setModalShow] = useState(false);
     const [isOverviewOpen, setIsOverviewOpen] = useState(false);
+    const taskRef = useRef(null);
 
     useEffect(() => {
         document.title = `My Project - ${projectName}`;
@@ -35,6 +36,23 @@ function ProjectDetails({ isSidebarOpen }) {
     const addMember = (newMember) => {
         setMembers((prev) => [...prev, newMember]);
     };
+
+
+    useEffect(() => {
+        function handleClickOutside(event) {
+            if (taskRef.current && !taskRef.current.contains(event.target)) {
+                setIsAdding(false);
+            }
+        }
+
+        if (isAdding) {
+            document.addEventListener("mousedown", handleClickOutside);
+        }
+
+        return () => {
+            document.removeEventListener("mousedown", handleClickOutside);
+        };
+    }, [isAdding]);
 
 
     
@@ -120,7 +138,7 @@ function ProjectDetails({ isSidebarOpen }) {
                             <tbody>
                                 {/* Show Input Row when Adding */}
                                 {isAdding && (
-                                    <tr className="new-task-row">
+                                    <tr className="new-task-row" ref={taskRef}>
                                         <td>
                                             <input
                                                 type="text"
@@ -165,7 +183,7 @@ function ProjectDetails({ isSidebarOpen }) {
                                                 checked={task.completed}
                                                 onChange={() => completeTask(task.id)}
                                             />
-                                            {task.name}
+                                            <span className="task-proj-name">{task.name}</span> {/* Apply class here */}
                                         </td>
                                         <td>{task.assignee}</td>
                                         <td>{task.dueDate}</td>
@@ -195,6 +213,13 @@ function ProjectDetails({ isSidebarOpen }) {
                     setMembers={setMembers}
                     addMember={addMember}
                     projectId={id} // Ensure this is passed
+                />
+                <OverviewModal 
+                    show={isOverviewOpen} 
+                    onHide={() => setIsOverviewOpen(false)} 
+                    projectDescription={projectDescription} 
+                    setProjectDescription={setProjectDescription}
+                    members={members}
                 />
             </div>
         </div>

@@ -287,38 +287,6 @@
     background-size: 18px;
   } */
   
-  select#projects {
-    background-color: rgba(56, 56, 56, 0);
-    color: #fff;
-    border: none;
-    /* padding: 5px; */
-    margin-top: 5px;
-    margin-left: 10px;
-    font-size: 13px;
-    border-radius: 6px;
-    outline: none;
-    cursor: pointer;
-    transition: background-color 0.3s ease-in-out;
-    text-align: center;
-    width: 70px;
-    height: 30px;
-    /* appearance: none; */
-    -webkit-appearance: none;
-    /* position: relative; */
-    float: right;
-  }
-
-  /* hover effect */
-  select#projects:hover {
-    background-color: #7c7c7c4c;
-  }
-  
-  /* option styles */
-  select#projects option {
-    background-color: #252525;
-    color: #fff;
-    /* padding: 5px; */
-  }
   
 
   /* Smoothly fade and slide-in animation */

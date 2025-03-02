@@ -151,17 +151,6 @@ const TaskCard = () => {
               onChange={(e) => setTaskDueDate(e.target.value)}
               onKeyDown={(e) => e.key === "Enter" && addTask()}
             />
-            <select
-              name="project"
-              id="projects"
-              value={taskProject}
-              onChange={(e) => setTaskProject(e.target.value)}
-              onKeyDown={(e) => e.key === "Enter" && addTask()}
-            >
-              <option value="">Select Project</option>
-              <option value="1">Project 1</option>
-              <option value="2">Project 2</option>
-            </select>
           </li>
         )}
 
