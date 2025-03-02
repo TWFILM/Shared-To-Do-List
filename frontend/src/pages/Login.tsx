@@ -10,7 +10,7 @@ const Login = (props: {
   fetchUser: () => void;
 }) => {
   useEffect(() => {
-    document.title = "Login";
+    document.title = "Todo-List - Login";
   }, []);
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");

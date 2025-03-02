@@ -10,6 +10,7 @@ function Project({ isSidebarOpen }) {
     // const [projectIcon, setProjectIcon] = useState();
 
     useEffect(() => {
+        document.title = "Todo-List - My Project";
         fetchProjects();
     }, [])
   

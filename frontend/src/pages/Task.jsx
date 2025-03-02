@@ -15,6 +15,7 @@ function Task({ isSidebarOpen }) {
 
     useEffect(() => {
         fetchTasks();
+        document.title = "Todo-List - My Task";
     }, []);
 
     const fetchTasks = async () => {

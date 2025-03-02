@@ -1,7 +1,7 @@
 import { useParams, useLocation } from "react-router-dom";
 import '../static/ProjectDetails.css';
 import InviteModal from '../components/InviteModal';
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import TaskModal from "../components/TaskModal";
 import OverviewModal from "../components/OverviewModal";
 
@@ -19,10 +19,11 @@ function ProjectDetails({ isSidebarOpen }) {
     const [selectedTask, setSelectedTask] = useState(null);
     const [modalShow, setModalShow] = useState(false);
     const [isOverviewOpen, setIsOverviewOpen] = useState(false);
+
+    useEffect(() => {
+        document.title = `My Project - ${projectName}`;
+    }, [projectName])
     
-
-   
-
     const [tasks, setTasks] = useState([
         { id: 1, name: "Design Homepage", assignee: "Alice", dueDate: "2025-03-05", completed: false },
         { id: 2, name: "Fix Login Issue", assignee: "Bob", dueDate: "2025-03-10", completed: false }

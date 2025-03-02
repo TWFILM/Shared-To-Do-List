@@ -7,7 +7,7 @@ import githubLogo from "../assets/github-logo.svg";
 
 const Register = () => {
   useEffect(() => {
-    document.title = "Sign Up";
+    document.title = "Todo-List - Sign Up";
   }, []);
   const [username, setUsername] = useState("");
   const [email, setEmail] = useState("");

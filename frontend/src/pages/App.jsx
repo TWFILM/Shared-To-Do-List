@@ -3,7 +3,7 @@ import TaskCard from "../components/Taskcard";
 import Projectcard from "../components/Projectcard";
 import "../static/App.css";
 import CalendarApp from "../components/CalendarApp";
-import UserProfileModal from "../components/UserProfileModal"; // ✅ นำเข้า Modal ใหม่
+import UserProfileModal from "../components/UserProfileModal";
 
 function App({ isSidebarOpen, username: initialUsername, avatar: initialAvatar, email: initialEmail, login_method }) {
   const [username, setUsername] = useState(initialUsername);
@@ -14,6 +14,7 @@ function App({ isSidebarOpen, username: initialUsername, avatar: initialAvatar, 
   const [showUserModal, setShowUserModal] = useState(false);
 
   useEffect(() => {
+    document.title = "Todo-List - Home";
     const now = new Date();
     const options = { weekday: "long", month: "long", day: "numeric" };
     setCurrentDate(now.toLocaleDateString("en-US", options));
