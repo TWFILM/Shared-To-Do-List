@@ -10,7 +10,7 @@ body {
     color: white;
     padding: 25px;
     border-radius: 12px;
-    height: 90%;
+    /* height: 90%; */
     width: 550px;
     border: rgba(116, 116, 116, 0.5) solid 0.3px;
     transition:  box-shadow 0.2s ease;
@@ -121,3 +121,9 @@ body {
     background-color: #555;
   }
   
+  .no-project-message {
+    text-align: center;
+    font-size: 15px;
+    color: #888888a9;
+    margin-top: 10px;
+  }

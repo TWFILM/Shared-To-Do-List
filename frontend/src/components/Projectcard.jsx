@@ -70,10 +70,10 @@ const Projectcard = () => {
         </button>
       </div>
 
-      {/* Scrollable project list */}
+      
       <div className="project-list">
         {projects.length === 0 ? (
-          <p className="empty-message">No projects yet. Create one! 🚀</p>
+          <p className="no-project-message">There are no current projects.</p>
         ) : (
           projects.map((project, idx) => (
             <div key={idx} className="project-item">
