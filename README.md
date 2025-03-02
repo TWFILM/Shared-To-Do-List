@@ -9,7 +9,7 @@
 
 ### Tech Stack:
 
-- **Frontend:** REACT ,HTML5, CSS, JavaScript
+- **Frontend:** REACT ,HTML5, CSS, JavaScript, TypeScript
 - **Backend:** GIN, GORM, Golang
 - **Database:** Postgres
 
