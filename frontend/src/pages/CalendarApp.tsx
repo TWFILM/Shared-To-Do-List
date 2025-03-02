@@ -70,10 +70,10 @@ const CalendarApp: React.FC = (isSidebarOpen) => {
   useEffect(() => {
     const fetchEvents = async () => {
       try {
-        const resTodo = await fetch("http://localhost:3000/api/tasks/user", {
-          method: "GET",
-          credentials: "include",
-        });
+        // const resTodo = await fetch("http://localhost:3000/api/tasks/user", {
+        //   method: "GET",
+        //   credentials: "include",
+        // });
 
         const resTask = await fetch("http://localhost:3000/api/tasks/user", {
           method: "GET",
@@ -88,19 +88,18 @@ const CalendarApp: React.FC = (isSidebarOpen) => {
           },
         );
 
-        console.log(resTodo);
-        const dataTodo = (await resTodo.json()).results as Todo[];
+        // const dataTodo = (await resTodo.json()).results as Todo[];
         const dataTask = (await resTask.json()).results as Task[];
         const dataProject = (await resProject.json()).results as Project[];
 
-        console.log("Mapped Events:", [dataTodo, dataTask, dataProject]); // Log events before setting state
+        // console.log("Mapped Events:", [dataTodo, dataTask, dataProject]); // Log events before setting state
         // Convert database models into calendar-compatible events
-        const todos: CalendarEvent[] = dataTodo.map((todo) => ({
-          id: `todo-${todo.id}`,
-          title: `📌 Todo: ${todo.name}`,
-          start: todo.created_at,
-          end: todo.updated_at || todo.created_at,
-        }));
+        // const todos: CalendarEvent[] = dataTodo.map((todo) => ({
+        //   id: `todo-${todo.id}`,
+        //   title: `📌 Todo: ${todo.name}`,
+        //   start: todo.created_at,
+        //   end: todo.updated_at || todo.created_at,
+        // }));
 
         const tasks: CalendarEvent[] = dataTask.map((task) => ({
           id: `task-${task.id}`,
@@ -119,7 +118,7 @@ const CalendarApp: React.FC = (isSidebarOpen) => {
         // for checking
         // console.log("Mapped Events:", [...todos, ...projects, ...tasks]); // Log events before setting state
 
-        calendar.events.set([...todos, ...projects, ...tasks]);
+        calendar.events.set([...projects, ...tasks]);
       } catch (error) {
         console.error("Error fetching events:", error);
       }

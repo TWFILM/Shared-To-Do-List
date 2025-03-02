@@ -41,7 +41,7 @@
   --sx-internal-color-text: #ffffff;
 }
 
-.sx-react-calendar-wrapper :hover {
-  /* --sx-border: rgba(116, 116, 116, 0.8) solid 0.9px; */
-  box-shadow: 0 0 10px rgba(9, 9, 9, 0.5);
-}
+/* .sx-react-calendar-wrapper :hover { */
+/* --sx-border: rgba(116, 116, 116, 0.8) solid 0.9px; */
+/* box-shadow: 0 0 10px rgba(9, 9, 9, 0.5); */
+/* } */

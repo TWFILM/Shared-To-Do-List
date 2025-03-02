@@ -6,6 +6,8 @@ import "../static/Taskcard.css";
 const TaskCard = () => {
   const [tasks, setTasks] = useState([]);
   const [filterTaskStatus, setFilterTaskStatus] = useState("processing");
+  const [isAdding, setIsAdding] = useState(false);
+  const [newlyAddedTaskId, setNewlyAddedTaskId] = useState(null);
 
   useEffect(() => {
     fetchTasks();
@@ -53,6 +55,43 @@ const TaskCard = () => {
     }
   };
 
+  const addTask = async () => {
+    if (taskInput.trim() !== "") {
+      const newTask = {
+        name: taskInput,
+        description: "",
+        status: "processing",
+        due_date: new Date(taskDueDate).toISOString(),
+        project_id: null,
+      };
+
+      try {
+        const response = await fetch("http://localhost:3000/api/tasks", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          credentials: "include",
+          body: JSON.stringify(newTask),
+        });
+
+        if (response.status === 401) {
+          alert("Please log in before creating a task.");
+          window.location.href = "/login";
+          return;
+        }
+
+        const data = await response.json();
+        setTasks((prevTasks) => [data.results, ...prevTasks]);
+
+        setTaskInput("");
+        setTaskDueDate("");
+        setNewlyAddedTaskId(data.results.id);
+      } catch (error) {
+        console.error("Error adding task:", error);
+      }
+    }
+    setIsAdding(false);
+  };
+
   return (
     <div className="task-card">
       <div className="task-header">
@@ -81,6 +120,35 @@ const TaskCard = () => {
       </div>
 
       <ul className="task-list">
+        {isAdding && filterTaskStatus === "processing" && (
+          <li>
+            <input
+              className="new-task"
+              type="text"
+              placeholder="Write a task name"
+              value={taskInput}
+              onChange={(e) => setTaskInput(e.target.value)}
+              autoFocus
+            />
+            <input
+              className="date-picker"
+              type="date"
+              value={taskDueDate}
+              onChange={(e) => setTaskDueDate(e.target.value)}
+            />
+            <select
+              name="project"
+              id="projects"
+              value={taskProject}
+              onChange={(e) => setTaskProject(e.target.value)}
+            >
+              <option value="">Select Project</option>
+              <option value="1">Project 1</option>
+              <option value="2">Project 2</option>
+            </select>
+          </li>
+        )}
+
         <AnimatePresence>
           {tasks.map((task) => (
             <motion.li
