@@ -6,15 +6,19 @@ body {
 }
 
 .project-card {
-    background-color: #252525;
+    flex: 1;
+    background-color: #1e1e1e;
     color: white;
-    padding: 25px;
+    padding: 20px;
     border-radius: 12px;
-    /* height: 90%; */
-    width: 550px;
+    min-width: 350px;
+    max-width: 48%;
+    min-height: 250px;
+    overflow: hidden;
     border: rgba(116, 116, 116, 0.5) solid 0.3px;
     transition:  box-shadow 0.2s ease;
     transition: border 0.3 ease;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
   }
 
   .project-card:hover {

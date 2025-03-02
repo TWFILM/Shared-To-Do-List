@@ -1,20 +1,23 @@
   .task-card {
-    background-color: #252525;
+    flex: 1;
+    background-color: #1e1e1e;
     color: white;
-    padding: 25px;
+    padding: 20px;
     border-radius: 10px;
-    width: 550px;
+    min-width: 350px;
+    max-width: 48%;
+    min-height: 250px;
+    overflow: hidden;
     border: #74747480 solid 0.3px;
     transition:  box-shadow 0.2s ease;
     transition: border 0.3 ease;
-    /* box-shadow: 0 4px 8px rgba(0, 0, 0, 0.3); */
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
   }
 
   .task-card:hover {
     border: rgba(116, 116, 116, 0.8) solid 0.9px;
     box-shadow: 0 0 10px rgba(23, 23, 23, 0.5);
   }
-
   
   .task-header {
     display: inline-block;
