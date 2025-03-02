@@ -12,13 +12,16 @@ import Project from "./pages/Project";
 import menuicon from "./assets/menu.svg";
 import CalendarApp from "./components/CalendarApp";
 import ProjectDetails from "./pages/ProjectDetails";
+import UserProfileModal from "./components/UserProfileModal";
+
 
 function Test() {
   const [email, setEmail] = useState("");
   const [username, setUsername] = useState("");
   const [avatar, setAvatar] = useState("");
-  const [loginMethod, setLoginMethod] = useState(""); // ✅ เพิ่ม state สำหรับ login_method
+  const [login_method, setLoginMethod] = useState(""); // ✅ เพิ่ม state สำหรับ login_method
   const [isSidebarOpen, setIsSidebarOpen] = useState(false);
+  const [showProfileModal, setShowProfileModal] = useState(false);
 
   const toggleSidebar = () => {
     setIsSidebarOpen(!isSidebarOpen);
@@ -32,10 +35,12 @@ function Test() {
       });
 
       const content = await response.json();
-      setUsername(content.username);
-      setEmail(content.email);
-      setAvatar(content.avatar);
-      setLoginMethod(content.login_method); // ✅ ดึง login_method จาก API
+      if (content) {
+        setUsername(content.username);
+        setEmail(content.email);
+        setAvatar(content.avatar); // ✅ ดึง avatar ที่อัปเดตแล้ว
+        setLoginMethod(content.login_method);
+      }
 
       console.log("User Data:", content);
     } catch (error) {
@@ -49,7 +54,24 @@ function Test() {
 
   return (
     <Router>
-      <Nav email={email} setName={setEmail} />
+      <Nav 
+        email={email} 
+        avatar={avatar} 
+        setName={setEmail} 
+        setShowProfileModal={setShowProfileModal} // ✅ ส่งฟังก์ชันเปิด Modal ไปที่ Nav
+      />
+
+      <UserProfileModal
+        show={showProfileModal}
+        onHide={() => setShowProfileModal(false)}
+        user={{ username, email, avatar, login_method }}
+        onSave={async () => {
+          await fetchUser(); // ✅ รอให้ fetchUser ทำงานเสร็จก่อน
+          setShowProfileModal(false);
+        }}
+      />
+
+
       <Sidebar toggleSidebar={toggleSidebar} isSidebarOpen={isSidebarOpen} />
 
       {!isSidebarOpen && (
@@ -77,7 +99,7 @@ function Test() {
                 username={username}
                 avatar={avatar}
                 email={email}
-                login_method={loginMethod} // ✅ ส่งค่า login_method ไปที่ App.jsx
+                login_method={login_method} // ✅ ส่งค่า login_method ไปที่ App.jsx
               />
             }
           />

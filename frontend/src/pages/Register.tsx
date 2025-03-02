@@ -22,9 +22,10 @@ const Register = () => {
     e.preventDefault();
 
     let valid = true;
+    const trimmedUsername = username.trim(); // ✅ ตัดช่องว่างหน้า-หลัง
 
-    if (!username) {
-      setUsernameError(" *");
+    if (!trimmedUsername) {
+      setUsernameError(" * Username cannot be empty or spaces only");
       valid = false;
     }
 
@@ -45,7 +46,7 @@ const Register = () => {
     const response = await fetch("http://localhost:3000/api/register", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ username, email, password }),
+      body: JSON.stringify({ username: trimmedUsername, email, password }),
     });
 
     setIsLoading(false);

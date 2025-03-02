@@ -1,19 +1,50 @@
-.nav-item {
-    display: flex;
-    justify-content: flex-end;
-    width: 100%;
-    /* border: red solid 1px; */
-}
-
-.navbar-nav {
-    display: flex;
-    justify-content: flex-end;
-    align-items: center;
-    gap: 10px; /* Adds spacing between items */
-}
-
-/* Ensure the container respects flex positioning */
-.container-fluid {
+.avatar-container {
+    position: relative;
     display: flex;
     align-items: center;
+}
+
+.user-avatar {
+    width: 70px !important;
+    /* ✅ ปรับให้เท่ากับ App.css */
+    height: 70px !important;
+    border-radius: 50%;
+    object-fit: cover;
+    /* ✅ ป้องกันภาพบิดเบี้ยว */
+    box-shadow: 0 6px 12px rgba(0, 0, 0, 0.3) !important;
+    /* ✅ เพิ่มเงาให้เหมือนกัน */
+    transition: transform 0.2s ease-in-out;
+    background-color: transparent !important;
+}
+
+.user-avatar:hover {
+    transform: scale(1.1);
+}
+
+.dropdown-menu-custom {
+    position: absolute;
+    top: 50px;
+    right: 0;
+    background: #222;
+    border-radius: 10px;
+    padding: 10px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+    width: 180px;
+    display: flex;
+    flex-direction: column;
+    z-index: 1000;
+}
+
+.dropdown-item {
+    color: white;
+    background: none;
+    border: none;
+    text-align: left;
+    padding: 10px;
+    cursor: pointer;
+    transition: background 0.2s;
+}
+
+.dropdown-item:hover {
+    background: rgba(255, 255, 255, 0.1);
 }

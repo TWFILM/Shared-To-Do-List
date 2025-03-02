@@ -53,6 +53,12 @@ function UserProfileModal({ show, onHide, user, onSave }) {
 
 
   const handleSave = async () => {
+    const trimmedUsername = username.trim(); // ✅ ตัด space หน้า-หลัง
+    if (!trimmedUsername) {
+        setError("Username cannot be empty or spaces only.");
+        return;
+    }
+
     if (isLocalUser && !password) {
         setError("Please enter your password to confirm changes.");
         return;
@@ -62,6 +68,7 @@ function UserProfileModal({ show, onHide, user, onSave }) {
         setError("Please fix errors before saving.");
         return;
     }
+
     setError("");
     setLoading(true);
 
@@ -70,7 +77,7 @@ function UserProfileModal({ show, onHide, user, onSave }) {
             method: "PUT",
             headers: { "Content-Type": "application/json" },
             credentials: "include",
-            body: JSON.stringify({ username, email, password }),
+            body: JSON.stringify({ username: trimmedUsername, email, password }),
         });
 
         const data = await response.json();
@@ -79,8 +86,11 @@ function UserProfileModal({ show, onHide, user, onSave }) {
         }
 
         console.log("Profile updated:", data);
-        onSave(data.user); // ✅ ส่งข้อมูลที่อัปเดตแล้วกลับไปที่ App.jsx
-        onHide();
+        await onSave().then(() => {
+          setTimeout(() => {
+              onHide();
+          }, 500);
+        });
     } catch (error) {
         setError(error.message);
     } finally {

@@ -1,49 +1,85 @@
-import React from 'react';
-import {Link, useFetcher} from "react-router-dom";
+import React, { useState, useEffect, useRef } from "react";
+import { useNavigate } from "react-router-dom";
+import { Link } from "react-router-dom";
 import "bootstrap/dist/css/bootstrap.min.css";
-import '../static/Nav.css'
+import "../static/Nav.css";
 
-const Nav = (props: { email: string, setName: (email: string) => void}) => {
-    const logout = async () => {
-        await fetch('http://localhost:3000/api/logout', {
-            method: 'POST',
-            headers: {'Content-Type': 'application/json'},
-            credentials: 'include',
-        });
+const Nav = ({ email, avatar, setName, setShowProfileModal }) => {
+    const [dropdownOpen, setDropdownOpen] = useState(false);
+    const navigate = useNavigate();
+    const dropdownRef = useRef(null);
 
-        props.setName("");
-    }
+    const handleLogout = async () => {
+        try {
+            await fetch("http://localhost:3000/api/logout", { 
+                method: "POST", 
+                credentials: "include" 
+            });
 
-    let menu;
-    const email = props.email || "";
+            setName(""); 
+            navigate("/login"); 
+        } catch (error) {
+            console.error("Logout failed:", error);
+        }
+    };
 
-    if (!email) {
-        menu = (
-            <ul className="navbar-nav bg-transparent ms-auto">
-                <li className="nav-item active">
-                    <Link to="/login" className="nav-link">Login</Link>
-                </li>
-                <li className="nav-item active">
-                    <Link to="/register" className="nav-link">Register</Link>
-                </li>
-            </ul>
-        )
-    } else if (email.length > 0){
-        menu = (
-            <ul className="navbar-nav bg-transparent ms-auto">
-                <li className="nav-item active">
-                    <Link to="/login" className="nav-link" onClick={logout}>Logout</Link>
-                </li>
-            </ul>
-        )
-    }
+    const toggleDropdown = () => {
+        setDropdownOpen(!dropdownOpen);
+    };
+
+    const closeDropdown = () => {
+        setDropdownOpen(false);
+    };
+
+    useEffect(() => {
+        function handleClickOutside(event) {
+            if (dropdownRef.current && !dropdownRef.current.contains(event.target)) {
+                closeDropdown(); 
+            }
+        }
+
+        document.addEventListener("mousedown", handleClickOutside);
+        return () => {
+            document.removeEventListener("mousedown", handleClickOutside);
+        };
+    }, []);
 
     return (
-        <nav className="navbar navbar-expand-md navbar-dark bg-dark mb-4 bg-transparent">
-            <div className="container-fluid">
-                {/* <Link to="/" className="navbar-brand">Home</Link> */}
-                <div className="collapse navbar-collapse justify-content-end">
-                    {menu}
+        <nav className="navbar navbar-expand navbar-dark bg-dark mb-4 bg-transparent">
+            <div className="container-fluid justify-content-end">
+                <div className="avatar-container" ref={dropdownRef}>
+                    <img
+                        src={avatar || "https://ui-avatars.com/api/?name=User"}
+                        alt="User Avatar"
+                        className="user-avatar"
+                        onClick={toggleDropdown}
+                    />
+
+                    {dropdownOpen && (
+                        <div className="dropdown-menu-custom">
+                            {!email ? (
+                                <>
+                                    <Link to="/login" className="dropdown-item" onClick={closeDropdown}>Login</Link>
+                                    <Link to="/register" className="dropdown-item" onClick={closeDropdown}>Register</Link>
+                                </>
+                            ) : (
+                                <>
+                                    <button className="dropdown-item" onClick={() => { 
+                                        setShowProfileModal(true);
+                                        closeDropdown();
+                                    }}>
+                                        Edit Profile
+                                    </button>
+                                    <button className="dropdown-item" onClick={() => {
+                                        closeDropdown(); 
+                                        handleLogout();
+                                    }}>
+                                        Logout
+                                    </button>
+                                </>
+                            )}
+                        </div>
+                    )}
                 </div>
             </div>
         </nav>

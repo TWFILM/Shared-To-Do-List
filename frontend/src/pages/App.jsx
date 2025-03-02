@@ -28,8 +28,10 @@ function App({ isSidebarOpen, username: initialUsername, avatar: initialAvatar, 
       setGreeting("Good evening");
     }
 
-    fetchUser();
-  }, []);
+    setUsername(initialUsername);
+    setEmail(initialEmail);
+    setAvatar(initialAvatar); // ✅ อัปเดต avatar เมื่อมีการเปลี่ยนแปลง
+  }, [initialUsername, initialEmail, initialAvatar]); // ✅ ให้ useEffect ทำงานเมื่อค่าเปลี่ยน
 
   const fetchUser = async () => {
     try {
@@ -69,8 +71,6 @@ function App({ isSidebarOpen, username: initialUsername, avatar: initialAvatar, 
                 alt="User Avatar"
                 className="user-avatar"
                 referrerPolicy="no-referrer"
-                onClick={() => setShowUserModal(true)}
-                style={{ cursor: "pointer" }}
               />
             )}
             <h2>
@@ -88,14 +88,6 @@ function App({ isSidebarOpen, username: initialUsername, avatar: initialAvatar, 
           <CalendarApp />
         </div>
       </div>
-
-      {/* ✅ ใช้ Modal ใหม่ */}
-      <UserProfileModal
-        show={showUserModal}
-        onHide={() => setShowUserModal(false)}
-        user={{ username, email, avatar, login_method }}
-        onSave={handleSaveProfile}
-      />
     </div>
   );
 }
