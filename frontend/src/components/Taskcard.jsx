@@ -163,7 +163,11 @@ const TaskCard = () => {
             </select>
           </li>
         )}
-        
+
+        {tasks.length === 0 && !isAdding && (
+          <p className="no-tasks-message">There are no current tasks.</p>
+        )}
+
         <AnimatePresence mode="popLayout">
           {tasks.map((task) => (
             <motion.li

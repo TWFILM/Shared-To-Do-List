@@ -333,6 +333,12 @@
     }
   }
 
-
+  .no-tasks-message {
+    text-align: center;
+    font-size: 15px;
+    color: #888888a9;
+    margin-top: 60px;
+  }
+  
 
   
