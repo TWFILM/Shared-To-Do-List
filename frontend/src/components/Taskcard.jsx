@@ -168,7 +168,7 @@ const TaskCard = () => {
           {tasks.map((task) => (
             <motion.li
               key={task.id}
-              layout  // Keeps layout smooth without triggering animations
+              layout  
               initial={{ opacity: 0, x: 50 }} 
               animate={{ opacity: 1, x: 0 }}
               exit={{ opacity: 0, x: 50 }} 
@@ -178,6 +178,7 @@ const TaskCard = () => {
             >
               <input
                 type="checkbox"
+                onClick={(e) => e.stopPropagation()} 
                 onChange={() => completeTask(task.id, task.status)}
               />
               <span className="task-text">{task.name}</span>
