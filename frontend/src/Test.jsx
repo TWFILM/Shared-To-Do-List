@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from "react";
-import { BrowserRouter as Router, Routes, Route, Link } from "react-router-dom";
+import { BrowserRouter as Router, Routes, Route, Link, useLocation, useNavigate } from "react-router-dom";
 import "./Test.css";
 import Nav from "./components/Nav";
 import Home from "./pages/Home";
@@ -53,7 +53,9 @@ function Test() {
   }, []);
 
   return (
+    
     <Router>
+      
       <Nav 
         email={email} 
         avatar={avatar} 
@@ -110,18 +112,26 @@ function Test() {
             path="/projects"
             element={<Project isSidebarOpen={isSidebarOpen} />}
           />
-          <Route
-            path="/calendar"
-            element={<CalendarApp isSidebarOpen={isSidebarOpen} />}
-          />
-          <Route
-            path="/project/:id"
-            element={<ProjectDetails isSidebarOpen={isSidebarOpen} />}
-          />
+          <Route path="/calendar" element={<CalendarApp />} />
+          <Route path="/project/:id" element={<ProjectDetails isSidebarOpen={isSidebarOpen} />} />
+          <Route path="/" element={<Blank email={email}/>}/>
         </Routes>
       </main>
     </Router>
   );
+}
+
+function Blank({email}) {
+  const navigate = useNavigate();
+  
+  if (email && email.length > 0) {
+     navigate("/home", {replace: true})
+  } else {
+    navigate("/login")
+  }
+  
+  
+  return null
 }
 
 export default Test;

@@ -6,5 +6,6 @@ if [ "$APP_ENV" = "development" ]; then
   exec "$@"
 elif [ "$APP_ENV" = "production" ]; then
   npm run build
+  npm run start
 fi
 
