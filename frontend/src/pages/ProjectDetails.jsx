@@ -6,284 +6,290 @@ import TaskModal from "../components/TaskModal";
 import OverviewModal from "../components/OverviewModal";
 
 function ProjectDetails({ isSidebarOpen }) {
-	const { id } = useParams(); // Project ID
-	const location = useLocation();
+  const { id } = useParams(); // Project ID
+  const location = useLocation();
 
-	const projectName = location.state?.name || "Unknown Project";
-	const [projectDescription, setProjectDescription] = useState(
-		location.state?.description || "No description available.",
-	);
+  const projectName = location.state?.name || "Unknown Project";
+  const [projectDescription, setProjectDescription] = useState(
+    location.state?.description || "No description available.",
+  );
 
-	const [tasks, setTasks] = useState([]);
-	const [isAdding, setIsAdding] = useState(false);
-	const [taskInput, setTaskInput] = useState("");
-	const [taskDueDate, setTaskDueDate] = useState("");
-	const [selectedCollaborators, setSelectedCollaborators] = useState([]);
-	const [collaborators, setCollaborators] = useState([]);
-	const [showDropdown, setShowDropdown] = useState(false);
-	const dropdownRef = useRef(null);
+  const [tasks, setTasks] = useState([]);
+  const [isAdding, setIsAdding] = useState(false);
+  const [taskInput, setTaskInput] = useState("");
+  const [taskDueDate, setTaskDueDate] = useState("");
+  const [selectedCollaborators, setSelectedCollaborators] = useState([]);
+  const [collaborators, setCollaborators] = useState([]);
+  const [showDropdown, setShowDropdown] = useState(false);
+  const dropdownRef = useRef(null);
 
-	const [selectedTask, setSelectedTask] = useState(null);
-	const [modalShow, setModalShow] = useState(false);
-	const [isOverviewOpen, setIsOverviewOpen] = useState(false);
-	const taskRef = useRef(null);
+  const [selectedTask, setSelectedTask] = useState(null);
+  const [modalShow, setModalShow] = useState(false);
+  const [isOverviewOpen, setIsOverviewOpen] = useState(false);
+  const taskRef = useRef(null);
 
-	const [isInviteOpen, setIsInviteOpen] = useState(false);
-	const [members, setMembers] = useState([]);
-	const [adminProjects, setAdminProjects] = useState([]);
-	const [userId, setUserId] = useState(null);
+  const [isInviteOpen, setIsInviteOpen] = useState(false);
+  const [members, setMembers] = useState([]);
+  const [adminProjects, setAdminProjects] = useState([]);
+  const [userId, setUserId] = useState(null);
 
-	useEffect(() => {
-        function handleClickOutside(event) {
-            if (taskRef.current && !taskRef.current.contains(event.target)) {
-                setIsAdding(false);
-            }
-        }
+  useEffect(() => {
+    function handleClickOutside(event) {
+      if (taskRef.current && !taskRef.current.contains(event.target)) {
+        setIsAdding(false);
+      }
+    }
 
-        if (isAdding) {
-            document.addEventListener("mousedown", handleClickOutside);
-        }
+    if (isAdding) {
+      document.addEventListener("mousedown", handleClickOutside);
+    }
 
-        return () => {
-            document.removeEventListener("mousedown", handleClickOutside);
+    return () => {
+      document.removeEventListener("mousedown", handleClickOutside);
+    };
+  }, [isAdding]);
+
+  useEffect(() => {
+    document.title = `My Project - ${projectName}`;
+    fetchUser();
+    fetchTasks();
+  }, [id]);
+
+  const fetchUser = async () => {
+    try {
+      const response = await fetch("http://localhost:3000/api/user", {
+        method: "GET",
+        credentials: "include",
+      });
+      const data = await response.json();
+
+      if (data && data.id) {
+        setUserId(data.id);
+        await fetchAdminProjects(data.id);
+      }
+    } catch (error) {
+      console.error("Error getting user:", error);
+    }
+  };
+
+  const fetchAdminProjects = async (userId) => {
+    try {
+      const response = await fetch(
+        `http://localhost:3000/api/project_user?user_id=${userId}&project_id=${id}`,
+        {
+          method: "GET",
+          credentials: "include",
+        },
+      );
+      const data = await response.json();
+
+      const adminProjectIds =
+        data.results
+          ?.filter((project) => project.role === "admin")
+          .map((project) => project.project_id) || [];
+
+      setAdminProjects(adminProjectIds);
+    } catch (error) {
+      console.error("Error fetching admin projects:", error);
+    }
+  };
+
+  useEffect(() => {
+    if (userId) {
+      fetchProjectMembers(userId); // ✅ Now fetch only when `userId` is available
+    }
+  }, [userId]); // ✅ Runs when `userId` updates
+
+  const fetchTasks = async () => {
+    try {
+      const response = await fetch(
+        `http://localhost:3000/api/tasks?project_id=${id}`,
+        {
+          method: "GET",
+          credentials: "include",
+        },
+      );
+      const data = await response.json();
+      // console.log("projects",data.results);
+      setTasks(data.results || []);
+    } catch (error) {
+      console.error("Error fetching tasks:", error);
+    }
+  };
+
+  const fetchProjectMembers = async () => {
+    try {
+      const response = await fetch(
+        `http://localhost:3000/api/project_user?project_id=${id}`,
+        {
+          method: "GET",
+          credentials: "include",
+        },
+      );
+
+      if (!response.ok) throw new Error("Failed to fetch project members.");
+
+      const membersData = await response.json();
+      console.log("userid", userId);
+      const filteredMembers = membersData.results.filter(
+        (member) => member.user_id !== userId,
+      );
+      console.log("filter", filteredMembers);
+
+      const usersResponse = await fetch("http://localhost:3000/api/users", {
+        method: "GET",
+        credentials: "include",
+      });
+
+      if (!usersResponse.ok) throw new Error("Failed to fetch users.");
+
+      const usersData = await usersResponse.json();
+
+      const updatedCollaborators = filteredMembers.map((member) => {
+        const userDetails = usersData.find(
+          (user) => user.id === member.user_id,
+        );
+        return {
+          id: member.user_id,
+          name: userDetails ? userDetails.username : "Unknown User",
+          email: userDetails ? userDetails.email : "Unknown Email",
         };
-    }, [isAdding]);
+      });
 
-	useEffect(() => {
-		document.title = `My Project - ${projectName}`;
-		fetchUser();
-		fetchTasks();
-	}, [id]);
+      setCollaborators(updatedCollaborators);
+    } catch (error) {
+      console.error("Error fetching project members:", error);
+    }
+  };
 
-	const fetchUser = async () => {
-		try {
-		const response = await fetch("http://localhost:3000/api/user", {
-			method: "GET",
-			credentials: "include",
-		});
-		const data = await response.json();
+  // Call this when the component loads
+  useEffect(() => {
+    fetchProjectMembers();
+  }, [id]);
 
-		if (data && data.id) {
-			setUserId(data.id);
-			await fetchAdminProjects(data.id);
-		}
-		} catch (error) {
-		console.error("Error getting user:", error);
-		}
-	};
+  const addTask = async () => {
+    if (taskInput.trim() !== "") {
+      const newTask = {
+        name: taskInput,
+        description: "",
+        status: "processing",
+        due_date: taskDueDate ? new Date(taskDueDate).toISOString() : null,
+        project_id: parseInt(id), // Ensure project ID is used
+      };
 
-	
+      try {
+        const response = await fetch("http://localhost:3000/api/tasks", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          credentials: "include",
+          body: JSON.stringify(newTask),
+        });
 
-	const fetchAdminProjects = async (userId) => {
-		try {
-		const response = await fetch(
-			`http://localhost:3000/api/project_user?user_id=${userId}&project_id=${id}`,
-			{
-			method: "GET",
-			credentials: "include",
-			},
-		);
-		const data = await response.json();
+        if (!response.ok) throw new Error("Failed to create task.");
 
-		const adminProjectIds =
-			data.results
-			?.filter((project) => project.role === "admin")
-			.map((project) => project.project_id) || [];
+        const taskData = await response.json();
+        const taskId = taskData.results.id; // Get task ID
 
-		setAdminProjects(adminProjectIds);
-		} catch (error) {
-		console.error("Error fetching admin projects:", error);
-		}
-	};
+        // Assign multiple collaborators to the task
+        if (selectedCollaborators.length > 0) {
+          await assignCollaborators(taskId, selectedCollaborators);
+        }
 
-	useEffect(() => {
-		if (userId) {
-			fetchProjectMembers(userId); // ✅ Now fetch only when `userId` is available
-		}
-	}, [userId]); // ✅ Runs when `userId` updates
-	
+        await fetchTasks(); // Refresh task list
+      } catch (error) {
+        console.error("Error adding task:", error);
+      } finally {
+        setTaskInput("");
+        setTaskDueDate("");
+        // setTaskProject('');
+        setSelectedCollaborators([]); // Clear selection
+        setIsAdding(false);
+      }
+    }
+  };
 
-	const fetchTasks = async () => {
-		try {
-		const response = await fetch(
-			`http://localhost:3000/api/tasks?project_id=${id}`,
-			{
-			method: "GET",
-			credentials: "include",
-			},
-		);
-		const data = await response.json();
-		// console.log("projects",data.results);
-		setTasks(data.results || []);
-		} catch (error) {
-		console.error("Error fetching tasks:", error);
-		}
-	};
+  // Function to assign collaborators
+  const assignCollaborators = async (taskId, collaboratorIds) => {
+    try {
+      const response = await fetch(
+        "http://localhost:3000/api/tasks/assign_collaborators",
+        {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          credentials: "include",
+          body: JSON.stringify({
+            task_id: parseInt(taskId), // Ensure task ID is a number
+            collaborator_ids: collaboratorIds.map((id) => parseInt(id)), // Ensure all IDs are numbers
+          }),
+        },
+      );
 
-	const fetchProjectMembers = async () => {
-		try {
-			const response = await fetch(`http://localhost:3000/api/project_user?project_id=${id}`, {
-				method: "GET",
-				credentials: "include",
-			});
+      if (!response.ok) throw new Error("Failed to assign collaborators.");
 
-			if (!response.ok) throw new Error("Failed to fetch project members.");
+      console.log("✅ Collaborators assigned successfully.");
+    } catch (error) {
+      console.error("❌ Error assigning collaborators:", error);
+    }
+  };
 
-			const membersData = await response.json();
-			console.log("userid", userId);
-			const filteredMembers = membersData.results.filter(member => member.user_id !== userId);
-			console.log("filter",filteredMembers);
+  const completeTask = async (taskId, currentStatus) => {
+    try {
+      if (currentStatus === "completed") {
+        await fetch(`http://localhost:3000/api/tasks/${taskId}`, {
+          method: "DELETE",
+          credentials: "include",
+        });
+      } else {
+        const updatedTask = { id: taskId, status: "completed" };
 
-			const usersResponse = await fetch("http://localhost:3000/api/users", {
-				method: "GET",
-				credentials: "include",
-			});
+        await fetch("http://localhost:3000/api/tasks", {
+          method: "PATCH",
+          headers: { "Content-Type": "application/json" },
+          credentials: "include",
+          body: JSON.stringify(updatedTask),
+        });
+      }
 
-			if (!usersResponse.ok) throw new Error("Failed to fetch users.");
+      fetchTasks();
+    } catch (error) {
+      console.error("Error updating task:", error);
+    }
+  };
 
-			const usersData = await usersResponse.json();
+  const handleUpdateTask = async (updatedTask) => {
+    try {
+      const response = await fetch("http://localhost:3000/api/tasks", {
+        method: "PATCH",
+        headers: { "Content-Type": "application/json" },
+        credentials: "include",
+        body: JSON.stringify(updatedTask),
+      });
 
-			const updatedCollaborators = filteredMembers.map(member => {
-				const userDetails = usersData.find(user => user.id === member.user_id);
-				return {
-					id: member.user_id,
-					name: userDetails ? userDetails.username : "Unknown User",
-					email: userDetails ? userDetails.email : "Unknown Email",
-				};
-			});
+      if (!response.ok) throw new Error("Failed to update task.");
 
-			setCollaborators(updatedCollaborators);
-		} catch (error) {
-			console.error("Error fetching project members:", error);
-		}
-	};
-
-	// Call this when the component loads
-	useEffect(() => {
-		fetchProjectMembers();
-	}, [id]);
-
-
-	const addTask = async () => {
-		if (taskInput.trim() !== "") {
-			const newTask = {
-				name: taskInput,
-				description: "",
-				status: "processing",
-				due_date: taskDueDate ? new Date(taskDueDate).toISOString() : null,
-				project_id: parseInt(id), // Ensure project ID is used
-			};
-
-			try {
-				const response = await fetch("http://localhost:3000/api/tasks", {
-					method: "POST",
-					headers: { "Content-Type": "application/json" },
-					credentials: "include",
-					body: JSON.stringify(newTask),
-				});
-
-				if (!response.ok) throw new Error("Failed to create task.");
-
-				const taskData = await response.json();
-				const taskId = taskData.results.id; // Get task ID
-
-				// Assign multiple collaborators to the task
-				if (selectedCollaborators.length > 0) {
-					await assignCollaborators(taskId, selectedCollaborators);
-				}
-
-				await fetchTasks(); // Refresh task list
-			} catch (error) {
-				console.error("Error adding task:", error);
-			} finally {
-				setTaskInput('');
-                setTaskDueDate('');
-                // setTaskProject('');
-                setSelectedCollaborators([]); // Clear selection
-                setIsAdding(false);
-			}
-		}
-	};
-
-	// Function to assign collaborators
-	const assignCollaborators = async (taskId, collaboratorIds) => {
-		try {
-			const response = await fetch("http://localhost:3000/api/tasks/assign_collaborators", {
-				method: "POST",
-				headers: { "Content-Type": "application/json" },
-				credentials: "include",
-				body: JSON.stringify({
-					task_id: parseInt(taskId), // Ensure task ID is a number
-					collaborator_ids: collaboratorIds.map(id => parseInt(id)), // Ensure all IDs are numbers
-				}),
-			});
-
-			if (!response.ok) throw new Error("Failed to assign collaborators.");
-
-			console.log("✅ Collaborators assigned successfully.");
-		} catch (error) {
-			console.error("❌ Error assigning collaborators:", error);
-		}
-	};
-
-
-	const completeTask = async (taskId, currentStatus) => {
-		try {
-		if (currentStatus === "completed") {
-			await fetch(`http://localhost:3000/api/tasks/${taskId}`, {
-			method: "DELETE",
-			credentials: "include",
-			});
-		} else {
-			const updatedTask = { id: taskId, status: "completed" };
-
-			await fetch("http://localhost:3000/api/tasks", {
-			method: "PATCH",
-			headers: { "Content-Type": "application/json" },
-			credentials: "include",
-			body: JSON.stringify(updatedTask),
-			});
-		}
-
-		fetchTasks();
-		} catch (error) {
-		console.error("Error updating task:", error);
-		}
-	};
-
-	const handleUpdateTask = async (updatedTask) => {
-		try {
-		const response = await fetch("http://localhost:3000/api/tasks", {
-			method: "PATCH",
-			headers: { "Content-Type": "application/json" },
-			credentials: "include",
-			body: JSON.stringify(updatedTask),
-		});
-
-		if (!response.ok) throw new Error("Failed to update task.");
-
-		fetchTasks();
-		} catch (error) {
-		console.error("Error updating task:", error);
-		}
-	};
+      fetchTasks();
+    } catch (error) {
+      console.error("Error updating task:", error);
+    }
+  };
 
   const getProjectName = (projectId) => {
-	const project = projects.find((p) => p.id === projectId);
-	return project ? project.name : null;
-	};
+    const project = projects.find((p) => p.id === projectId);
+    return project ? project.name : null;
+  };
 
-	const addCollaborator = (userId) => {
-		if (!selectedCollaborators.includes(userId)) {
-			setSelectedCollaborators([...selectedCollaborators, userId]);
-		}
-	};
+  const addCollaborator = (userId) => {
+    if (!selectedCollaborators.includes(userId)) {
+      setSelectedCollaborators([...selectedCollaborators, userId]);
+    }
+  };
 
-	const removeCollaborator = (userId) => {
-		setSelectedCollaborators(selectedCollaborators.filter(id => id !== userId));
-	};
+  const removeCollaborator = (userId) => {
+    setSelectedCollaborators(
+      selectedCollaborators.filter((id) => id !== userId),
+    );
+  };
 
-  
   const handleInviteClose = () => {
     setIsInviteOpen(false);
     fetchProjectMembers(); // ✅ Re-fetch members when modal closes
@@ -291,8 +297,7 @@ function ProjectDetails({ isSidebarOpen }) {
 
   useEffect(() => {
     setCollaborators(members); // ✅ Sync collaborators with updated members list
-  }, [members]); // Runs whenever members update  
-  
+  }, [members]); // Runs whenever members update
 
   // Check if the user is an admin for the current project
   const isAdmin = adminProjects.includes(parseInt(id));
@@ -328,10 +333,10 @@ function ProjectDetails({ isSidebarOpen }) {
             <table className="task-table">
               <thead className="table-head">
                 <tr>
-					<th>Task name</th>
-					<th>Due date</th>
-					<th>Status</th>
-					<th>Collaborators</th>
+                  <th>Task name</th>
+                  <th>Due date</th>
+                  <th>Status</th>
+                  <th>Collaborators</th>
                 </tr>
               </thead>
               <tbody>
@@ -357,51 +362,76 @@ function ProjectDetails({ isSidebarOpen }) {
                     </td>
 
                     <td>
-                        <span className="status-badge status-processing">Processing</span> {/* กำหนดค่าเริ่มต้นเป็น Processing เท่านั้น */}
+                      <span className="status-badge status-processing">
+                        Processing
+                      </span>{" "}
+                      {/* กำหนดค่าเริ่มต้นเป็น Processing เท่านั้น */}
                     </td>
 
                     <td>
-						<div className="task-section-container" style={{ position: "relative" }}>
-							<div className="custom-assignee-dropdown" onClick={() => setShowDropdown(!showDropdown)}>
-								<div className="selected-assignees-container">
-									{selectedCollaborators.length > 0 ? 
-									selectedCollaborators.map(userId => {
-										const member = collaborators.find(m => m.id === userId);
-										return member ? (
-										<div key={member.id} className="selected-assignee">
-											<span>{member.name}</span>
-											<button 
-											className="remove-assignee-btn" 
-											onClick={(e) => {
-												e.stopPropagation(); // Prevent dropdown toggle
-												removeCollaborator(member.id);
-											}}
-											>✖</button>
-										</div>
-										) : null;
-									})
-									: <span className="placeholder-text">Select collaborators</span>}
-								</div>
-							</div>
+                      <div
+                        className="task-section-container"
+                        style={{ position: "relative" }}
+                      >
+                        <div
+                          className="custom-assignee-dropdown"
+                          onClick={() => setShowDropdown(!showDropdown)}
+                        >
+                          <div className="selected-assignees-container">
+                            {selectedCollaborators.length > 0 ? (
+                              selectedCollaborators.map((userId) => {
+                                const member = collaborators.find(
+                                  (m) => m.id === userId,
+                                );
+                                return member ? (
+                                  <div
+                                    key={member.id}
+                                    className="selected-assignee"
+                                  >
+                                    <span>{member.name}</span>
+                                    <button
+                                      className="remove-assignee-btn"
+                                      onClick={(e) => {
+                                        e.stopPropagation(); // Prevent dropdown toggle
+                                        removeCollaborator(member.id);
+                                      }}
+                                    >
+                                      ✖
+                                    </button>
+                                  </div>
+                                ) : null;
+                              })
+                            ) : (
+                              <span className="placeholder-text">
+                                Select collaborators
+                              </span>
+                            )}
+                          </div>
+                        </div>
 
-							{showDropdown && (
-							<div ref={dropdownRef} className="assignee-dropdown-list">
-								{collaborators
-								.filter(member => !selectedCollaborators.includes(member.id))
-								.map(member => (
-								<div 
-									key={member.id} 
-									className="assignee-option"
-									onClick={() => addCollaborator(member.id)}
-								>
-									<span>{member.name}</span>
-								</div>
-								))}
-							</div>
-							)}
-						</div>
-					</td>
-
+                        {showDropdown && (
+                          <div
+                            ref={dropdownRef}
+                            className="assignee-dropdown-list"
+                          >
+                            {collaborators
+                              .filter(
+                                (member) =>
+                                  !selectedCollaborators.includes(member.id),
+                              )
+                              .map((member) => (
+                                <div
+                                  key={member.id}
+                                  className="assignee-option"
+                                  onClick={() => addCollaborator(member.id)}
+                                >
+                                  <span>{member.name}</span>
+                                </div>
+                              ))}
+                          </div>
+                        )}
+                      </div>
+                    </td>
                   </tr>
                 )}
 
@@ -413,26 +443,31 @@ function ProjectDetails({ isSidebarOpen }) {
                         setModalShow(true);
                       }}
                     >
-                      <input
-                        type="checkbox"
-                        checked={task.status === "completed"}
-                        onChange={() => completeTask(task.id, task.status)}
-                      />
                       <span className="task-proj-name">{task.name}</span>
                     </td>
-					<td>
+                    <td>
                       {task.due_date ? task.due_date.split("T")[0] : "N/A"}
                     </td>
                     <td>
-						<span className={`status-badge ${task.status === "processing" ? "status-processing" 
-							: task.status === "reviewing" ? "status-reviewing" 
-							: "status-completed"}`}>
-							{task.status === "processing" ? "Processing" 
-							: task.status === "reviewing" ? "Reviewing" 
-							: "Completed"}
-                        </span>
-					</td>
-					<td><span>{task.collaborator || "N/A"}</span></td>
+                      <span
+                        className={`status-badge ${
+                          task.status === "processing"
+                            ? "status-processing"
+                            : task.status === "reviewing"
+                              ? "status-reviewing"
+                              : "status-completed"
+                        }`}
+                      >
+                        {task.status === "processing"
+                          ? "Processing"
+                          : task.status === "reviewing"
+                            ? "Reviewing"
+                            : "Completed"}
+                      </span>
+                    </td>
+                    <td>
+                      <span>{task.collaborator || "N/A"}</span>
+                    </td>
                   </tr>
                 ))}
               </tbody>
