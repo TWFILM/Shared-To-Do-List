@@ -57,8 +57,8 @@ const CalendarApp: React.FC = () => {
   // Move configuration outside of useEffect and include it in useCalendarApp
   const calendar = useCalendarApp({
     views: [
-      createViewDay(),
-      createViewWeek(),
+      // createViewDay(),
+      // createViewWeek(),
       createViewMonthGrid(),
       createViewMonthAgenda(),
     ],

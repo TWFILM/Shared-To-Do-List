@@ -56,8 +56,8 @@ const CalendarApp: React.FC = (isSidebarOpen) => {
 
   const calendar = useCalendarApp({
     views: [
-      createViewDay(),
-      createViewWeek(),
+      // createViewDay(),
+      // createViewWeek(),
       createViewMonthGrid(),
       createViewMonthAgenda(),
     ],
