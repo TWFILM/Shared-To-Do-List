@@ -493,7 +493,7 @@ function Task({ isSidebarOpen }) {
 
                     <td>
                       <span
-                        className={`status-badge ${
+                        className={`task-status-badge ${
                           task.status === "processing"
                             ? "status-processing"
                             : task.status === "reviewing"

@@ -296,13 +296,14 @@ nav {
     width: 125%;
 } */
 
-.status-badge {
+.task-status-badge {
     padding: 3px 12px;
     font-size: 14px;
+    font-weight: bold;
     color: white;
     display: inline-block;
     /* min-width: 80px; */
-    width: 75%;
+    width: 60%;
     border-radius: 6px;
     background-color: #777;
     align-items: center;
@@ -310,23 +311,17 @@ nav {
     box-sizing: border-box;
 }
 
-.status-processing {
-    background-color: #b36b00; /* ส้มเข้ม */
-    border: 1px solid #ff9800;
-    color: #ffd699;
+/* .status-processing {
+    background-color: #f56e88;
 }
 
 .status-reviewing {
-    background-color: #1b4f72; /* ฟ้าเข้ม */
-    border: 1px solid #3498db;
-    color: #a3d5ff;
+    background-color: #1b4f72;
 }
 
 .status-completed {
-    background-color: #145a32; /* เขียวเข้ม */
-    border: 1px solid #27ae60;
-    color: #a2f2c2;
-}
+    background-color: #145a32;
+} */
 
 .task-name-content {
     white-space: nowrap; 

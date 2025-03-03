@@ -62,7 +62,7 @@ const Projectcard = () => {
 
   return (
     <div className="project-card">
-      <div className="project-header">
+      <div className="project-header" onClick={() => navigate("/projects")}>
         <p>Projects</p>
       </div>
 
