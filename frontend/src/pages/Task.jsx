@@ -206,12 +206,12 @@ function Task({ isSidebarOpen }) {
                                             </span>
                                         </td>
                                         <td><span>{task.due_date?.split("T")[0]}</span></td>
-                                        <td><span>{task.collaborator || "N/A"}</span></td>
                                         <td>
                                             <span className="project-badge">
                                                 {task.name || "N/A"}
                                             </span>
                                         </td>
+                                        <td><span>{task.collaborator || "N/A"}</span></td>
                                     </motion.tr>
                                 ))}
                             </AnimatePresence>
