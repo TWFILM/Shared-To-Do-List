@@ -137,7 +137,7 @@ function UserProfileModal({ show, onHide, user, onSave }) {
                 value={email}
                 onChange={handleEmailChange}
                 className={emailError ? "input-error" : ""}
-                readOnly={!isLocalUser}
+                readOnly={!isEditing}
               />
               {emailError && <p className="error-text">{emailError}</p>}
             </Form.Group>
