@@ -124,7 +124,7 @@ func (db *DBController) DeleteTask(c *gin.Context) {
 // POST: Assign collaborators to a task
 func (db *DBController) AssignCollaborators(c *gin.Context) {
 	var request struct {
-		TaskID       uint   `json:"task_id" binding:"required"`
+		TaskID          uint   `json:"task_id" binding:"required"`
 		CollaboratorIDs []uint `json:"collaborator_ids" binding:"required"`
 	}
 
@@ -135,10 +135,10 @@ func (db *DBController) AssignCollaborators(c *gin.Context) {
 	}
 
 	// Delete existing collaborators for this task
-	if err := db.Database.Where("task_id = ?", request.TaskID).Delete(&models.TaskUser{}).Error; err != nil {
-		c.JSON(http.StatusInternalServerError, gin.H{"message": "Failed to remove previous collaborators."})
-		return
-	}
+	// if err := db.Database.Where("task_id = ?", request.TaskID).Delete(&models.TaskUser{}).Error; err != nil {
+	// 	c.JSON(http.StatusInternalServerError, gin.H{"message": "Failed to remove previous collaborators."})
+	// 	return
+	// }
 
 	// Assign new collaborators
 	for _, userID := range request.CollaboratorIDs {
@@ -154,7 +154,6 @@ func (db *DBController) AssignCollaborators(c *gin.Context) {
 
 	c.JSON(http.StatusOK, gin.H{"message": "Collaborators assigned successfully."})
 }
-
 
 func (db *DBController) GetTaskUsers(c *gin.Context) {
 	var taskUsers []models.TaskUser
@@ -178,3 +177,4 @@ func (db *DBController) GetTaskUsers(c *gin.Context) {
 
 	c.JSON(http.StatusOK, gin.H{"results": taskUsers})
 }
+

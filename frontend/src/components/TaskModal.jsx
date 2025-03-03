@@ -13,7 +13,7 @@ function TaskModal({ show, onHide, task, onSave }) {
   const [collaborators, setCollaborators] = useState([]);
   const [showDropdown, setShowDropdown] = useState(false);
   const [projects, setProjects] = useState([]);
-  const [adminProjects, setAdminProjects] = useState([]);
+  const [adminProjects, setAdminProjects] = useState({});
   const [userId, setUserId] = useState(null);
   const dropdownRef = useRef(null);
 
@@ -38,7 +38,7 @@ function TaskModal({ show, onHide, task, onSave }) {
 
   const fetchUser = async () => {
     try {
-      const response = await fetch("http://localhost:3000/api/user", {
+      const response = await fetch(`http://localhost:3000/api/user`, {
         method: "GET",
         credentials: "include",
       });
@@ -64,12 +64,11 @@ function TaskModal({ show, onHide, task, onSave }) {
       );
       const data = await response.json();
 
-      const adminProjectIds =
-        data.results
-          ?.filter((project) => project.role === "admin")
-          .map((project) => project.project_id) || [];
-
-      setAdminProjects(adminProjectIds);
+      const projectRoles = {};
+      data.results?.forEach((project) => {
+        projectRoles[project.project_id] = project.role.toLowerCase(); // Store as lowercase for comparison
+      });
+      setAdminProjects(projectRoles);
     } catch (error) {
       console.error("Error fetching admin projects:", error);
     }
@@ -138,7 +137,10 @@ function TaskModal({ show, onHide, task, onSave }) {
   };
 
   const isAdmin =
-    selectedProject && adminProjects.includes(parseInt(selectedProject));
+    selectedProject &&
+    adminProjects[selectedProject] &&
+    (adminProjects[selectedProject] === "admin" ||
+      adminProjects[selectedProject] === "owner");
 
   const handleSave = async () => {
     console.log(selectedProject);
@@ -190,7 +192,6 @@ function TaskModal({ show, onHide, task, onSave }) {
     }
   };
 
-  // ✅ Add & Remove Collaborators
   const addCollaborator = (userId) => {
     if (!collaborators.includes(userId)) {
       setCollaborators([...collaborators, userId]);
@@ -205,8 +206,8 @@ function TaskModal({ show, onHide, task, onSave }) {
   return (
     <Modal show={show} onHide={onHide} centered className="custom-task-modal">
       <Modal.Body>
-        {/* Task Name Input */}
         <div className="task-section-container">
+          <label>Task name</label>
           <Form.Control
             type="text"
             className="task-name-input"
@@ -216,7 +217,6 @@ function TaskModal({ show, onHide, task, onSave }) {
           />
         </div>
 
-        {/* Due Date & Project Selection */}
         <div className="task-section-container task-info">
           <div className="task-section">
             <label>Due date</label>
@@ -251,6 +251,7 @@ function TaskModal({ show, onHide, task, onSave }) {
               value={status}
               onChange={(e) => setStatus(e.target.value)}
             >
+              {console.log(isAdmin)}
               <option value="processing">🛠️ Processing</option>
               <option value="reviewing">🔍 Reviewing</option>
               <option value="completed" disabled={!isAdmin}>
@@ -261,54 +262,41 @@ function TaskModal({ show, onHide, task, onSave }) {
         </div>
 
         {/* Collaborators Dropdown */}
-        {/* Collaborators Section - All Users Can View, Only Admins Can Add */}
         {selectedProject && (
           <div
             className="task-section-container"
             style={{ position: "relative" }}
           >
             <label>Collaborators</label>
-
-            {/* Display Current Collaborators */}
-            <div className="selected-assignees-container">
-              {collaborators.length > 0 ? (
-                collaborators.map((userId) => {
-                  const member = availableCollaborators.find(
-                    (m) => m.user_id === userId,
-                  );
-                  return member ? (
-                    <div key={member.user_id} className="selected-assignee">
-                      <span>{member.username}</span>
-                      {isAdmin && (
+            <div
+              className="custom-assignee-dropdown"
+              onClick={() => setShowDropdown(!showDropdown)}
+            >
+              <div className="selected-assignees-container">
+                {collaborators.length > 0 ? (
+                  collaborators.map((userId) => {
+                    const member = availableCollaborators.find(
+                      (m) => m.user_id === userId,
+                    );
+                    return member ? (
+                      <div key={member.user_id} className="selected-assignee">
+                        <span>{member.username}</span>
                         <button
                           className="remove-assignee-btn"
                           onClick={() => removeCollaborator(member.user_id)}
                         >
                           ✖
                         </button>
-                      )}
-                    </div>
-                  ) : null;
-                })
-              ) : (
-                <span className="placeholder-text">
-                  No collaborators added yet
-                </span>
-              )}
+                      </div>
+                    ) : null;
+                  })
+                ) : (
+                  <span className="placeholder-text">Select collaborators</span>
+                )}
+              </div>
             </div>
 
-            {/* Admins Can Add Collaborators */}
-            {isAdmin && (
-              <div
-                className="custom-assignee-dropdown"
-                onClick={() => setShowDropdown(!showDropdown)}
-              >
-                <span className="placeholder-text">+ Add Collaborators</span>
-              </div>
-            )}
-
-            {/* Dropdown List - Only Admins Can See & Add */}
-            {isAdmin && showDropdown && (
+            {showDropdown && (
               <div ref={dropdownRef} className="assignee-dropdown-list">
                 {availableCollaborators
                   .filter((member) => !collaborators.includes(member.user_id))
@@ -326,7 +314,6 @@ function TaskModal({ show, onHide, task, onSave }) {
           </div>
         )}
 
-        {/* ✅ Restored Description Box */}
         <div className="task-section-container">
           <Form.Label>Description</Form.Label>
           <Form.Control
@@ -339,7 +326,6 @@ function TaskModal({ show, onHide, task, onSave }) {
           />
         </div>
 
-        {/* Buttons */}
         <div className="task-buttons">
           <Button variant="secondary" onClick={onHide}>
             Close
