@@ -423,7 +423,15 @@ function ProjectDetails({ isSidebarOpen }) {
 					<td>
                       {task.due_date ? task.due_date.split("T")[0] : "N/A"}
                     </td>
-                    <td>{task.assignee || "N/A"}</td>
+                    <td>
+						<span className={`status-badge ${task.status === "processing" ? "status-processing" 
+							: task.status === "reviewing" ? "status-reviewing" 
+							: "status-completed"}`}>
+							{task.status === "processing" ? "Processing" 
+							: task.status === "reviewing" ? "Reviewing" 
+							: "Completed"}
+                        </span>
+					</td>
 					<td><span>{task.collaborator || "N/A"}</span></td>
                   </tr>
                 ))}
