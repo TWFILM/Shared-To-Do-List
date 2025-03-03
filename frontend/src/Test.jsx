@@ -10,7 +10,7 @@ import Task from "./pages/Task";
 import App from "./pages/App";
 import Project from "./pages/Project";
 import menuicon from "./assets/menu.svg";
-import CalendarApp from "./components/CalendarApp";
+import CalendarApp from "./pages/CalendarApp";
 import ProjectDetails from "./pages/ProjectDetails";
 import UserProfileModal from "./components/UserProfileModal";
 
@@ -110,8 +110,14 @@ function Test() {
             path="/projects"
             element={<Project isSidebarOpen={isSidebarOpen} />}
           />
-          <Route path="/calendar" element={<CalendarApp />} />
-          <Route path="/project/:id" element={<ProjectDetails isSidebarOpen={isSidebarOpen} />} />
+          <Route
+            path="/calendar"
+            element={<CalendarApp isSidebarOpen={isSidebarOpen} />}
+          />
+          <Route
+            path="/project/:id"
+            element={<ProjectDetails isSidebarOpen={isSidebarOpen} />}
+          />
         </Routes>
       </main>
     </Router>

@@ -8,7 +8,6 @@
   margin-top: -25px;
 }
 
-
 .project-bg {
   background-color: #252525;
   color: white;
@@ -20,7 +19,7 @@
   /* width: 100vw; */
   /* height: 100vh; */
   border: rgba(116, 116, 116, 0.5) solid 0.3px;
-  transition:  box-shadow 0.2s ease;
+  transition: box-shadow 0.2s ease;
   transition: border 0.3 ease;
 }
 
@@ -29,8 +28,6 @@
   padding-bottom: 20px;
 }
 
-
-
 .card-container {
   /* border: red solid 1px; */
   display: flex;
@@ -38,7 +35,6 @@
   justify-content: space-around;
   flex-wrap: wrap;
 }
-
 
 .custom-card {
   background-color: #383838;
@@ -51,7 +47,6 @@
   box-shadow: 0px 4px 10px rgba(0, 0, 0, 0.2);
   transition: transform 0.3s ease-in-out;
 }
-
 
 .custom-card:hover {
   transform: scale(1.03);
@@ -67,23 +62,19 @@
   /* border: red solid 1px; */
 }
 
-
 .icon {
   margin-top: 15px;
   font-size: 24px;
 }
 
-
 .card-body {
   padding: 15px;
 }
-
 
 .card-title {
   font-size: 18px;
   /* font-weight: bold; */
 }
-
 
 .card-text {
   font-size: 14px;
@@ -99,7 +90,7 @@
 }
 
 .custom-card-link {
-  text-decoration: none; 
+  text-decoration: none;
 }
 
 .custom-card-wrapper {

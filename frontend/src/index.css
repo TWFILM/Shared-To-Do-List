@@ -5,9 +5,9 @@
   max-height: 90vh;
   margin-bottom: 50px;
   --sx-border: rgba(116, 116, 116, 0.5) solid 0.3px;
-  transition:  box-shadow 0.2s ease;
+  transition: box-shadow 0.2s ease;
   transition: border 0.3 ease;
-  --sx-color-primary: #ffffff; 
+  --sx-color-primary: #ffffff;
   --sx-color-on-primary: #000000;
   --sx-color-primary-container: #eaddff;
   --sx-color-on-primary-container: #21005e;
@@ -26,7 +26,7 @@
   --sx-color-surface-container: #f3edf7;
   --sx-color-surface-container-low: #f7f2fa;
   --sx-color-surface-container-high: #ece6f0;
-  --sx-color-background: #1E1E1E; 
+  --sx-color-background: #1e1e1e;
   --sx-color-on-background: #ffffff;
   --sx-color-outline: #79747e;
   --sx-color-outline-variant: #c4c7c5;
@@ -41,7 +41,7 @@
   --sx-internal-color-text: #ffffff;
 }
 
-.sx-react-calendar-wrapper :hover{
-    /* --sx-border: rgba(116, 116, 116, 0.8) solid 0.9px; */
-  box-shadow: 0 0 10px rgba(23, 23, 23, 0.5);
+.sx-react-calendar-wrapper :hover {
+  /* --sx-border: rgba(116, 116, 116, 0.8) solid 0.9px; */
+  box-shadow: 0 0 10px rgba(9, 9, 9, 0.5);
 }

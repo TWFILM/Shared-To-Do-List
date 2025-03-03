@@ -1,347 +1,344 @@
-  .task-card {
-    flex: 1;
-    background-color: #1e1e1e;
-    color: white;
-    padding: 20px;
-    border-radius: 10px;
-    min-width: 350px;
-    max-width: 48%;
-    min-height: 250px;
-    overflow: hidden;
-    border: #74747480 solid 0.3px;
-    transition:  box-shadow 0.2s ease;
-    transition: border 0.3 ease;
-    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
-  }
+.task-card {
+  flex: 1;
+  background-color: #1e1e1e;
+  color: white;
+  padding: 20px;
+  border-radius: 10px;
+  min-width: 350px;
+  max-width: 48%;
+  min-height: 250px;
+  overflow: hidden;
+  border: #74747480 solid 0.3px;
+  transition: box-shadow 0.2s ease;
+  transition: border 0.3 ease;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+}
 
-  .task-card:hover {
-    border: rgba(116, 116, 116, 0.8) solid 0.9px;
-    box-shadow: 0 0 10px rgba(23, 23, 23, 0.5);
-  }
-  
-  .task-header {
-    display: inline-block;
-    align-items: center;
-    font-size: 18px;
-    font-weight: 600;
-    padding-left: 5px;
-    /* padding-top: 10px; */
-    border-radius: 10px;
-    /* padding-right: 10px;     */
-    transition: background-color 0.2s ease-in-out, margin-left 0.2s ease-in-out; 
-  }
+.task-card:hover {
+  border: rgba(116, 116, 116, 0.8) solid 0.9px;
+  box-shadow: 0 0 10px rgba(23, 23, 23, 0.5);
+}
 
-  /* .task-header:hover {
+.task-header {
+  display: inline-block;
+  align-items: center;
+  font-size: 18px;
+  font-weight: 600;
+  padding-left: 5px;
+  /* padding-top: 10px; */
+  border-radius: 10px;
+  /* padding-right: 10px;     */
+  transition:
+    background-color 0.2s ease-in-out,
+    margin-left 0.2s ease-in-out;
+}
+
+/* .task-header:hover {
     cursor: pointer;
     background-color: #7c7c7c4c;
   } */
 
- 
-  .task-tabs {
-    /* border: red solid 1px; */
-    display: flex;
-    gap: 3px;
-    margin: 0px 0 10px 0;
-    font-size: 14px;
-    font-weight: 600;
-    color: rgb(219, 219, 219);
-  }
-  
- 
-  .task-tabs span {
-    cursor: pointer; 
-    border-radius: 6px;
-    padding: 5px;
-    padding-left: 6px;
-    padding-right: 6px;
-    transition: background-color 0.2s ease-in-out, margin-left 0.2s ease-in-out; 
+.task-tabs {
+  /* border: red solid 1px; */
+  display: flex;
+  gap: 3px;
+  margin: 0px 0 10px 0;
+  font-size: 14px;
+  font-weight: 600;
+  color: rgb(219, 219, 219);
+}
 
-  }
-  
-  
-  .task-tabs span:hover {
-    background-color: #7c7c7c4c;
-    /* color: rgb(255, 230, 129);  */
-  }
-  
-  
-  .create-task {
-    position: relative;
-    overflow: hidden;
-    background-color: transparent;
-    color: #ccc;
-    border: none;
-    cursor: pointer;
-    text-align: left;
-    width: 100%;
-    padding: 8px;
-    font-size: 14px;
-    border-radius: 6px;
-    transition: margin-left 0.3s ease-in-out, color 0.3s ease-in-out;
-    z-index: 1;
-  }
-  
-  .create-task::before {
-    content: '';
-    position: absolute;
-    top: 0;
-    left: 0;
-    right: 0;
-    bottom: 0;
-    background: linear-gradient(to right, #ebeace, #78b2e2);
-    opacity: 0;
-    transition: opacity 0.3s ease-in-out;
-    z-index: -1;
-  }
-  
-  .create-task:hover {
-    margin-left: 5px;
-    color: black;
-  }
-  
-  .create-task:hover::before {
-    opacity: 1;
-  }
+.task-tabs span {
+  cursor: pointer;
+  border-radius: 6px;
+  padding: 5px;
+  padding-left: 6px;
+  padding-right: 6px;
+  transition:
+    background-color 0.2s ease-in-out,
+    margin-left 0.2s ease-in-out;
+}
 
-  .task-completed {
-    background: linear-gradient(to right, #3a7bd5, #3a6073); /* Blue gradient */
-    color: rgb(77, 77, 77);
-    transition: background 0.3s ease-in-out, color 0.3s ease-in-out;
-  }
-
-  
-  
-  .task-list {
-    list-style: none;
-    padding: 0;
-    max-height: 200px;
-    margin-top: 8px;
-    overflow-y: auto;
-    overflow-x: hidden; 
-  }
-  
-
-  .task-item {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    padding: 8px 10px; 
-    border-bottom: rgba(116, 116, 116, 0.5) solid 0.3px;
-    margin-left: 0; 
-    cursor: pointer;
-  }
-  
-  
-  
-  .task-item input {
-    margin-right: 10px;
-  }
-
-  .task-item {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-  }
-  
-  .task-project {
-    font-size: 13px;
-    font-weight: 500;
-    color: #ffffff;
-    margin-right: 10px;
-    border-radius: 4px;
-    background-color: #45a1ec;
-    width: 65px;
-    height: 20px;
-    text-align: center;
-  }
-  
-  .task-due-date {
-    font-size: 13px;
-    font-weight: 500;
-    color: #bbb;
-    margin-left: 10px;
-  }
-  
-
-  .task-text {
-    flex-grow: 1;
-    /* border:red solid 1px; */
-    transition: background-color 0.3s ease-in-out, margin-left 0.3s ease-in-out; 
-  }
-
-  .task-item:hover {
+.task-tabs span:hover {
   background-color: #7c7c7c4c;
-  }
+  /* color: rgb(255, 230, 129);  */
+}
 
-  
-  .new-task {
-    /* width: 100%; */
-    padding: 8px;
-    border: none; /* Removes default box */
-    outline: none;
-    font-size: 14px;
-    background-color: rgb(110, 110, 110);
-    border-radius: 6px;
-    /* border: #000000 solid 1px; */
-    color: rgb(255, 255, 255);
-    margin-bottom: 5px;
-  }
-  
-  .new-task::placeholder {
-    color: rgb(202, 202, 202);
-  }
+.task-tabs span.active {
+  background-color: #44444490;
+  /* background-color: #7c7c7c4c; */
+  /* color: rgb(255, 230, 129);  */
+}
 
+.create-task {
+  position: relative;
+  overflow: hidden;
+  background-color: transparent;
+  color: #ccc;
+  border: none;
+  cursor: pointer;
+  text-align: left;
+  width: 100%;
+  padding: 8px;
+  font-size: 14px;
+  border-radius: 6px;
+  transition:
+    margin-left 0.3s ease-in-out,
+    color 0.3s ease-in-out;
+  z-index: 1;
+}
 
-  .date-picker {
-    background-color: #383838;
-    color: #fff;
-    border: none;
-    padding: 5px 8px;
-    font-size: 13px;
-    border-radius: 6px;
-    outline: none;
-    margin-top: 5px;
-    cursor: pointer;
-    transition: background-color 0.3s ease-in-out;
-    text-align: center;
-    width: 120px;
-    height: 30px;
-    float: right;
-  }
-  
-  .date-picker:hover {
-    background-color: #7c7c7c4c;
-  }
-  
-  .date-picker::-webkit-calendar-picker-indicator {
-    filter: invert(1);
-    cursor: pointer;
-    padding: 0;
-    margin: 0;
-  }
-  
-  .date-picker::-webkit-datetime-edit {
-    padding: 0;
-    margin: 0;
-    font-size: 13px;
-  }
-  
-  .date-picker::-webkit-datetime-edit-fields-wrapper {
-    padding: 0;
-    margin: 0;
-  }
+.create-task::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: linear-gradient(to right, #ebeace, #78b2e2);
+  opacity: 0;
+  transition: opacity 0.3s ease-in-out;
+  z-index: -1;
+}
 
-  .date-picker {
-    background-color: transparent;
-    border: none;
-    color: #bbb;
-    font-size: 13px;
-    cursor: pointer;
-    outline: none;
-    margin-left: 10px;
-  }
-  
-  
-  
-  /* .date-picker::-webkit-datetime-edit {
+.create-task:hover {
+  margin-left: 5px;
+  color: black;
+}
+
+.create-task:hover::before {
+  opacity: 1;
+}
+
+.task-completed {
+  background: linear-gradient(to right, #3a7bd5, #3a6073); /* Blue gradient */
+  color: rgb(77, 77, 77);
+  transition:
+    background 0.3s ease-in-out,
+    color 0.3s ease-in-out;
+}
+
+.task-list {
+  list-style: none;
+  padding: 0;
+  max-height: 200px;
+  margin-top: 8px;
+  overflow-y: auto;
+  overflow-x: hidden;
+}
+
+.task-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 8px 10px;
+  border-bottom: rgba(116, 116, 116, 0.5) solid 0.3px;
+  margin-left: 0;
+  cursor: pointer;
+}
+
+.task-item input {
+  margin-right: 10px;
+}
+
+.task-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.task-project {
+  font-size: 13px;
+  font-weight: 500;
+  color: #ffffff;
+  margin-right: 10px;
+  border-radius: 4px;
+  background-color: #45a1ec;
+  width: 65px;
+  height: 20px;
+  text-align: center;
+}
+
+.task-due-date {
+  font-size: 13px;
+  font-weight: 500;
+  color: #bbb;
+  margin-left: 10px;
+}
+
+.task-text {
+  flex-grow: 1;
+  /* border:red solid 1px; */
+  transition:
+    background-color 0.3s ease-in-out,
+    margin-left 0.3s ease-in-out;
+}
+
+.task-item:hover {
+  background-color: #7c7c7c4c;
+}
+
+.new-task {
+  /* width: 100%; */
+  padding: 8px;
+  border: none; /* Removes default box */
+  outline: none;
+  font-size: 14px;
+  background-color: rgb(110, 110, 110);
+  border-radius: 6px;
+  /* border: #000000 solid 1px; */
+  color: rgb(255, 255, 255);
+  margin-bottom: 5px;
+}
+
+.new-task::placeholder {
+  color: rgb(202, 202, 202);
+}
+
+.date-picker {
+  background-color: #383838;
+  color: #fff;
+  border: none;
+  padding: 5px 8px;
+  font-size: 13px;
+  border-radius: 6px;
+  outline: none;
+  margin-top: 5px;
+  cursor: pointer;
+  transition: background-color 0.3s ease-in-out;
+  text-align: center;
+  width: 120px;
+  height: 30px;
+  float: right;
+}
+
+.date-picker:hover {
+  background-color: #7c7c7c4c;
+}
+
+.date-picker::-webkit-calendar-picker-indicator {
+  filter: invert(1);
+  cursor: pointer;
+  padding: 0;
+  margin: 0;
+}
+
+.date-picker::-webkit-datetime-edit {
+  padding: 0;
+  margin: 0;
+  font-size: 13px;
+}
+
+.date-picker::-webkit-datetime-edit-fields-wrapper {
+  padding: 0;
+  margin: 0;
+}
+
+.date-picker {
+  background-color: transparent;
+  border: none;
+  color: #bbb;
+  font-size: 13px;
+  cursor: pointer;
+  outline: none;
+  margin-left: 10px;
+}
+
+/* .date-picker::-webkit-datetime-edit {
     color: #ffffff;
   } */
-  
-  .date-picker::-webkit-datetime-edit-fields-wrapper {
-    color: #ffffff;
-  }
-  
-  /* Hide default checkbox */
-  input[type="checkbox"] {
-    -webkit-appearance: none;
-    -moz-appearance: none;
-    appearance: none;
-    width: 16px;
-    height: 16px;
-    border: 2px solid #888; /* Border color */
-    border-radius: 4px; /* Optional: rounded corners */
-    background-color: transparent;
-    cursor: pointer;
-    transition: 0.3s;
-  }
 
-  /* Change color when checked */
-  input[type="checkbox"]:checked {
-    background-color: #007bff; /* Blue when checked */
-    border-color: #007bff;
-  }
+.date-picker::-webkit-datetime-edit-fields-wrapper {
+  color: #ffffff;
+}
 
-  /* Add a checkmark */
-  input[type="checkbox"]:checked::after {
-    content: "✔"; /* Unicode checkmark */
-    font-size: 12px;
-    color: white;
-    display: block;
-    text-align: center;
-    line-height: 14px;
-  }
+/* Hide default checkbox */
+input[type="checkbox"] {
+  -webkit-appearance: none;
+  -moz-appearance: none;
+  appearance: none;
+  width: 16px;
+  height: 16px;
+  border: 2px solid #888; /* Border color */
+  border-radius: 4px; /* Optional: rounded corners */
+  background-color: transparent;
+  cursor: pointer;
+  transition: 0.3s;
+}
 
-  
-  /* dropdown arrow */
-  /* select#projects {
+/* Change color when checked */
+input[type="checkbox"]:checked {
+  background-color: #007bff; /* Blue when checked */
+  border-color: #007bff;
+}
+
+/* Add a checkmark */
+input[type="checkbox"]:checked::after {
+  content: "✔"; /* Unicode checkmark */
+  font-size: 12px;
+  color: white;
+  display: block;
+  text-align: center;
+  line-height: 14px;
+}
+
+/* dropdown arrow */
+/* select#projects {
     background-image: url("data:image/svg+xml;charset=UTF-8,<svg xmlns='http://www.w3.org/2000/svg' fill='%23ffffff' viewBox='0 0 24 24'><path d='M7 10l5 5 5-5z'/></svg>");
     background-repeat: no-repeat;
     background-position: right 8px center;
     background-size: 18px;
   } */
-  
-  select#projects {
-    background-color: rgba(56, 56, 56, 0);
-    color: #fff;
-    border: none;
-    /* padding: 5px; */
-    margin-top: 5px;
-    margin-left: 10px;
-    font-size: 13px;
-    border-radius: 6px;
-    outline: none;
-    cursor: pointer;
-    transition: background-color 0.3s ease-in-out;
-    text-align: center;
-    width: 70px;
-    height: 30px;
-    /* appearance: none; */
-    -webkit-appearance: none;
-    /* position: relative; */
-    float: right;
-  }
 
-  /* hover effect */
-  select#projects:hover {
-    background-color: #7c7c7c4c;
-  }
-  
-  /* option styles */
-  select#projects option {
-    background-color: #252525;
-    color: #fff;
-    /* padding: 5px; */
-  }
-  
+select#projects {
+  background-color: rgba(56, 56, 56, 0);
+  color: #fff;
+  border: none;
+  /* padding: 5px; */
+  margin-top: 5px;
+  margin-left: 10px;
+  font-size: 13px;
+  border-radius: 6px;
+  outline: none;
+  cursor: pointer;
+  transition: background-color 0.3s ease-in-out;
+  text-align: center;
+  width: 70px;
+  height: 30px;
+  /* appearance: none; */
+  -webkit-appearance: none;
+  /* position: relative; */
+  float: right;
+}
 
-  /* Smoothly fade and slide-in animation */
-  @keyframes fadeSlideIn {
-    from {
-      opacity: 0;
-      transform: translateY(-10px);
-    }
-    to {
-      opacity: 1;
-      transform: translateY(0);
-    }
-  }
+/* hover effect */
+select#projects:hover {
+  background-color: #7c7c7c4c;
+}
 
-  .no-tasks-message {
-    text-align: center;
-    font-size: 15px;
-    color: #888888a9;
-    margin-top: 10px;
-  }
-  
+/* option styles */
+select#projects option {
+  background-color: #252525;
+  color: #fff;
+  /* padding: 5px; */
+}
 
-  
+/* Smoothly fade and slide-in animation */
+@keyframes fadeSlideIn {
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.no-tasks-message {
+  text-align: center;
+  font-size: 15px;
+  color: #888888a9;
+  margin-top: 10px;
+}
+

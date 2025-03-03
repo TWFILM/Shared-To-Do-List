@@ -5,12 +5,13 @@ import menuicon from "../assets/menu.svg";
 import homeicon from "../assets/home.svg";
 import taskicon from "../assets/check.svg";
 import projicon from "../assets/book.svg";
+import calenicon from "../assets/calendar.svg";
 
 const Sidebar = ({ toggleSidebar, isSidebarOpen }) => {
-  const [activeLink, setActiveLink] = useState(""); 
+  const [activeLink, setActiveLink] = useState("");
 
   const handleClick = (link) => {
-    setActiveLink(link); 
+    setActiveLink(link);
   };
 
   return (
@@ -54,6 +55,16 @@ const Sidebar = ({ toggleSidebar, isSidebarOpen }) => {
             >
               <img src={projicon} alt="Project Icon" className="proj-icon" />
               Projects
+            </Link>
+          </li>
+          <li>
+            <Link
+              to="/calendar"
+              className={activeLink === "calendar" ? "active" : ""}
+              onClick={() => handleClick("calendar")}
+            >
+              <img src={calenicon} alt="Calendar Icon" className="calen-icon" />
+              Calendar
             </Link>
           </li>
         </ul>

@@ -1,23 +1,15 @@
 import { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { useNavigate } from "react-router-dom";
 import "../static/Card.css";
 import "../static/Taskcard.css";
 
 const TaskCard = () => {
   const [tasks, setTasks] = useState([]);
-  const [taskInput, setTaskInput] = useState("");
-  const [taskDueDate, setTaskDueDate] = useState("");
-  const [taskProject, setTaskProject] = useState("");
   const [filterTaskStatus, setFilterTaskStatus] = useState("processing");
-  const [isAdding, setIsAdding] = useState(false);
-  const navigate = useNavigate();
-  // const [newlyAddedTaskId, setNewlyAddedTaskId] = useState(null);
 
   useEffect(() => {
     fetchTasks();
   }, [filterTaskStatus]);
-  
 
   const fetchTasks = async () => {
     try {
@@ -36,85 +28,30 @@ const TaskCard = () => {
     }
   };
 
-  const completeTask = async (taskId, currentStatus) => {
+  const updateTaskStatus = async (taskId, currentStatus) => {
     try {
-      if (currentStatus === "completed") {
-        await fetch(`http://localhost:3000/api/tasks/${taskId}`, {
-          method: "DELETE",
-          credentials: "include",
-        });
+      let newStatus = "";
 
-        // setTasks((prevTasks) => prevTasks.filter((task) => task.id !== taskId));
-      } else {
-        const updatedTask = {
-          id: taskId,
-          status: "completed",
-        };
-
-        await fetch(`http://localhost:3000/api/tasks`, {
-          method: "PATCH",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify(updatedTask),
-          credentials: "include",
-        });
-
-        // setTasks((prevTasks) =>
-        //   prevTasks.map((task) =>
-        //     task.id === taskId ? { ...task, status: "completed" } : task
-        //   )
-        // );
+      if (currentStatus === "processing") {
+        newStatus = "reviewing";
+      } else if (currentStatus === "reviewing") {
+        newStatus = "completed";
       }
 
-      // setTimeout(() => {
-      //   setTasks((prevTasks) => prevTasks.filter((task) => task.id !== taskId));
-      // }, 400);
+      const updatedTask = { id: taskId, status: newStatus };
+
+      await fetch(`http://localhost:3000/api/tasks`, {
+        method: "PATCH",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(updatedTask),
+        credentials: "include",
+      });
+
       fetchTasks();
     } catch (error) {
       console.error("Error updating task:", error);
     }
   };
-
-  const addTask = async () => {
-    if (taskInput.trim() !== "") {
-      const newTask = {
-        name: taskInput,
-        description: "",
-        status: "processing",
-        due_date: new Date(taskDueDate).toISOString(),
-        project_id: null,
-      };
-
-      try {
-        const response = await fetch("http://localhost:3000/api/tasks", {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          credentials: "include",
-          body: JSON.stringify(newTask),
-        });
-        
-        console.log(response.status);
-        if (response.status === 401) {
-          alert("Please log in before creating task.");
-          window.location.href = "/login";
-          return;
-        }
-
-        const data = await response.json();
-        setTasks((prevTasks) => [data.results, ...prevTasks]);
-
-        setTaskInput("");
-        setTaskDueDate("");
-        // setNewlyAddedTaskId(data.results.id);
-      } catch (error) {
-        console.error("Error adding task:", error);
-      }
-    }
-    setIsAdding(false);
-  };
-
-  // const upcoming = () => setFilterTaskStatus("processing");
-  const ongoing = () => setFilterTaskStatus("processing");
-  const completed = () => setFilterTaskStatus("completed");
 
   return (
     <div className="task-card">
@@ -123,58 +60,37 @@ const TaskCard = () => {
       </div>
 
       <div className="task-tabs">
-        {/* <span onClick={upcoming}>Upcoming</span> */}
-        <span onClick={ongoing}>Ongoing</span>
-        <span onClick={completed}>Completed</span>
-      </div>
-
-      <div className="create-task" onClick={() => setIsAdding(true)}>
-        + Create task
+        <span
+          className={filterTaskStatus === "processing" ? "active" : ""}
+          onClick={() => setFilterTaskStatus("processing")}
+        >
+          Ongoing
+        </span>
+        <span
+          className={filterTaskStatus === "reviewing" ? "active" : ""}
+          onClick={() => setFilterTaskStatus("reviewing")}
+        >
+          Reviewing
+        </span>
+        <span
+          className={filterTaskStatus === "completed" ? "active" : ""}
+          onClick={() => setFilterTaskStatus("completed")}
+        >
+          Completed
+        </span>
       </div>
 
       <ul className="task-list">
-        {isAdding && (
-          <li>
-            <input
-              className="new-task"
-              type="text"
-              placeholder="Write a task name"
-              value={taskInput}
-              onChange={(e) => setTaskInput(e.target.value)}
-              onKeyDown={(e) => e.key === "Enter" && addTask()}
-              autoFocus
-            />
-            <input
-              className="date-picker"
-              type="date"
-              value={taskDueDate}
-              onChange={(e) => setTaskDueDate(e.target.value)}
-              onKeyDown={(e) => e.key === "Enter" && addTask()}
-            />
-          </li>
-        )}
-
-        {tasks.length === 0 && !isAdding && (
-          <p className="no-tasks-message">There are no current tasks.</p>
-        )}
-
-        <AnimatePresence mode="popLayout">
+        <AnimatePresence>
           {tasks.map((task) => (
             <motion.li
               key={task.id}
-              layout  
-              initial={{ opacity: 0, x: 50 }} 
+              initial={false}
               animate={{ opacity: 1, x: 0 }}
-              exit={{ opacity: 0, x: 50 }} 
+              exit={{ opacity: 0, x: 50 }}
               transition={{ duration: 0.3 }}
-              onClick={() => navigate("/tasks")}
               className={`task-item`}
             >
-              <input
-                type="checkbox"
-                onClick={(e) => e.stopPropagation()} 
-                onChange={() => completeTask(task.id, task.status)}
-              />
               <span className="task-text">{task.name}</span>
               {task.project_id && (
                 <span className="task-project">Project {task.project_id}</span>
@@ -184,11 +100,27 @@ const TaskCard = () => {
                   {task.due_date.split("T")[0]}
                 </span>
               )}
+
+              {task.status === "processing" && (
+                <button
+                  className="task-action-btn"
+                  onClick={() => updateTaskStatus(task.id, "processing")}
+                >
+                  Move to Reviewing
+                </button>
+              )}
+
+              {task.status === "reviewing" && (
+                <button
+                  className="task-action-btn"
+                  onClick={() => updateTaskStatus(task.id, "reviewing")}
+                >
+                  Move to Completed
+                </button>
+              )}
             </motion.li>
           ))}
         </AnimatePresence>
-
-
       </ul>
     </div>
   );

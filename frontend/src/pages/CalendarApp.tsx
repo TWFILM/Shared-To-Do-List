@@ -50,7 +50,7 @@ interface CalendarEvent {
   end: string;
 }
 
-const CalendarApp: React.FC = () => {
+const CalendarApp: React.FC = (isSidebarOpen) => {
   const eventsService = useState(() => createEventsServicePlugin())[0];
   const eventModal = createEventModalPlugin();
 
@@ -70,20 +70,23 @@ const CalendarApp: React.FC = () => {
   useEffect(() => {
     const fetchEvents = async () => {
       try {
-        const resTodo = await fetch("http://localhost:3000/api/tasks", {
+        const resTodo = await fetch("http://localhost:3000/api/tasks/user", {
           method: "GET",
           credentials: "include",
         });
 
-        const resTask = await fetch("http://localhost:3000/api/tasks", {
+        const resTask = await fetch("http://localhost:3000/api/tasks/user", {
           method: "GET",
           credentials: "include",
         });
 
-        const resProject = await fetch("http://localhost:3000/api/projects", {
-          method: "GET",
-          credentials: "include",
-        });
+        const resProject = await fetch(
+          "http://localhost:3000/api/projects/user",
+          {
+            method: "GET",
+            credentials: "include",
+          },
+        );
 
         console.log(resTodo);
         const dataTodo = (await resTodo.json()).results as Todo[];
@@ -126,7 +129,9 @@ const CalendarApp: React.FC = () => {
   }, []);
 
   return (
-    <div>
+    <div
+      className={`project-container ${isSidebarOpen ? "sidebar-open" : "sidebar-closed"}`}
+    >
       <ScheduleXCalendar calendarApp={calendar} />
     </div>
   );
