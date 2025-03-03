@@ -163,7 +163,8 @@ function Task({ isSidebarOpen }) {
                                             value={taskProject}
                                             onChange={(e) => setTaskProject(e.target.value)}
                                             onKeyDown={(e) => e.key === "Enter" && addTask()}
-                                        >   <option value="N/A">N/A</option>
+                                        >   
+                                            <option value="N/A">N/A</option>
                                             <option value="project1">Project 1</option>
                                             <option value="project2">Project 2</option>
                                             <option value="project3">Project 3</option>

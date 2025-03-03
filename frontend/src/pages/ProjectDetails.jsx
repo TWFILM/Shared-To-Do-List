@@ -26,10 +26,33 @@ function ProjectDetails({ isSidebarOpen }) {
     const [isInviteOpen, setIsInviteOpen] = useState(false);
     const [members, setMembers] = useState([]);
 
+    console.log(members);
+    console.log(tasks)
+
     useEffect(() => {
         document.title = `My Project - ${projectName}`;
         fetchTasks(); // Fetch tasks when component mounts
     }, [id]); // Re-run when `id` (project_id) changes
+
+    
+
+    useEffect(() => {
+        function handleClickOutside(event) {
+            if (taskRef.current && !taskRef.current.contains(event.target)) {
+                setIsAdding(false);
+            }
+        }
+
+        if (isAdding) {
+            document.addEventListener("mousedown", handleClickOutside);
+        }
+
+        return () => {
+            document.removeEventListener("mousedown", handleClickOutside);
+        };
+    }, [isAdding]);
+
+    
 
     // ✅ Fetch tasks from API
     const fetchTasks = async () => {
@@ -152,6 +175,20 @@ function ProjectDetails({ isSidebarOpen }) {
                                                 onKeyDown={(e) => e.key === "Enter" && addTask()} 
                                                 autoFocus
                                             />
+                                        </td>
+                                        <td>
+                                            <select
+                                                className="dropdown-assign"
+                                                value={taskAssignee}
+                                                onChange={(e) => setTaskAssignee(e.target.value)}
+                                            >
+                                                <option value="">Assign to...</option>
+                                                {members.map((member) => (
+                                                    <option key={member.id} value={member.username}>
+                                                        {member.username}
+                                                    </option>
+                                                ))}
+                                            </select>
                                         </td>
                                         <td>
                                             <input
