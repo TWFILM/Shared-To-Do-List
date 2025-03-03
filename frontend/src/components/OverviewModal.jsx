@@ -21,7 +21,7 @@ function OverviewModal({
         setEditedDescription(projectDescription || ""); // ✅ Ensures empty values are handled
         fetchProjectMembers();
     } 
-  }, []);
+  }, [show]);
 
   const fetchProjectMembers = async () => {
     try {
@@ -82,8 +82,8 @@ function OverviewModal({
         });
 
         if (!response.ok) throw new Error("Failed to update project description");
-
-        setEditedDescription(editedDescription); // ✅ Update UI after successful request
+        setProjectDescription(editedDescription);
+        // setEditedDescription(editedDescription); // ✅ Update UI after successful request
         onHide(); // ✅ Close the modal
     } catch (error) {
         console.error("❌ Error updating project description:", error);

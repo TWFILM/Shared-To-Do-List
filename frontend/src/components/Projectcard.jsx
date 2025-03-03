@@ -79,7 +79,7 @@ const Projectcard = () => {
         ) : (
           projects.map((project, idx) => (
             <div key={idx} className="project-item" 
-              onClick={() => navigate(`/project/${project.id}`, { state: { name: project.name } })} 
+              onClick={() => navigate(`/project/${project.id}`, { state: { name: project.name, description: project.description} })} 
             >
               <div className="project-icon">📄</div>
               <span className="project-name">{project.name}</span>
