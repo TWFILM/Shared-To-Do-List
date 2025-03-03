@@ -43,4 +43,5 @@
 
 ### Notes:
 
-- 😎😎😎😎 helo
+- Reactbits : ใช้สำหรับตกแต่งพื้นหลัง Sign in/Sign up pages
+- Schedule-X : สร้างปฏิทินภายใน Project
