@@ -10,6 +10,7 @@ function InviteModal({
   setMembers,
   addMember,
   projectId,
+  userId
 }) {
   const [selectedPerson, setSelectedPerson] = useState(null);
   const [role, setRole] = useState("editor");
@@ -25,21 +26,26 @@ function InviteModal({
 
   const fetchUsers = async () => {
     try {
-      const response = await fetch("http://localhost:3000/api/users", {
-        method: "GET",
-        credentials: "include",
-      });
+        const response = await fetch("http://localhost:3000/api/users", {
+            method: "GET",
+            credentials: "include",
+        });
 
-      if (!response.ok) {
-        throw new Error("Failed to fetch users.");
-      }
+        if (!response.ok) {
+            throw new Error("Failed to fetch users.");
+        }
 
-      const users = await response.json();
-      setPeopleList(users); // Store fetched users
+        const users = await response.json();
+        // console.log("Fetched Users:", users);
+        // console.log(userId);
+        const filteredUsers = users.filter(user => user.id !== userId);
+        // console.log("filter", filteredUsers);
+        setPeopleList(filteredUsers);
     } catch (error) {
-      console.error("Error fetching users:", error);
+        console.error("Error fetching users:", error);
     }
   };
+
 
   const fetchProjectMembers = async () => {
     try {
@@ -212,7 +218,8 @@ function InviteModal({
                   key={person.id}
                   onClick={() => setSelectedPerson(person)}
                 >
-                  {person.username} ({person.email})
+                  <strong>{person.username}</strong> <br />
+                  <small>{person.email}</small>
                 </Dropdown.Item>
               ))}
             </DropdownButton>

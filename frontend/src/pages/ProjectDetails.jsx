@@ -487,13 +487,16 @@ function ProjectDetails({ isSidebarOpen }) {
           members={members}
           setMembers={setMembers}
           projectId={id}
+		  userId={userId}
         />
         <OverviewModal
           show={isOverviewOpen}
           onHide={() => setIsOverviewOpen(false)}
+		  projectId={id}
           projectDescription={projectDescription}
           setProjectDescription={setProjectDescription}
           members={members}
+		  setMembers={setMembers}
         />
       </div>
     </div>

@@ -6,22 +6,90 @@ import "../static/OverviewModal.css";
 function OverviewModal({
   show,
   onHide,
+  projectId,
   projectDescription,
   setProjectDescription,
-  members = [],
+  members,
+  setMembers
 }) {
-  const [editedDescription, setEditedDescription] =
-    useState(projectDescription);
+  const [editedDescription, setEditedDescription] = useState(projectDescription);
 
   // Ensure the description updates correctly when the modal opens
   useEffect(() => {
-    setEditedDescription(projectDescription);
-  }, [projectDescription, show]);
+    // console.log("🚀 Modal Opened! Checking project description:", projectDescription);
+    if (show) {
+        setEditedDescription(projectDescription || ""); // ✅ Ensures empty values are handled
+        fetchProjectMembers();
+    } 
+  }, []);
 
-  const handleSave = () => {
-    setProjectDescription(editedDescription);
-    onHide(); // Close the modal after saving
+  const fetchProjectMembers = async () => {
+    try {
+      // Fetch project members
+      const membersResponse = await fetch(
+        `http://localhost:3000/api/project_user?project_id=${projectId}`,
+        {
+          method: "GET",
+          credentials: "include",
+        },
+      );
+
+      if (!membersResponse.ok) {
+        throw new Error("Failed to fetch project members.");
+      }
+
+      const membersData = await membersResponse.json();
+
+      // Fetch all users
+      const usersResponse = await fetch("http://localhost:3000/api/users", {
+        method: "GET",
+        credentials: "include",
+      });
+
+      if (!usersResponse.ok) {
+        throw new Error("Failed to fetch users.");
+      }
+
+      const usersData = await usersResponse.json();
+
+      // Merge user details with members list
+      const updatedMembers = membersData.results.map((member) => {
+        const userDetails = usersData.find(
+          (user) => user.id === member.user_id,
+        );
+        return {
+          ...member,
+          username: userDetails ? userDetails.username : "Unknown User",
+          email: userDetails ? userDetails.email : "Unknown Email",
+        };
+      });
+
+      setMembers(updatedMembers);
+    } catch (error) {
+      console.error("Error fetching project members:", error);
+    }
   };
+
+  const handleSave = async () => {
+    // console.log("id",id);
+    // console.log(editedDescription);
+    try {
+        const response = await fetch("http://localhost:3000/api/projects", {
+            method: "PATCH",
+            headers: { "Content-Type": "application/json" },
+            credentials: "include",
+            body: JSON.stringify({ id: parseInt(projectId), description: editedDescription }),
+        });
+
+        if (!response.ok) throw new Error("Failed to update project description");
+
+        setEditedDescription(editedDescription); // ✅ Update UI after successful request
+        onHide(); // ✅ Close the modal
+    } catch (error) {
+        console.error("❌ Error updating project description:", error);
+    }
+  };
+
 
   return (
     <Modal show={show} onHide={onHide} centered className="overview-modal">
@@ -44,32 +112,23 @@ function OverviewModal({
 
         <h5 className="mt-3">Project Members</h5>
         <ul className="list-group">
-          {Array.isArray(members) && members.length > 0 ? (
-            members.map((member) => (
+          {/* {Array.isArray(members) && members.length > 0 ? ( */}
+          {/* {console.log(members)} */}
+          {members.map((member,index) => (
               <li
-                key={member.user_id}
-                className="list-group-item d-flex align-items-center"
+                key={index}
+                className="list-group-item d-flex justify-content-between align-items-center"              
               >
-                {/* Avatar Image - Use user avatar or fallback */}
-                <img
-                  src={
-                    member.avatar ||
-                    `https://i.pravatar.cc/40?u=${member.user_id}`
-                  }
-                  alt="Member Avatar"
-                  className="member-avatar"
-                />
-
                 <div className="member-info">
-                  <strong>{member.username || "Unknown User"}</strong> <br />
-                  <small>{member.email || "No Email Available"}</small>
+                  <strong>{member.username}</strong> <br />
+                  <small>{member.email}</small>
                 </div>
                 <span className="member-role">{member.role}</span>
               </li>
             ))
-          ) : (
-            <p>No members assigned yet.</p>
-          )}
+          // ) : (
+          //   <p>No members assigned yet.</p>
+        }
         </ul>
       </Modal.Body>
 
