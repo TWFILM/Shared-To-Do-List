@@ -484,11 +484,6 @@ function Task({ isSidebarOpen }) {
                         setModalShow(true);
                       }}
                     >
-                      <input
-                        type="checkbox"
-                        checked={task.status === "completed"}
-                        onChange={() => completeTask(task.id, task.status)}
-                      />
                       <span className="task-name-content">{task.name}</span>
                     </td>
 
