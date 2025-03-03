@@ -168,24 +168,6 @@ const TaskCard = () => {
                   {task.due_date.split("T")[0]}
                 </span>
               )}
-
-              {task.status === "processing" && (
-                <button
-                  className="task-action-btn"
-                  onClick={() => updateTaskStatus(task.id, "processing")}
-                >
-                  Move to Reviewing
-                </button>
-              )}
-
-              {task.status === "reviewing" && (
-                <button
-                  className="task-action-btn"
-                  onClick={() => updateTaskStatus(task.id, "reviewing")}
-                >
-                  Move to Completed
-                </button>
-              )}
             </motion.li>
           ))}
         </AnimatePresence>

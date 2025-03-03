@@ -48,37 +48,12 @@ function Task({ isSidebarOpen }) {
         }
     };
 
-    const completeTask = async (taskId, currentStatus) => {
-        try {
-            if (currentStatus === "completed") {
-                await fetch(`http://localhost:3000/api/tasks/${taskId}`, {
-                    method: "DELETE",
-                    credentials: "include",
-                });
-            } else {
-                const updatedTask = {
-                    id: taskId,
-                    status: "completed",
-                };
-                await fetch(`http://localhost:3000/api/tasks`, {
-                    method: "PATCH",
-                    headers: { "Content-Type": "application/json" },
-                    body: JSON.stringify(updatedTask),
-                    credentials: "include",
-                });
-            }
-            fetchTasks();  // Refresh tasks after update
-        } catch (error) {
-            console.error("Error updating task:", error);
-        }
-    };
-
     const addTask = async () => {
         if (taskInput.trim() !== '') {
             const newTask = {
                 name: taskInput,
                 description: "",
-                status: "processing",
+                status: "processing",  // กำหนดค่าเริ่มต้นเป็น processing เสมอ
                 due_date: new Date(taskDueDate).toISOString(),
                 project_id: null,
             };
@@ -113,10 +88,6 @@ function Task({ isSidebarOpen }) {
                 task.id === updatedTask.id ? { ...task, ...updatedTask } : task
             )
         );
-
-        if (updatedTask.status === "completed") {
-            completeTask(updatedTask.id, updatedTask.status);
-        }
     };
 
     return (
@@ -131,6 +102,7 @@ function Task({ isSidebarOpen }) {
                             <tr className='topic'>
                                 <th>Task name</th>
                                 <th>Due date</th>
+                                <th>Status</th>
                                 <th>Projects</th>
                                 <th>Collaborators</th>
                             </tr>
@@ -148,6 +120,7 @@ function Task({ isSidebarOpen }) {
                                             onKeyDown={(e) => e.key === "Enter" && addTask()}
                                         />
                                     </td>
+
                                     <td>
                                         <input 
                                             className="date-picker-task"
@@ -157,6 +130,11 @@ function Task({ isSidebarOpen }) {
                                             onKeyDown={(e) => e.key === "Enter" && addTask()}
                                         />
                                     </td>
+
+                                    <td>
+                                        <span className="status-badge status-processing">Processing</span> {/* กำหนดค่าเริ่มต้นเป็น Processing เท่านั้น */}
+                                    </td>
+
                                     <td>
                                         <select 
                                             className="project-task"
@@ -170,6 +148,7 @@ function Task({ isSidebarOpen }) {
                                             <option value="project3">Project 3</option>
                                         </select> 
                                     </td>
+
                                     <td>
                                         <input  
                                             className="collaborator-task"
@@ -191,27 +170,34 @@ function Task({ isSidebarOpen }) {
                                         exit={{ opacity: 0, x: 50 }} 
                                         transition={{ duration: 0.3 }}
                                     >
-                                        <td onClick={(e) => {
-                                            if (!e.target.closest("input[type='checkbox']")) {
-                                                setSelectedTask(task);
-                                                setModalShow(true);
-                                            }
+                                        <td onClick={() => {
+                                            setSelectedTask(task);
+                                            setModalShow(true);
                                         }}>
-                                            <input
-                                                type="checkbox"
-                                                checked={task.status === "completed"}
-                                                onChange={() => completeTask(task.id, task.status)}
-                                            />
                                             <span className="task-name-content">
                                                 {task.name}
                                             </span>
                                         </td>
+
                                         <td><span>{task.due_date?.split("T")[0]}</span></td>
+
                                         <td>
+                                            <span className={`status-badge ${task.status === "processing" ? "status-processing" 
+                                                : task.status === "reviewing" ? "status-reviewing" 
+                                                : "status-completed"}`}>
+                                                {task.status === "processing" ? "Processing" 
+                                                : task.status === "reviewing" ? "Reviewing" 
+                                                : "Completed"}
+                                            </span>
+                                        </td>
+                                        
+                                        <td>
+
                                             <span className="project-badge">
                                                 {task.name || "N/A"}
                                             </span>
                                         </td>
+
                                         <td><span>{task.collaborator || "N/A"}</span></td>
                                     </motion.tr>
                                 ))}

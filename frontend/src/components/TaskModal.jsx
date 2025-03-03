@@ -7,7 +7,7 @@ function TaskModal({ show, onHide, task, onSave }) {
   const [taskName, setTaskName] = useState("");
   const [dueDate, setDueDate] = useState("");
   const [description, setDescription] = useState("");
-  const [isCompleted, setIsCompleted] = useState(false);
+  const [status, setStatus] = useState("processing");
   const [selectedProject, setSelectedProject] = useState("");
   const [availableCollaborators, setAvailableCollaborators] = useState([]);
   const [collaborators, setCollaborators] = useState([]);
@@ -41,9 +41,9 @@ function TaskModal({ show, onHide, task, onSave }) {
 
   const loadTaskDetails = () => {
     setTaskName(task.name || "");
-    setDueDate(task.due_date || "");
+    setDueDate(task.due_date ? task.due_date.split("T")[0] : "");
     setDescription(task.description || "");
-    setIsCompleted(task.status === "completed");
+    setStatus(task.status || "processing");
     setSelectedProject(task.project_id || null);
     setCollaborators(task.collaborators || []);
   };
@@ -101,7 +101,7 @@ function TaskModal({ show, onHide, task, onSave }) {
       project_id: parseInt(selectedProject),
       name: taskName,
       description: description,
-      status: isCompleted ? "completed" : "reviewing",
+      status: status,
       due_date: new Date(dueDate).toISOString(),
       // collaborators,
     };
@@ -156,15 +156,6 @@ function TaskModal({ show, onHide, task, onSave }) {
     <Modal show={show} onHide={onHide} centered className="custom-task-modal">
       <Modal.Body>
         <div className="task-section-container">
-          <div 
-            className={`mark-complete-btn ${isCompleted ? "completed" : ""}`}
-            onClick={() => setIsCompleted(!isCompleted)}
-          >
-            ✔ {isCompleted ? "Completed" : "Mark complete"}
-          </div>
-        </div>
-
-        <div className="task-section-container">
           <Form.Control
             type="text"
             className="task-name-input"
@@ -197,6 +188,19 @@ function TaskModal({ show, onHide, task, onSave }) {
               {projects.map((project) => (
                 <option key={project.id} value={project.id}>{project.name}</option>
               ))}
+            </Form.Select>
+          </div>
+
+          <div className="task-section">
+            <label>Status</label>
+            <Form.Select 
+              className="status-select" 
+              value={status} 
+              onChange={(e) => setStatus(e.target.value)}
+            >
+              <option value="processing">Processing</option>
+              <option value="reviewing">Reviewing</option>
+              <option value="completed">Completed(Admin)</option>
             </Form.Select>
           </div>
         </div>

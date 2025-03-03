@@ -13,31 +13,6 @@
     padding: 20px;
 }
 
-/* --- ปุ่ม Mark Complete --- */
-.mark-complete-btn {
-    background-color: #262626;
-    color: #bbb;
-    padding: 10px 16px;
-    border-radius: 8px;
-    font-size: 14px;
-    cursor: pointer;
-    transition: all 0.3s ease;
-    width: fit-content;
-    border: 1px solid #444;
-    font-weight: bold;
-}
-
-.mark-complete-btn:hover {
-    background-color: #333;
-    color: white;
-}
-
-.mark-complete-btn.completed {
-    background-color: #264D36;
-    color: #A5D6A7;
-    border: 1px solid #4CAF50;
-}
-
 /* ปรับให้ Due Date & Project & Assignees อยู่ในแถวเดียวกัน */
 .task-info {
     display: flex;
@@ -45,6 +20,126 @@
     align-items: center;
     padding: 15px 0;
     position: relative;
+    justify-content: space-between;
+}
+
+.task-info .task-section {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+}
+
+/* ปรับให้ input มีขนาดพอดีกัน */
+.due-date-input,
+.project-select,
+.status-select {
+    width: 100%;
+    padding: 8px;
+    font-size: 14px;
+    border-radius: 6px;
+    background-color: #2A2A2A;
+    border: 1px solid #333;
+    color: white;
+}
+
+/* ปรับโฟกัสของ input */
+.due-date-input:focus,
+.project-select:focus,
+.status-select:focus {
+    border-color: #66b3ff;
+    box-shadow: 0px 0px 10px rgba(102, 179, 255, 0.3);
+}
+
+/* --- ปรับแต่ง Modal ให้ดูสะอาด --- */
+.custom-task-modal .modal-dialog {
+    max-width: 700px;
+    width: 90%;
+}
+
+.custom-task-modal .modal-content {
+    background-color: #1E1E1E;
+    color: #DDD;
+    border-radius: 12px;
+    border: none;
+    box-shadow: 0px 10px 30px rgba(0, 0, 0, 0.5);
+    padding: 20px;
+}
+
+/* --- ปรับ Task Name Input --- */
+.task-name-input {
+    font-size: 26px;
+    font-weight: bold;
+    width: 100%;
+    padding: 12px;
+    border: none;
+    outline: none;
+    background-color: #2A2A2A;
+    color: white !important;
+    transition: all 0.3s ease-in-out;
+    border-radius: 6px;
+}
+
+.task-name-input:focus {
+    border-bottom: 2px solid #66b3ff;
+    background-color: #2A2A2A;
+    color: white !important;
+}
+
+.task-name-input::placeholder {
+    color: rgba(255, 255, 255, 0.6);
+}
+
+/* --- ปรับแต่ง Task Description --- */
+.task-description {
+    width: 100%;
+    padding: 12px;
+    font-size: 14px;
+    background-color: #2A2A2A;
+    border: 1px solid #333;
+    color: white !important;
+    border-radius: 6px;
+    transition: all 0.3s ease-in-out;
+    min-height: 120px;
+    max-height: 300px;
+    resize: vertical;
+}
+
+.task-description:focus {
+    border: 1px solid #66b3ff;
+    background-color: #2A2A2A;
+    color: white !important;
+}
+
+.task-description::placeholder {
+    color: rgba(255, 255, 255, 0.6);
+}
+
+/* --- ปุ่ม Save / Close --- */
+.task-buttons {
+    display: flex;
+    justify-content: flex-end;
+    margin-top: 20px;
+    gap: 10px;
+}
+
+.task-buttons .btn-secondary {
+    background-color: #444;
+    border: none;
+    transition: all 0.3s ease;
+}
+
+.task-buttons .btn-secondary:hover {
+    background-color: #555;
+}
+
+.task-buttons .btn-primary {
+    background-color: #007bff;
+    border: none;
+    transition: all 0.3s ease;
+}
+
+.task-buttons .btn-primary:hover {
+    background-color: #0056b3;
 }
 
 /* ปรับ Padding ของ Input Fields */
@@ -198,6 +293,23 @@
 }
 
 .project-select:focus {
+    border-color: #66b3ff;
+    box-shadow: 0px 0px 10px rgba(102, 179, 255, 0.3);
+}
+
+/* --- ปรับให้ Status Select มีสไตล์เหมาะสม --- */
+.status-select {
+    background-color: #2A2A2A;
+    border: 1px solid #333;
+    color: white;
+    padding: 8px;
+    border-radius: 6px;
+    font-size: 14px;
+    width: 100%;
+    cursor: pointer;
+}
+
+.status-select:focus {
     border-color: #66b3ff;
     box-shadow: 0px 0px 10px rgba(102, 179, 255, 0.3);
 }

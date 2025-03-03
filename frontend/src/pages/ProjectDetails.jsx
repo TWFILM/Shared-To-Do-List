@@ -189,12 +189,13 @@ function ProjectDetails({ isSidebarOpen }) {
 
         <div className="project-content">
           <div className="task-section">
-            <table className="task-table">
+            <table className="project-task-table">
               <thead className="table-head">
                 <tr>
                   <th>Task Name</th>
                   <th>Assignee</th>
                   <th>Due Date</th>
+                  <th>Status</th>
                 </tr>
               </thead>
               <tbody>
@@ -218,6 +219,9 @@ function ProjectDetails({ isSidebarOpen }) {
                         onKeyDown={(e) => e.key === "Enter" && addTask()}
                       />
                     </td>
+                    <td>
+                      <span className="status-badge status-processing">Processing</span> {/* กำหนดค่าเริ่มต้นเป็น Processing เท่านั้น */}
+                    </td>
                   </tr>
                 )}
 
@@ -229,17 +233,22 @@ function ProjectDetails({ isSidebarOpen }) {
                         setModalShow(true);
                       }}
                     >
-                      <input
-                        type="checkbox"
-                        checked={task.status === "completed"}
-                        onChange={() => completeTask(task.id, task.status)}
-                      />
                       <span className="task-proj-name">{task.name}</span>
                     </td>
                     <td>{task.assignee || "N/A"}</td>
                     <td>
                       {task.due_date ? task.due_date.split("T")[0] : "N/A"}
                     </td>
+                    <td>
+                      <span className={`status-badge ${task.status === "processing" ? "status-processing" 
+                          : task.status === "reviewing" ? "status-reviewing" 
+                          : "status-completed"}`}>
+                          {task.status === "processing" ? "Processing" 
+                          : task.status === "reviewing" ? "Reviewing" 
+                          : "Completed"}
+                      </span>
+                  </td>
+
                   </tr>
                 ))}
               </tbody>
