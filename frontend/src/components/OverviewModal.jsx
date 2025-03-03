@@ -1,11 +1,22 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { Modal, Button, Form } from "react-bootstrap";
 import "bootstrap/dist/css/bootstrap.min.css";
 import "../static/OverviewModal.css";
 
-function OverviewModal({ show, onHide, projectDescription, setProjectDescription, members }) {
-  const [editedDescription, setEditedDescription] = useState(projectDescription);
-  
+function OverviewModal({
+  show,
+  onHide,
+  projectDescription,
+  setProjectDescription,
+  members = [],
+}) {
+  const [editedDescription, setEditedDescription] =
+    useState(projectDescription);
+
+  // Ensure the description updates correctly when the modal opens
+  useEffect(() => {
+    setEditedDescription(projectDescription);
+  }, [projectDescription, show]);
 
   const handleSave = () => {
     setProjectDescription(editedDescription);
@@ -33,28 +44,42 @@ function OverviewModal({ show, onHide, projectDescription, setProjectDescription
 
         <h5 className="mt-3">Project Members</h5>
         <ul className="list-group">
-            {members.map((member, index) => (
-                <li key={index} className="list-group-item d-flex align-items-center">
-                {/* Avatar Image */}
-                    <img
-                        src={`https://i.pravatar.cc/40?img=${index + 1}`} 
-                        alt="Member Avatar"
-                        className="member-avatar"
-                    />
-                    
-                    <div className="member-info">
-                        <strong>{member.name}</strong> <br />
-                        <small>{member.email}</small>
-                    </div>
-                    <span className="member-role">{member.role}</span>
-                </li>
-            ))}
+          {Array.isArray(members) && members.length > 0 ? (
+            members.map((member) => (
+              <li
+                key={member.user_id}
+                className="list-group-item d-flex align-items-center"
+              >
+                {/* Avatar Image - Use user avatar or fallback */}
+                <img
+                  src={
+                    member.avatar ||
+                    `https://i.pravatar.cc/40?u=${member.user_id}`
+                  }
+                  alt="Member Avatar"
+                  className="member-avatar"
+                />
+
+                <div className="member-info">
+                  <strong>{member.username || "Unknown User"}</strong> <br />
+                  <small>{member.email || "No Email Available"}</small>
+                </div>
+                <span className="member-role">{member.role}</span>
+              </li>
+            ))
+          ) : (
+            <p>No members assigned yet.</p>
+          )}
         </ul>
       </Modal.Body>
 
       <Modal.Footer>
-        <Button variant="secondary" onClick={onHide}>Close</Button>
-        <Button variant="primary" onClick={handleSave}>Save</Button>
+        <Button variant="secondary" onClick={onHide}>
+          Close
+        </Button>
+        <Button variant="primary" onClick={handleSave}>
+          Save
+        </Button>
       </Modal.Footer>
     </Modal>
   );
