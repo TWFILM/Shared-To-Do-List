@@ -58,6 +58,7 @@ func SetMiddleWareRoutes(router *gin.RouterGroup, db *gorm.DB) {
 	router.PATCH("/tasks", AuthMiddleware(), ctrls.UpdateTask)
 	router.DELETE("/tasks/:id", AuthMiddleware(), ctrls.DeleteTask)
 	router.POST("/tasks/assign_collaborators", AuthMiddleware(), ctrls.AssignCollaborators)
+	router.GET("/task_user", AuthMiddleware(), ctrls.GetTaskUsers)
 
 	router.GET("projects", AuthMiddleware(), ctrls.GetProject)           // GET
 	router.GET("/projects/user", AuthMiddleware(), ctrls.GetUserProjects)

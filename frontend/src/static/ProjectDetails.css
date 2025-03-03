@@ -172,9 +172,6 @@
     vertical-align: middle;
 }
 
-/* Fix extra gap in first column */
-
-
 .project-task-table tr {
     height: auto;
 }
@@ -225,6 +222,7 @@
     background: transparent; 
     color: rgb(255, 255, 255); 
     font-size: 15px;
+    height: 120px;
 }
 
 
@@ -250,6 +248,23 @@
     filter: invert(1);
     opacity: 0.5;
     cursor: pointer;
+}
+
+.new-task-row input[type="select"] {
+    height: 10px;
+}
+
+.task-section-container {
+    font-size: 15px;
+    /* border: none; */
+}
+
+.assignee-dropdown-list {
+    width: 75%;
+}
+
+.selected-assignees-container{
+    border: none;
 }
 
 /* Highlight the border of the new task row */

@@ -3,6 +3,7 @@ package models
 import (
 	"database/sql/driver"
 	"time"
+	"fmt"
 )
 
 type Tasks struct {
@@ -10,7 +11,7 @@ type Tasks struct {
 	ProjectID   *uint      `json:"project_id" gorm:"default:null"`
 	Name        string     `json:"name" gorm:"size:500;not null"`
 	Description string     `json:"description" gorm:"type:text;"`
-	Status      string     `json:"status" gorm:"type:task_status"`
+	Status      taskStatus `json:"status" gorm:"type:varchar(50);"`
 	DueDateAt   time.Time  `json:"due_date" gorm:"column:due_date"`
 	CompletedAt *time.Time `json:"complete_date" gorm:"column:complete_date"`
 	CreatedAt   time.Time  `json:"created_at" gorm:"autoCreateTime"`
@@ -34,10 +35,17 @@ const (
 )
 
 func (p *taskStatus) Scan(value interface{}) error {
-	*p = taskStatus(value.([]byte))
+	switch v := value.(type) {
+	case []byte:
+		*p = taskStatus(string(v))
+	case string:
+		*p = taskStatus(v)
+	default:
+		return fmt.Errorf("invalid type for projectStatus: %T", value)
+	}
 	return nil
 }
-	
+
 func (p taskStatus) Value() (driver.Value, error) {
 	return string(p), nil
 }

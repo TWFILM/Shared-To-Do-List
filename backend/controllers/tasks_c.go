@@ -1,6 +1,7 @@
 package controllers
 
 import (
+	"fmt"
 	"net/http"
 	"strconv"
 
@@ -38,6 +39,7 @@ func (db *DBController) GetTask(c *gin.Context) {
 func (db *DBController) GetUserTasks(c *gin.Context) {
 	// Extract user ID from JWT token (middleware sets "user_id")
 	userID, exists := c.Get("user_id")
+	// fmt.Println("userIDdddd", userID)
 	if !exists {
 		c.JSON(http.StatusUnauthorized, gin.H{"message": "Unauthorized"})
 		return
@@ -111,7 +113,6 @@ func (db *DBController) UpdateTask(c *gin.Context) {
 func (db *DBController) DeleteTask(c *gin.Context) {
 	id := c.Param("id")
 	var task models.Tasks
-
 	if err := db.Database.Delete(&task, id).Error; err != nil {
 		c.JSON(http.StatusInternalServerError, gin.H{"message": "Failed to delete task."})
 		return
@@ -128,6 +129,7 @@ func (db *DBController) AssignCollaborators(c *gin.Context) {
 	}
 
 	if err := c.ShouldBindJSON(&request); err != nil {
+		fmt.Println("jjjjjjj")
 		c.JSON(http.StatusBadRequest, gin.H{"message": "Invalid request body."})
 		return
 	}
@@ -151,4 +153,28 @@ func (db *DBController) AssignCollaborators(c *gin.Context) {
 	}
 
 	c.JSON(http.StatusOK, gin.H{"message": "Collaborators assigned successfully."})
+}
+
+
+func (db *DBController) GetTaskUsers(c *gin.Context) {
+	var taskUsers []models.TaskUser
+	userID := c.Query("user_id")
+	taskID := c.Query("task_id")
+
+	query := db.Database
+
+	if userID != "" {
+		query = query.Where("user_id = ?", userID)
+	}
+
+	if taskID != "" {
+		query = query.Where("project_id = ?", taskID)
+	}
+
+	if err := query.Find(&taskUsers).Error; err != nil {
+		c.JSON(http.StatusInternalServerError, gin.H{"message": "Failed to fetch task users."})
+		return
+	}
+
+	c.JSON(http.StatusOK, gin.H{"results": taskUsers})
 }
