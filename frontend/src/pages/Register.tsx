@@ -71,6 +71,10 @@ const Register = () => {
     window.location.href = "http://localhost:3000/api/auth/google";
   };
 
+  const handleLoginGit = () => {
+    window.location.href = "http://localhost:3000/api/auth/github";
+  };
+
   if (redirect) {
     return <Navigate to="/login" />;
   }
@@ -145,7 +149,7 @@ const Register = () => {
           <img src={googleLogo} alt="Google Logo" className="logo" />
           Sign in with Google
         </button>
-        <button className="auth">
+        <button className="auth" onClick={handleLoginGit}>
           <img src={githubLogo} alt="Github Logo" className="logo" />
           Sign in with Github
         </button>
