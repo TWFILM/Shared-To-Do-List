@@ -283,6 +283,16 @@ function ProjectDetails({ isSidebarOpen }) {
 		setSelectedCollaborators(selectedCollaborators.filter(id => id !== userId));
 	};
 
+  
+  const handleInviteClose = () => {
+    setIsInviteOpen(false);
+    fetchProjectMembers(); // ✅ Re-fetch members when modal closes
+  };
+
+  useEffect(() => {
+    setCollaborators(members); // ✅ Sync collaborators with updated members list
+  }, [members]); // Runs whenever members update  
+  
 
   // Check if the user is an admin for the current project
   const isAdmin = adminProjects.includes(parseInt(id));
@@ -430,7 +440,7 @@ function ProjectDetails({ isSidebarOpen }) {
 
         <InviteModal
           show={isInviteOpen}
-          onHide={() => setIsInviteOpen(false)}
+          onHide={handleInviteClose}
           members={members}
           setMembers={setMembers}
           projectId={id}

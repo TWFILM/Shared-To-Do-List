@@ -151,7 +151,8 @@ function InviteModal({
           { ...selectedPerson, role },
         ]);
       }
-
+      
+      await fetchProjectMembers();
       setSelectedPerson(null);
     } catch (error) {
       console.error("Error updating project members:", error);
