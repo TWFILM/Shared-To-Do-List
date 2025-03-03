@@ -8,6 +8,7 @@ function UserProfileModal({ show, onHide, user, onSave }) {
   const [password, setPassword] = useState("");
   const [error, setError] = useState("");
   const [emailError, setEmailError] = useState("");
+  const [isEditing, setIsEditing] = useState(false);
   const isLocalUser = user.login_method === "local";
   const [loading, setLoading] = useState(false);
 
@@ -17,6 +18,12 @@ function UserProfileModal({ show, onHide, user, onSave }) {
       setEmail(user.email || "");
     }
   }, [user]);
+
+  const handleClose = () => {
+    setIsEditing(false); // ✅ กลับสู่โหมดปกติเมื่อปิด
+    setPassword(""); // ✅ ล้างรหัสผ่านเมื่อปิด
+    onHide();
+  };
 
   const checkEmailExists = async (email) => {
     try {
@@ -50,7 +57,6 @@ function UserProfileModal({ show, onHide, user, onSave }) {
         }
     }
   };
-
 
   const handleSave = async () => {
     const trimmedUsername = username.trim(); // ✅ ตัด space หน้า-หลัง
@@ -88,7 +94,7 @@ function UserProfileModal({ show, onHide, user, onSave }) {
         console.log("Profile updated:", data);
         await onSave().then(() => {
           setTimeout(() => {
-              onHide();
+              handleClose();
           }, 500);
         });
     } catch (error) {
@@ -100,11 +106,11 @@ function UserProfileModal({ show, onHide, user, onSave }) {
   };
 
   return (
-    <Modal show={show} onHide={onHide} centered className="user-profile-modal">
+    <Modal show={show} onHide={handleClose} centered className="user-profile-modal">
       <Modal.Body>
         {/* ปุ่มปิดมุมขวาบน */}
-        <h4>Profile</h4>
-        <button className="close-button" onClick={onHide}>✖</button>
+        <h4>{isEditing ? "Edit Profile" : "Profile"}</h4>
+        <button className="close-button" onClick={handleClose}>✖</button>
 
         <div className="profile-container">
           {/* Avatar ด้านซ้าย */}
@@ -120,7 +126,7 @@ function UserProfileModal({ show, onHide, user, onSave }) {
                 type="text"
                 value={username}
                 onChange={(e) => setUsername(e.target.value)}
-                readOnly={!isLocalUser}
+                readOnly={!isEditing}
               />
             </Form.Group>
 
@@ -137,7 +143,7 @@ function UserProfileModal({ show, onHide, user, onSave }) {
             </Form.Group>
 
             {/* Confirm Password (แสดงเฉพาะผู้ใช้ Local) */}
-            {isLocalUser && (
+            {isLocalUser && isEditing && (
               <Form.Group>
                 <Form.Label>Confirm Password</Form.Label>
                 <Form.Control
@@ -151,18 +157,28 @@ function UserProfileModal({ show, onHide, user, onSave }) {
           </div>
         </div>
       </Modal.Body>
-        {isLocalUser && (
-            <Modal.Footer>
-                <button 
-                    className={`save-button ${loading ? "loading" : ""}`} 
-                    onClick={handleSave} 
-                    disabled={loading || emailError} // ✅ ปิดการคลิกระหว่างโหลด
-                >
-                    {loading ? "Loading..." : "Save"}
-                </button>
-            </Modal.Footer>
+
+      <Modal.Footer>
+        {isLocalUser && !isEditing && (
+          <button 
+            className="edit-button"
+            onClick={() => setIsEditing(true)} // ✅ เปิด Edit Mode
+          >
+            Edit Profile
+          </button>
         )}
-      
+
+        {isLocalUser && isEditing && (
+          <button 
+            className={`save-button ${loading ? "loading" : ""}`} 
+            onClick={handleSave} 
+            disabled={loading || emailError} 
+          >
+            {loading ? "Loading..." : "Save"}
+          </button>
+        )}
+      </Modal.Footer>
+
     </Modal>
   );
 }

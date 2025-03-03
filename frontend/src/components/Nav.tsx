@@ -1,6 +1,7 @@
 import React, { useState, useEffect, useRef } from "react";
 import { useNavigate } from "react-router-dom";
 import { Link } from "react-router-dom";
+import { FaUser, FaSignOutAlt } from "react-icons/fa"; // Import icons
 import "bootstrap/dist/css/bootstrap.min.css";
 import "../static/Nav.css";
 
@@ -69,13 +70,13 @@ const Nav = ({ email, avatar, setName, setShowProfileModal }) => {
                                         setShowProfileModal(true);
                                         closeDropdown();
                                     }}>
-                                        Edit Profile
+                                        <FaUser className="me-2" /> Profile
                                     </button>
                                     <button className="dropdown-item" onClick={() => {
                                         closeDropdown(); 
                                         handleLogout();
                                     }}>
-                                        Logout
+                                        <FaSignOutAlt className="me-2" /> Logout
                                     </button>
                                 </>
                             )}
