@@ -1,145 +1,169 @@
 /* --- ขยายขนาด Modal และทำให้ดูสะอาด --- */
 .custom-task-modal .modal-dialog {
-    max-width: 700px;
-    width: 90%;
+  max-width: 700px;
+  width: 90%;
+}
+
+.task-name-input:disabled {
+  color: inherit; /* Keeps the text color */
+  background-color: #2a2a2a; /* Keeps the background color */
+  border: 1px solid #333;
+  opacity: 1; /* Prevents graying out */
+  pointer-events: none; /* Disables interaction */
+}
+
+.due-date-input:disabled {
+  color: inherit; /* Keeps the text color */
+  background-color: #2a2a2a; /* Keeps the background color */
+  border: 1px solid #333;
+  opacity: 1; /* Prevents graying out */
+  pointer-events: none; /* Disables interaction */
+}
+
+.project-select:disabled {
+  color: inherit; /* Keeps the text color */
+  background-color: #2a2a2a; /* Keeps the background color */
+  border: 1px solid #333;
+  opacity: 1; /* Prevents graying out */
+  pointer-events: none; /* Disables interaction */
 }
 
 .custom-task-modal .modal-content {
-    background-color: #1E1E1E;
-    color: #DDD;
-    border-radius: 12px;
-    border: none;
-    box-shadow: 0px 10px 30px rgba(0, 0, 0, 0.5);
-    padding: 20px;
+  background-color: #1e1e1e;
+  color: #ddd;
+  border-radius: 12px;
+  border: none;
+  box-shadow: 0px 10px 30px rgba(0, 0, 0, 0.5);
+  padding: 20px;
 }
 
 /* ปรับให้ Due Date & Project & Assignees อยู่ในแถวเดียวกัน */
 .task-info {
-    display: flex;
-    gap: 10px;
-    align-items: center;
-    padding: 15px 0;
-    position: relative;
-    justify-content: space-between;
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  padding: 15px 0;
+  position: relative;
+  justify-content: space-between;
 }
 
 .task-info .task-section {
-    flex: 1;
-    display: flex;
-    flex-direction: column;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
 }
 
 /* ปรับให้ input มีขนาดพอดีกัน */
 .due-date-input,
 .project-select,
 .status-select {
-    width: 100%;
-    padding: 8px;
-    font-size: 14px;
-    border-radius: 6px;
-    background-color: #2A2A2A;
-    border: 1px solid #333;
-    color: white;
+  width: 100%;
+  padding: 8px;
+  font-size: 14px;
+  border-radius: 6px;
+  background-color: #2a2a2a;
+  border: 1px solid #333;
+  color: white;
 }
 
 /* ปรับโฟกัสของ input */
 .due-date-input:focus,
 .project-select:focus,
 .status-select:focus {
-    border-color: #66b3ff;
-    box-shadow: 0px 0px 10px rgba(102, 179, 255, 0.3);
+  border-color: #66b3ff;
+  box-shadow: 0px 0px 10px rgba(102, 179, 255, 0.3);
 }
 
 /* --- ปรับแต่ง Modal ให้ดูสะอาด --- */
 .custom-task-modal .modal-dialog {
-    max-width: 700px;
-    width: 90%;
+  max-width: 700px;
+  width: 90%;
 }
 
 .custom-task-modal .modal-content {
-    background-color: #1E1E1E;
-    color: #DDD;
-    border-radius: 12px;
-    border: none;
-    box-shadow: 0px 10px 30px rgba(0, 0, 0, 0.5);
-    padding: 20px;
+  background-color: #1e1e1e;
+  color: #ddd;
+  border-radius: 12px;
+  border: none;
+  box-shadow: 0px 10px 30px rgba(0, 0, 0, 0.5);
+  padding: 20px;
 }
 
 /* --- ปรับ Task Name Input --- */
 .task-name-input {
-    font-size: 26px;
-    font-weight: bold;
-    width: 100%;
-    padding: 12px;
-    border: none;
-    outline: none;
-    background-color: #2A2A2A;
-    color: white !important;
-    transition: all 0.3s ease-in-out;
-    border-radius: 6px;
+  font-size: 26px;
+  font-weight: bold;
+  width: 100%;
+  padding: 12px;
+  border: none;
+  outline: none;
+  background-color: #2a2a2a;
+  color: white !important;
+  transition: all 0.3s ease-in-out;
+  border-radius: 6px;
 }
 
 .task-name-input:focus {
-    border-bottom: 2px solid #66b3ff;
-    background-color: #2A2A2A;
-    color: white !important;
+  border-bottom: 2px solid #66b3ff;
+  background-color: #2a2a2a;
+  color: white !important;
 }
 
 .task-name-input::placeholder {
-    color: rgba(255, 255, 255, 0.6);
+  color: rgba(255, 255, 255, 0.6);
 }
 
 /* --- ปรับแต่ง Task Description --- */
 .task-description {
-    width: 100%;
-    padding: 12px;
-    font-size: 14px;
-    background-color: #2A2A2A;
-    border: 1px solid #333;
-    color: white !important;
-    border-radius: 6px;
-    transition: all 0.3s ease-in-out;
-    min-height: 120px;
-    max-height: 300px;
-    resize: vertical;
+  width: 100%;
+  padding: 12px;
+  font-size: 14px;
+  background-color: #2a2a2a;
+  border: 1px solid #333;
+  color: white !important;
+  border-radius: 6px;
+  transition: all 0.3s ease-in-out;
+  min-height: 120px;
+  max-height: 300px;
+  resize: vertical;
 }
 
 .task-description:focus {
-    border: 1px solid #66b3ff;
-    background-color: #2A2A2A;
-    color: white !important;
+  border: 1px solid #66b3ff;
+  background-color: #2a2a2a;
+  color: white !important;
 }
 
 .task-description::placeholder {
-    color: rgba(255, 255, 255, 0.6);
+  color: rgba(255, 255, 255, 0.6);
 }
 
 /* --- ปุ่ม Save / Close --- */
 .task-buttons {
-    display: flex;
-    justify-content: flex-end;
-    margin-top: 20px;
-    gap: 10px;
+  display: flex;
+  justify-content: flex-end;
+  margin-top: 20px;
+  gap: 10px;
 }
 
 .task-buttons .btn-secondary {
-    background-color: #444;
-    border: none;
-    transition: all 0.3s ease;
+  background-color: #444;
+  border: none;
+  transition: all 0.3s ease;
 }
 
 .task-buttons .btn-secondary:hover {
-    background-color: #555;
+  background-color: #555;
 }
 
 .task-buttons .btn-primary {
-    background-color: #007bff;
-    border: none;
-    transition: all 0.3s ease;
+  background-color: #007bff;
+  border: none;
+  transition: all 0.3s ease;
 }
 
 .task-buttons .btn-primary:hover {
-    background-color: #0056b3;
+  background-color: #0056b3;
 }
 
 /* ปรับ Padding ของ Input Fields */
@@ -147,225 +171,226 @@
 .project-select,
 .task-name-input,
 .task-description {
-    padding: 8px;
-    /* ✅ ลด Padding ข้างในทุกช่อง */
-    font-size: 14px;
+  padding: 8px;
+  /* ✅ ลด Padding ข้างในทุกช่อง */
+  font-size: 14px;
 }
 
 /* --- Task Name Input --- */
 .task-name-input {
-    font-size: 26px;
-    font-weight: bold;
-    width: 100%;
-    padding: 12px;
-    border: none;
-    outline: none;
-    background-color: #2A2A2A;
-    /* ✅ กลับมาใช้สีเดิม */
-    color: white !important;
-    /* ✅ บังคับให้เป็นสีขาว */
-    transition: all 0.3s ease-in-out;
-    border-radius: 6px;
+  font-size: 26px;
+  font-weight: bold;
+  width: 100%;
+  padding: 12px;
+  border: none;
+  outline: none;
+  background-color: #2a2a2a;
+  /* ✅ กลับมาใช้สีเดิม */
+  color: white !important;
+  /* ✅ บังคับให้เป็นสีขาว */
+  transition: all 0.3s ease-in-out;
+  border-radius: 6px;
 }
 
 .task-name-input:focus {
-    border-bottom: 2px solid #66b3ff;
-    background-color: #2A2A2A;
-    /* ✅ ป้องกันเปลี่ยนเป็นสีขาว */
-    color: white !important;
+  border-bottom: 2px solid #66b3ff;
+  background-color: #2a2a2a;
+  /* ✅ ป้องกันเปลี่ยนเป็นสีขาว */
+  color: white !important;
 }
 
 .task-name-input::placeholder {
-    color: rgba(255, 255, 255, 0.6);
+  color: rgba(255, 255, 255, 0.6);
 }
 
 /* --- Section Layout --- */
 .task-section-container {
-    padding: 10px 0;
-    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  padding: 10px 0;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
 }
 
 /* --- ปรับให้ Assignee List เป็น 2 คอลัมน์ --- */
 .selected-assignees-container {
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
-    gap: 5px;
-    width: 100%;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: 5px;
+  width: 100%;
 }
 
 /* --- ปรับ Assignee Item --- */
 .selected-assignee {
-    display: flex;
-    align-items: center;
-    gap: 5px;
-    background: #333;
-    padding: 5px 8px;
-    border-radius: 12px;
-    justify-content: space-between;
-    box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  background: #333;
+  padding: 5px 8px;
+  border-radius: 12px;
+  justify-content: space-between;
+  box-sizing: border-box;
 }
 
 /* --- ปรับปุ่มลบ Assignee --- */
 .remove-assignee-btn {
-    background: none;
-    border: none;
-    color: #ff6b6b;
-    cursor: pointer;
-    font-size: 14px;
+  background: none;
+  border: none;
+  color: #ff6b6b;
+  cursor: pointer;
+  font-size: 14px;
 }
 
 /* เลื่อน Dropdown ของ Assignees ไปทางขวา */
 .assignee-dropdown-list {
-    position: absolute;
-    right: 0;
-    /* ✅ ชิดขอบขวา */
-    top: 100%;
-    /* ✅ แสดง dropdown ใต้ input */
-    background-color: #222;
-    border: 1px solid #444;
-    border-radius: 8px;
-    padding: 8px;
-    width: 250px;
-    max-height: 200px;
-    overflow-y: auto;
-    box-shadow: 0px 4px 8px rgba(0, 0, 0, 0.3);
-    z-index: 1000;
-    transform: translateX(-20px);
+  position: absolute;
+  right: 0;
+  /* ✅ ชิดขอบขวา */
+  top: 100%;
+  /* ✅ แสดง dropdown ใต้ input */
+  background-color: #222;
+  border: 1px solid #444;
+  border-radius: 8px;
+  padding: 8px;
+  width: 250px;
+  max-height: 200px;
+  overflow-y: auto;
+  box-shadow: 0px 4px 8px rgba(0, 0, 0, 0.3);
+  z-index: 1000;
+  transform: translateX(-20px);
 }
 
 .assignee-option {
-    display: flex;
-    align-items: center;
-    padding: 10px;
-    cursor: pointer;
-    border-radius: 6px;
-    transition: background 0.3s;
-    color: white;
+  display: flex;
+  align-items: center;
+  padding: 10px;
+  cursor: pointer;
+  border-radius: 6px;
+  transition: background 0.3s;
+  color: white;
 }
 
 .assignee-option:hover {
-    background-color: #444;
+  background-color: #444;
 }
 
 /* --- Custom Assignee Dropdown --- */
 .custom-assignee-dropdown {
-    background-color: #2A2A2A;
-    border: 1px solid #444;
-    padding: 6px 10px;
-    border-radius: 6px;
-    cursor: pointer;
-    display: flex;
-    flex-wrap: wrap;
-    gap: 5px;
-    min-height: 40px;
-    align-items: center;
-    position: relative;
-    width: 100%;
+  background-color: #2a2a2a;
+  border: 1px solid #444;
+  padding: 6px 10px;
+  border-radius: 6px;
+  cursor: pointer;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  min-height: 40px;
+  align-items: center;
+  position: relative;
+  width: 100%;
 }
 
 /* --- ปรับ Input ของ Due Date --- */
 .due-date-input {
-    background-color: #2A2A2A;
-    border: 1px solid #333;
-    color: white;
-    padding: 8px;
-    border-radius: 6px;
-    font-size: 14px;
-    text-align: center;
-    width: 100%;
+  background-color: #2a2a2a;
+  border: 1px solid #333;
+  color: white;
+  padding: 8px;
+  border-radius: 6px;
+  font-size: 14px;
+  text-align: center;
+  width: 100%;
 }
 
 .due-date-input:focus {
-    border-color: #66b3ff;
-    box-shadow: 0px 0px 10px rgba(102, 179, 255, 0.3);
+  border-color: #66b3ff;
+  box-shadow: 0px 0px 10px rgba(102, 179, 255, 0.3);
 }
 
 /* ปรับ Project Select ให้เข้ากับธีม */
 .project-select {
-    background-color: #2A2A2A;
-    border: 1px solid #333;
-    color: white;
-    padding: 8px;
-    border-radius: 6px;
-    font-size: 14px;
-    width: 100%;
-    cursor: pointer;
+  background-color: #2a2a2a;
+  border: 1px solid #333;
+  color: white;
+  padding: 8px;
+  border-radius: 6px;
+  font-size: 14px;
+  width: 100%;
+  cursor: pointer;
 }
 
 .project-select:focus {
-    border-color: #66b3ff;
-    box-shadow: 0px 0px 10px rgba(102, 179, 255, 0.3);
+  border-color: #66b3ff;
+  box-shadow: 0px 0px 10px rgba(102, 179, 255, 0.3);
 }
 
 /* --- ปรับให้ Status Select มีสไตล์เหมาะสม --- */
 .status-select {
-    background-color: #2A2A2A;
-    border: 1px solid #333;
-    color: white;
-    padding: 8px;
-    border-radius: 6px;
-    font-size: 14px;
-    width: 100%;
-    cursor: pointer;
+  background-color: #2a2a2a;
+  border: 1px solid #333;
+  color: white;
+  padding: 8px;
+  border-radius: 6px;
+  font-size: 14px;
+  width: 100%;
+  cursor: pointer;
 }
 
 .status-select:focus {
-    border-color: #66b3ff;
-    box-shadow: 0px 0px 10px rgba(102, 179, 255, 0.3);
+  border-color: #66b3ff;
+  box-shadow: 0px 0px 10px rgba(102, 179, 255, 0.3);
 }
 
 /* --- ปรับ Description Box --- */
 .task-description {
-    width: 100%;
-    padding: 12px;
-    font-size: 14px;
-    background-color: #2A2A2A;
-    /* ✅ กลับมาใช้สีเดิม */
-    border: 1px solid #333;
-    color: white !important;
-    /* ✅ ป้องกันเป็นสีขาว */
-    border-radius: 6px;
-    transition: all 0.3s ease-in-out;
-    min-height: 120px;
-    max-height: 300px;
-    resize: vertical;
+  width: 100%;
+  padding: 12px;
+  font-size: 14px;
+  background-color: #2a2a2a;
+  /* ✅ กลับมาใช้สีเดิม */
+  border: 1px solid #333;
+  color: white !important;
+  /* ✅ ป้องกันเป็นสีขาว */
+  border-radius: 6px;
+  transition: all 0.3s ease-in-out;
+  min-height: 120px;
+  max-height: 300px;
+  resize: vertical;
 }
 
 .task-description:focus {
-    border: 1px solid #66b3ff;
-    background-color: #2A2A2A;
-    /* ✅ ป้องกันเปลี่ยนเป็นสีขาว */
-    color: white !important;
+  border: 1px solid #66b3ff;
+  background-color: #2a2a2a;
+  /* ✅ ป้องกันเปลี่ยนเป็นสีขาว */
+  color: white !important;
 }
 
 .task-description::placeholder {
-    color: rgba(255, 255, 255, 0.6);
+  color: rgba(255, 255, 255, 0.6);
 }
 
 /* --- ปุ่ม Save / Close --- */
 .task-buttons {
-    display: flex;
-    justify-content: flex-end;
-    margin-top: 20px;
-    gap: 10px;
+  display: flex;
+  justify-content: flex-end;
+  margin-top: 20px;
+  gap: 10px;
 }
 
 .task-buttons .btn-secondary {
-    background-color: #444;
-    border: none;
-    transition: all 0.3s ease;
+  background-color: #444;
+  border: none;
+  transition: all 0.3s ease;
 }
 
 .task-buttons .btn-secondary:hover {
-    background-color: #555;
+  background-color: #555;
 }
 
 .task-buttons .btn-primary {
-    background-color: #007bff;
-    border: none;
-    transition: all 0.3s ease;
+  background-color: #007bff;
+  border: none;
+  transition: all 0.3s ease;
 }
 
 .task-buttons .btn-primary:hover {
-    background-color: #0056b3;
+  background-color: #0056b3;
 }
+

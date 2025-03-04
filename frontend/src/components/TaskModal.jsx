@@ -193,6 +193,11 @@ function TaskModal({ show, onHide, task, onSave }) {
   };
 
   const addCollaborator = (userId) => {
+    if (!isAdmin) {
+      console.warn("Only an admin can add collaborators.");
+      return;
+    }
+
     if (!collaborators.includes(userId)) {
       setCollaborators([...collaborators, userId]);
       setShowDropdown(false);
@@ -214,6 +219,7 @@ function TaskModal({ show, onHide, task, onSave }) {
             placeholder="Write a task name"
             value={taskName}
             onChange={(e) => setTaskName(e.target.value)}
+            disabled={!isAdmin}
           />
         </div>
 
@@ -225,6 +231,7 @@ function TaskModal({ show, onHide, task, onSave }) {
               className="due-date-input"
               value={dueDate}
               onChange={(e) => setDueDate(e.target.value)}
+              disabled={!isAdmin}
             />
           </div>
 
@@ -234,6 +241,7 @@ function TaskModal({ show, onHide, task, onSave }) {
               className="project-select"
               value={selectedProject}
               onChange={(e) => setSelectedProject(e.target.value)}
+              disabled={!isAdmin}
             >
               <option value="">Select a project</option>
               {projects.map((project) => (
@@ -269,8 +277,8 @@ function TaskModal({ show, onHide, task, onSave }) {
           >
             <label>Collaborators</label>
             <div
-              className="custom-assignee-dropdown"
-              onClick={() => setShowDropdown(!showDropdown)}
+              className={`custom-assignee-dropdown ${!isAdmin ? "disabled" : ""}`}
+              onClick={() => isAdmin && setShowDropdown(!showDropdown)}
             >
               <div className="selected-assignees-container">
                 {collaborators.length > 0 ? (
@@ -296,7 +304,7 @@ function TaskModal({ show, onHide, task, onSave }) {
               </div>
             </div>
 
-            {showDropdown && (
+            {showDropdown && isAdmin && (
               <div ref={dropdownRef} className="assignee-dropdown-list">
                 {availableCollaborators
                   .filter((member) => !collaborators.includes(member.user_id))
