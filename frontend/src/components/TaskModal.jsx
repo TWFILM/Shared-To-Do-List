@@ -3,7 +3,7 @@ import { Modal, Button, Form } from "react-bootstrap";
 import "bootstrap/dist/css/bootstrap.min.css";
 import "../static/TaskModal.css";
 
-function TaskModal({ show, onHide, task, onSave }) {
+function TaskModal({ show, onHide, task, onSave, Ids }) {
   const [taskName, setTaskName] = useState("");
   const [dueDate, setDueDate] = useState("");
   const [description, setDescription] = useState("");
@@ -83,6 +83,11 @@ function TaskModal({ show, onHide, task, onSave }) {
       if (!membersResponse.ok)
         throw new Error("Failed to fetch project members.");
       const membersData = await membersResponse.json();
+      console.log("id", membersData);
+      const filterdMembers = membersData.results.filter(
+        (member) => member.user_id !== Ids,
+      );
+      console.log(filterdMembers);
       // const data = await response.json();
       const usersResponse = await fetch("http://localhost:3000/api/users", {
         method: "GET",
@@ -96,7 +101,7 @@ function TaskModal({ show, onHide, task, onSave }) {
       const usersData = await usersResponse.json();
 
       // Merge user details with members list
-      const updatedMembers = membersData.results.map((member) => {
+      const updatedMembers = filterdMembers.map((member) => {
         const userDetails = usersData.find(
           (user) => user.id === member.user_id,
         );

@@ -529,6 +529,7 @@ function Task({ isSidebarOpen }) {
           onHide={() => setModalShow(false)}
           task={selectedTask}
           onSave={handleUpdateTask} // ✅ Restored this!
+          Ids={userId}
         />
       </div>
     </div>
