@@ -315,7 +315,7 @@ select#projects {
   width: 70px;
   height: 30px;
   /* appearance: none; */
-  -webkit-appearance: none;
+  /* -webkit-appearance: none; */
   /* position: relative; */
   float: right;
 }

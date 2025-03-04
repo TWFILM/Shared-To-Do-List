@@ -1,5 +1,4 @@
 .project-container {
-  /* border: red solid 1px; */
   width: 100vw;
   height: 100vh;
   overflow-x: hidden;
@@ -15,9 +14,6 @@
   border-radius: 10px;
   width: 100%;
   height: 100%;
-
-  /* width: 100vw; */
-  /* height: 100vh; */
   border: rgba(116, 116, 116, 0.5) solid 0.3px;
   transition: box-shadow 0.2s ease;
   transition: border 0.3 ease;
@@ -29,7 +25,6 @@
 }
 
 .card-container {
-  /* border: red solid 1px; */
   display: flex;
   gap: 20px;
   justify-content: space-around;
@@ -53,13 +48,11 @@
 }
 
 .gradient-header {
-  /* background: linear-gradient(to right, #ffffff, #ffffff); */
   background-color: rgb(239, 239, 239);
   height: 60px;
   display: flex;
   align-items: center;
   justify-content: center;
-  /* border: red solid 1px; */
 }
 
 .icon {
@@ -76,7 +69,6 @@
 
 .card-title {
   font-size: 18px;
-  /* font-weight: bold; */
 }
 
 .card-text {
@@ -117,14 +109,14 @@
   display: flex;
   justify-content: center;
   align-items: center;
-  opacity: 0; /* Start invisible */
-  transform: scale(0.8); /* Start slightly smaller */
-  transition: opacity 0.3s ease, transform 0.2s ease; /* Smooth transition */
+  opacity: 0;
+  transform: scale(0.8);
+  transition: opacity 0.3s ease, transform 0.2s ease;
 }
 
 .custom-card-wrapper:hover .delete-button {
-  opacity: 1; /* Fade in */
-  transform: scale(1); /* Scale to normal size */
+  opacity: 1; 
+  transform: scale(1); 
 }
 
 

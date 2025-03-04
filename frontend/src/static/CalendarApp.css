@@ -1,4 +1,3 @@
-/* Main Calendar Page Layout */
 .calendar-page {
   display: flex;
   flex-direction: column;
@@ -9,19 +8,6 @@
   align-items: center;
   margin-top: 10px;
 }
-
-/* When Sidebar is Open */
-/* .sidebar-open .calendar-page { */
-/*   margin-left: 250px; /* Adjust based on your sidebar width */
-*/
-/*   width: calc(100% - 250px); */
-/* } */
-/**/
-/* /* When Sidebar is Closed */ */
-/* .sidebar-closed .calendar-page { */
-/*   margin-left: 0; */
-/*   width: 100%; */
-/* } */
 
 /* Calendar Container */
 .calendar-container {

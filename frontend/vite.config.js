@@ -18,4 +18,5 @@ export default defineConfig({
     host: "0.0.0.0",
     port: 8080,
   },
+  build: { chunkSizeWarningLimit: 1600, }
 });

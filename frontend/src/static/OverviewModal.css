@@ -1,27 +1,12 @@
-/* .overview-modal .modal-header {
-    background: #222;
-    color: white;
-}
-
-.overview-modal .modal-body {
-    background: #111;
-    color: white;
-}
-
-.overview-modal .modal-footer {
-    background: #222;
-} */
-
 .modal-content {
-    background-color: #323232; /* Bootstrap default */
+    background-color: #323232; 
 }
 
 .modal-header {
-    border-bottom: 1.5px solid #3d3b3c; /* Line between header and body */
+    border-bottom: 1.5px solid #3d3b3c; 
 }
-
 .modal-footer {
-    border-top: 1.5px solid #3d3b3c; /* Line between body and footer */
+    border-top: 1.5px solid #3d3b3c;
 }
 
 .des-input {
@@ -37,7 +22,6 @@
 .des-input textarea:focus {
     background-color: #444;
     color: rgba(255, 255, 255, 0.784);
-    /* border: 1px solid #666;  */
     outline: none;
 }
 
@@ -67,20 +51,17 @@
     font-size: 14px;
 }
 
-/* Avatar image styling */
 .member-avatar {
     width: 40px;
     height: 40px;
-    border-radius: 50%; /* Makes it a circle */
+    border-radius: 50px;
     margin-right: 10px;
 }
 
-/* Member info container */
 .member-info {
-    flex-grow: 1; /* Pushes the role text to the right */
+    flex-grow: 1;
 }
 
-/* Member role styling */
 .member-role {
     background: #444;
     color: white;
