@@ -147,6 +147,9 @@ function TaskModal({ show, onHide, task, onSave, Ids }) {
     (adminProjects[selectedProject] === "admin" ||
       adminProjects[selectedProject] === "owner");
 
+    console.log('x',selectedProject);
+    console.assert('y', isAdmin)
+
   const handleSave = async () => {
     console.log(selectedProject);
     const updatedTask = {
@@ -268,7 +271,7 @@ function TaskModal({ show, onHide, task, onSave, Ids }) {
               {console.log(isAdmin)}
               <option value="processing">🛠️ Processing</option>
               <option value="reviewing">🔍 Reviewing</option>
-              <option value="completed" disabled={!isAdmin}>
+              <option value="completed" disabled={!isAdmin && selectedProject}>
                 🎉 Completed (Admin Only)
               </option>
             </Form.Select>
