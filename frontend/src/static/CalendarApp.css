@@ -10,15 +10,26 @@
 }
 
 /* Calendar Container */
-.calendar-container {
+/* .calendar-container {
   display: flex;
   justify-content: center;
   align-items: center;
   margin-top: 10px;
-}
+} */
 
 .adjust {
   display: flex;
   justify-content: left;
   align-items: center;
 }
+
+
+
+.calendar-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin-top: 10px;
+  width: 100%;
+}
+

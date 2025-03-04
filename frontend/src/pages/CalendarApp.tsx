@@ -95,19 +95,16 @@ const CalendarApp: React.FC<{ isSidebarOpen: boolean }> = ({
   }, []);
 
   return (
-    <div
-      className={`calendar-page ${isSidebarOpen ? "sidebar-open" : "sidebar-closed"}`}
-    >
+    <div className={`calendar-page ${isSidebarOpen ? "sidebar-open" : "sidebar-closed"}`}>
       <div className="container">
-        <div className="adjust">
-          <h1>Calendar Page</h1>
-        </div>
+       
         <div className="calendar-container">
           <ScheduleXCalendar calendarApp={calendar} />
         </div>
       </div>
     </div>
   );
+  
 };
 
 export default CalendarApp;

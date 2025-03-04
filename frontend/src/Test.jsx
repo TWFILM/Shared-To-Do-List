@@ -112,7 +112,7 @@ function Test() {
             path="/projects"
             element={<Project isSidebarOpen={isSidebarOpen} />}
           />
-          <Route path="/calendar" element={<CalendarApp />} />
+          <Route path="/calendar" element={<CalendarApp isSidebarOpen={isSidebarOpen} />} />
           <Route path="/project/:id" element={<ProjectDetails isSidebarOpen={isSidebarOpen} />} />
           <Route path="/" element={<Blank email={email}/>}/>
         </Routes>
