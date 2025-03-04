@@ -1,7 +1,7 @@
 import React, { useState, useEffect, useRef } from "react";
 import { useNavigate } from "react-router-dom";
 import { Link } from "react-router-dom";
-import { FaUser, FaSignOutAlt } from "react-icons/fa"; // Import icons
+import { FaUser, FaSignOutAlt, FaSignInAlt, FaUserPlus } from "react-icons/fa"; // Import icons
 import "bootstrap/dist/css/bootstrap.min.css";
 import "../static/Nav.css";
 
@@ -61,8 +61,12 @@ const Nav = ({ email, avatar, setName, setShowProfileModal }) => {
                         <div className="dropdown-menu-custom">
                             {!email ? (
                                 <>
-                                    <Link to="/login" className="dropdown-item" onClick={closeDropdown}>Login</Link>
-                                    <Link to="/register" className="dropdown-item" onClick={closeDropdown}>Register</Link>
+                                    <Link to="/login" className="dropdown-item" onClick={closeDropdown}>
+                                        <FaSignInAlt className="me-2" /> Login
+                                    </Link>
+                                    <Link to="/register" className="dropdown-item" onClick={closeDropdown}>
+                                        <FaUserPlus className="me-2" /> Register
+                                    </Link>
                                 </>
                             ) : (
                                 <>
