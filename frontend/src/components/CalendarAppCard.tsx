@@ -68,8 +68,8 @@ const CalendarApp: React.FC = () => {
       tasks: {
         colorName: "tasks",
         lightColors: {
-          main: "#f9d71c",
-          container: "#fff5aa",
+          main: "#808080",
+          container: "#d7d7d7",
           onContainer: "#594800",
         },
         darkColors: {
@@ -115,7 +115,7 @@ const CalendarApp: React.FC = () => {
           title:
             task.status === "completed"
               ? `✅ Task: ${task.name}`
-              : `📝 Task: ${task.name}`,
+              : `📝 Due Date: ${task.name}`,
           start: task.due_date,
           end: task.due_date || task.created_at,
           calendarId: "tasks",
