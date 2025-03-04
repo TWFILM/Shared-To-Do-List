@@ -98,7 +98,7 @@ function OverviewModal({
       </Modal.Header>
       <Modal.Body>
         <Form>
-          <Form.Group className="mb-3">
+          <Form.Group className="des-input mb-3">
             <Form.Label>Project Description</Form.Label>
             <Form.Control
               as="textarea"

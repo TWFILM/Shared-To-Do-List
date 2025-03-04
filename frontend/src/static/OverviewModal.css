@@ -24,8 +24,22 @@
     border-top: 1.5px solid #3d3b3c; /* Line between body and footer */
 }
 
+.des-input {
+    font-weight: 500;
+}
 
+.des-input textarea{
+    background-color: #444;
+    color: rgba(255, 255, 255, 0.784);
+    border: none;
+}
 
+.des-input textarea:focus {
+    background-color: #444;
+    color: rgba(255, 255, 255, 0.784);
+    /* border: 1px solid #666;  */
+    outline: none;
+}
 
 
 .list-group-item {
