@@ -211,6 +211,8 @@
 }
 
 .project-task-table td:first-child {
+    height: 55px;
+    min-height: 55px;
     font-size: 18px;
 }
 
