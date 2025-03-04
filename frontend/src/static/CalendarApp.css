@@ -1,1 +1,38 @@
+/* Main Calendar Page Layout */
+.calendar-page {
+  display: flex;
+  flex-direction: column;
+  transition:
+    margin-left 0.3s ease-in-out,
+    width 0.3s ease-in-out;
+  justify-content: center;
+  align-items: center;
+  margin-top: 10px;
+}
 
+/* When Sidebar is Open */
+/* .sidebar-open .calendar-page { */
+/*   margin-left: 250px; /* Adjust based on your sidebar width */
+*/
+/*   width: calc(100% - 250px); */
+/* } */
+/**/
+/* /* When Sidebar is Closed */ */
+/* .sidebar-closed .calendar-page { */
+/*   margin-left: 0; */
+/*   width: 100%; */
+/* } */
+
+/* Calendar Container */
+.calendar-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin-top: 10px;
+}
+
+.adjust {
+  display: flex;
+  justify-content: left;
+  align-items: center;
+}

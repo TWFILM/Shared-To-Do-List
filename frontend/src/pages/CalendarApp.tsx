@@ -1,27 +1,18 @@
-import React, { useEffect, useState } from "react";
+import React from "react";
 import { viewMonthGrid } from "@schedule-x/calendar";
 import { useCalendarApp, ScheduleXCalendar } from "@schedule-x/react";
 import { createEventModalPlugin } from "@schedule-x/event-modal";
 import {
-  createViewDay,
   createViewMonthAgenda,
   createViewMonthGrid,
-  createViewWeek,
 } from "@schedule-x/calendar";
 import { createEventsServicePlugin } from "@schedule-x/events-service";
 
 import "@schedule-x/theme-default/dist/index.css";
+import "../static/CalendarApp.css";
+// import "./CalendarApp.css"; // Import the CSS file
 
-// Define TypeScript interfaces for your existing models
-interface Todo {
-  id: number;
-  name: string;
-  status: string;
-  description: string;
-  created_at: string;
-  updated_at?: string | null;
-}
-
+// Define TypeScript interfaces
 interface Project {
   id: number;
   name: string;
@@ -42,7 +33,6 @@ interface Task {
   completed_at?: string | null;
 }
 
-// Define the structure expected by the calendar
 interface CalendarEvent {
   id: string;
   title: string;
@@ -50,31 +40,21 @@ interface CalendarEvent {
   end: string;
 }
 
-const CalendarApp: React.FC = (isSidebarOpen) => {
-  const eventsService = useState(() => createEventsServicePlugin())[0];
+const CalendarApp: React.FC<{ isSidebarOpen: boolean }> = ({
+  isSidebarOpen,
+}) => {
+  const eventsService = React.useState(() => createEventsServicePlugin())[0];
   const eventModal = createEventModalPlugin();
 
   const calendar = useCalendarApp({
-    views: [
-      // createViewDay(),
-      // createViewWeek(),
-      createViewMonthGrid(),
-      createViewMonthAgenda(),
-    ],
-
+    views: [createViewMonthGrid(), createViewMonthAgenda()],
     defaultView: viewMonthGrid.name,
     plugins: [eventsService, eventModal],
   });
-  console.log(calendar.events.getAll());
 
-  useEffect(() => {
+  React.useEffect(() => {
     const fetchEvents = async () => {
       try {
-        // const resTodo = await fetch("http://localhost:3000/api/tasks/user", {
-        //   method: "GET",
-        //   credentials: "include",
-        // });
-
         const resTask = await fetch("http://localhost:3000/api/tasks/user", {
           method: "GET",
           credentials: "include",
@@ -88,18 +68,8 @@ const CalendarApp: React.FC = (isSidebarOpen) => {
           },
         );
 
-        // const dataTodo = (await resTodo.json()).results as Todo[];
         const dataTask = (await resTask.json()).results as Task[];
         const dataProject = (await resProject.json()).results as Project[];
-
-        // console.log("Mapped Events:", [dataTodo, dataTask, dataProject]); // Log events before setting state
-        // Convert database models into calendar-compatible events
-        // const todos: CalendarEvent[] = dataTodo.map((todo) => ({
-        //   id: `todo-${todo.id}`,
-        //   title: `📌 Todo: ${todo.name}`,
-        //   start: todo.created_at,
-        //   end: todo.updated_at || todo.created_at,
-        // }));
 
         const tasks: CalendarEvent[] = dataTask.map((task) => ({
           id: `task-${task.id}`,
@@ -112,11 +82,8 @@ const CalendarApp: React.FC = (isSidebarOpen) => {
           id: `project-${project.id}`,
           title: `📂 Project: ${project.name}`,
           start: project.due_date,
-          end: project.due_date || project.created_at, // Ensure an end date exists
+          end: project.due_date || project.created_at,
         }));
-
-        // for checking
-        // console.log("Mapped Events:", [...todos, ...projects, ...tasks]); // Log events before setting state
 
         calendar.events.set([...projects, ...tasks]);
       } catch (error) {
@@ -129,9 +96,16 @@ const CalendarApp: React.FC = (isSidebarOpen) => {
 
   return (
     <div
-      className={`project-container ${isSidebarOpen ? "sidebar-open" : "sidebar-closed"}`}
+      className={`calendar-page ${isSidebarOpen ? "sidebar-open" : "sidebar-closed"}`}
     >
-      <ScheduleXCalendar calendarApp={calendar} />
+      <div className="container">
+        <div className="adjust">
+          <h1>Calendar Page</h1>
+        </div>
+        <div className="calendar-container">
+          <ScheduleXCalendar calendarApp={calendar} />
+        </div>
+      </div>
     </div>
   );
 };
