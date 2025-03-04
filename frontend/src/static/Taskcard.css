@@ -152,12 +152,17 @@
   font-size: 13px;
   font-weight: 500;
   color: #ffffff;
-  margin-right: 10px;
+  margin-right: -20px;
   border-radius: 4px;
-  background-color: #45a1ec;
-  width: 65px;
+  background-color: #90adc4;
+  min-width: 65px;
+  max-width: 175px;
+  width: auto;
+  padding: 0 5px;
   height: 20px;
   text-align: center;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
 .task-due-date {
@@ -173,6 +178,9 @@
   transition:
     background-color 0.3s ease-in-out,
     margin-left 0.3s ease-in-out;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 175px;
 }
 
 .task-item:hover {

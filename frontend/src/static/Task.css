@@ -263,7 +263,11 @@ nav {
     min-width: 40px;
     text-align: center;
     border-radius: 4px;
-    background-color: #45a1ec;
+    background-color: #90adc4;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    max-width: 100%;
+
 }
 
 .project-badge:empty {
@@ -304,8 +308,8 @@ nav {
     font-weight: bold;
     color: white;
     display: inline-block;
-    /* min-width: 80px; */
-    width: 60%;
+    /* min-width: 100%; */
+    width: auto;
     border-radius: 6px;
     background-color: #777;
     align-items: center;
