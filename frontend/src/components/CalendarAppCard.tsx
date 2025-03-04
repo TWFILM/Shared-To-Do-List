@@ -64,6 +64,7 @@ const CalendarApp: React.FC = () => {
     ],
     defaultView: viewMonthGrid.name,
     plugins: [eventsService, eventModal],
+
     calendars: {
       tasks: {
         colorName: "tasks",
@@ -76,19 +77,6 @@ const CalendarApp: React.FC = () => {
           main: "#fff5c0",
           onContainer: "#fff5de",
           container: "#a29742",
-        },
-      },
-      projects: {
-        colorName: "projects",
-        lightColors: {
-          main: "#f91c45",
-          container: "#ffd2dc",
-          onContainer: "#59000d",
-        },
-        darkColors: {
-          main: "#ffc0cc",
-          onContainer: "#ffdee6",
-          container: "#a24258",
         },
       },
     },
@@ -115,7 +103,7 @@ const CalendarApp: React.FC = () => {
           title:
             task.status === "completed"
               ? `✅ Task: ${task.name}`
-              : `📝 Due Date: ${task.name}`,
+              : `📝 Task: ${task.name}`,
           start: task.due_date,
           end: task.due_date || task.created_at,
           calendarId: "tasks",

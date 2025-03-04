@@ -150,9 +150,6 @@ function TaskModal({ show, onHide, task, onSave, Ids }) {
   // console.log(selectedProject);
   // console.log(isAdmin);
 
-    console.log('x',selectedProject);
-    console.assert('y', isAdmin)
-
   const handleSave = async () => {
     console.log(selectedProject);
     const updatedTask = {
@@ -274,13 +271,8 @@ function TaskModal({ show, onHide, task, onSave, Ids }) {
               {console.log("isadmin", isAdmin)}
               <option value="processing">🛠️ Processing</option>
               <option value="reviewing">🔍 Reviewing</option>
-<<<<<<< HEAD
-              <option value="completed" disabled={!isAdmin && selectedProject}>
-                🎉 Completed (Admin Only)
-=======
               <option value="completed" disabled={selectedProject && !isAdmin}>
                 🎉 Completed {selectedProject ? "(Admin Only)" : ""}
->>>>>>> e6a3ed6 (fixing taskModal for non-project-task)
               </option>
             </Form.Select>
           </div>

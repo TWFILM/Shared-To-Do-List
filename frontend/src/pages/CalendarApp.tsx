@@ -10,7 +10,6 @@ import { createEventsServicePlugin } from "@schedule-x/events-service";
 
 import "@schedule-x/theme-default/dist/index.css";
 import "../static/CalendarApp.css";
-// import "./CalendarApp.css"; // Import the CSS file
 
 // Define TypeScript interfaces
 interface Project {
@@ -38,6 +37,7 @@ interface CalendarEvent {
   title: string;
   start: string;
   end: string;
+  calendarId?: string;
 }
 
 const CalendarApp: React.FC<{ isSidebarOpen: boolean }> = ({
@@ -50,6 +50,22 @@ const CalendarApp: React.FC<{ isSidebarOpen: boolean }> = ({
     views: [createViewMonthGrid(), createViewMonthAgenda()],
     defaultView: viewMonthGrid.name,
     plugins: [eventsService, eventModal],
+
+    calendars: {
+      tasks: {
+        colorName: "tasks",
+        lightColors: {
+          main: "#808080",
+          container: "#d7d7d7",
+          onContainer: "#594800",
+        },
+        darkColors: {
+          main: "#fff5c0",
+          onContainer: "#fff5de",
+          container: "#a29742",
+        },
+      },
+    },
   });
 
   React.useEffect(() => {
@@ -76,6 +92,7 @@ const CalendarApp: React.FC<{ isSidebarOpen: boolean }> = ({
           title: `📝 Task: ${task.name}`,
           start: task.due_date,
           end: task.due_date || task.created_at,
+          calendarId: "tasks", // Ensure correct calendar assignment
         }));
 
         const projects: CalendarEvent[] = dataProject.map((project) => ({
@@ -83,9 +100,13 @@ const CalendarApp: React.FC<{ isSidebarOpen: boolean }> = ({
           title: `📂 Project: ${project.name}`,
           start: project.due_date,
           end: project.due_date || project.created_at,
+          calendarId: "projects", // Assign projects to their calendar
         }));
 
         calendar.events.set([...projects, ...tasks]);
+
+        // Ensure the calendar updates with new events
+        calendar.refresh();
       } catch (error) {
         console.error("Error fetching events:", error);
       }
@@ -95,16 +116,19 @@ const CalendarApp: React.FC<{ isSidebarOpen: boolean }> = ({
   }, []);
 
   return (
-    <div className={`calendar-page ${isSidebarOpen ? "sidebar-open" : "sidebar-closed"}`}>
+    <div
+      className={`calendar-page ${isSidebarOpen ? "sidebar-open" : "sidebar-closed"}`}
+    >
       <div className="container">
-       
+        <div className="adjust">
+          <h1>Calendar Page</h1>
+        </div>
         <div className="calendar-container">
           <ScheduleXCalendar calendarApp={calendar} />
         </div>
       </div>
     </div>
   );
-  
 };
 
 export default CalendarApp;
