@@ -6,11 +6,13 @@ import "../static/Taskcard.css";
 
 const TaskCard = () => {
   const [tasks, setTasks] = useState([]);
+  const [projects, setProjects] = useState([]);
   const [filterTaskStatus, setFilterTaskStatus] = useState("processing");
   const navigate = useNavigate();
 
   useEffect(() => {
     fetchTasks();
+    fetchProjects();
   }, [filterTaskStatus]);
 
   const fetchTasks = async () => {
@@ -30,9 +32,27 @@ const TaskCard = () => {
     }
   };
 
+  const fetchProjects = async () => {
+    try {
+      const response = await fetch("http://localhost:3000/api/projects/user", {
+        method: "GET",
+        credentials: "include",
+      });
+      const data = await response.json();
+      setProjects(data.results || []);
+    } catch (error) {
+      console.error("Error fetching projects:", error);
+    }
+  };
+
+  const getProjectName = (projectId) => {
+    const project = projects.find((p) => p.id === projectId);
+    return project ? project.name : null;
+  };
+
   return (
     <div className="task-card">
-      <div className="task-header">
+      <div className="task-header" style={{ cursor: "pointer" }} onClick={() => navigate("/tasks")}>
         <p>My tasks</p>
       </div>
 
@@ -71,7 +91,7 @@ const TaskCard = () => {
             >
               <span className="task-text">{task.name}</span>
               {task.project_id && (
-                <span className="task-project">Project {task.project_id}</span>
+                <span className="task-project">{getProjectName(task.project_id) || "N/A"}</span>
               )}
               {task.due_date && (
                 <span className="task-due-date">

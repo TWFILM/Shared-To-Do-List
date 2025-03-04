@@ -62,7 +62,7 @@ const Projectcard = () => {
 
   return (
     <div className="project-card">
-      <div className="project-header" onClick={() => navigate("/projects")}>
+      <div className="project-header" style={{ cursor: "pointer" }} onClick={() => navigate("/projects")}>
         <p>Projects</p>
       </div>
 

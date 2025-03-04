@@ -85,8 +85,10 @@
 
 .add-task-proj {
     border: rgba(116, 116, 116, 0.5) solid 0.3px;
+    font-size: 14px;
     border-radius: 5px;
     padding: 6px 12px;
+    margin: 20px 0;
     transition: background-color 0.3s ease;
 }
 

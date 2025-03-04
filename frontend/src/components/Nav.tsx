@@ -55,6 +55,7 @@ const Nav = ({ email, avatar, setName, setShowProfileModal }) => {
                         className="nav-user-avatar"
                         referrerPolicy="no-referrer"
                         onClick={toggleDropdown}
+                        style={{ cursor: "pointer" }}
                     />
 
                     {dropdownOpen && (
