@@ -142,10 +142,13 @@ function TaskModal({ show, onHide, task, onSave, Ids }) {
   };
 
   const isAdmin =
-    selectedProject &&
-    adminProjects[selectedProject] &&
-    (adminProjects[selectedProject] === "admin" ||
-      adminProjects[selectedProject] === "owner");
+    !selectedProject || // Allow changes if there's no project assigned
+    (adminProjects[selectedProject] &&
+      (adminProjects[selectedProject] === "admin" ||
+        adminProjects[selectedProject] === "owner"));
+
+  // console.log(selectedProject);
+  // console.log(isAdmin);
 
     console.log('x',selectedProject);
     console.assert('y', isAdmin)
@@ -268,11 +271,16 @@ function TaskModal({ show, onHide, task, onSave, Ids }) {
               value={status}
               onChange={(e) => setStatus(e.target.value)}
             >
-              {console.log(isAdmin)}
+              {console.log("isadmin", isAdmin)}
               <option value="processing">🛠️ Processing</option>
               <option value="reviewing">🔍 Reviewing</option>
+<<<<<<< HEAD
               <option value="completed" disabled={!isAdmin && selectedProject}>
                 🎉 Completed (Admin Only)
+=======
+              <option value="completed" disabled={selectedProject && !isAdmin}>
+                🎉 Completed {selectedProject ? "(Admin Only)" : ""}
+>>>>>>> e6a3ed6 (fixing taskModal for non-project-task)
               </option>
             </Form.Select>
           </div>
