@@ -3,14 +3,12 @@ h1 {
     margin-bottom: 5px;
     /* border: red solid 1px; */
 }
-
+/* 
 nav {
-    /* border: red solid 1px; */
 }
 
 .container {
-    /* border: red solid 1px; */
-}
+} */
 
 .task-container {
     /* border: red solid 1px; */
@@ -256,10 +254,12 @@ nav {
 
 
 .project-badge {
-    padding: 3px 8px; 
-    font-size: 12px;
+    padding: 3px 12px; 
+    font-weight: 500;
+    font-size: 14px;
     color: rgb(255, 255, 255);
-    display: inline-block;
+    /* display: inline-block; */
+    width: 40%;
     min-width: 40px;
     text-align: center;
     border-radius: 4px;
@@ -283,7 +283,7 @@ nav {
     font-size: 14px;
     border-radius: 6px;
     cursor: pointer;
-    width: 100%;
+    width: 70%;
 }
 
 .project-task:hover {
@@ -305,7 +305,7 @@ nav {
 .task-status-badge {
     padding: 3px 12px;
     font-size: 14px;
-    font-weight: bold;
+    font-weight: 500;
     color: white;
     display: inline-block;
     /* min-width: 100%; */

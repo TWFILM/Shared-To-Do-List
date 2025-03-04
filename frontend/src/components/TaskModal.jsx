@@ -170,7 +170,8 @@ function TaskModal({ show, onHide, task, onSave, Ids }) {
       });
 
       if (!response.ok) throw new Error("Failed to save task.");
-
+      collaborators.push(Ids);
+      // console.log("colla",collaborators);
       // ✅ Assign collaborators in TaskUser table
       const collaboratorResponse = await fetch(
         "http://localhost:3000/api/tasks/assign_collaborators",

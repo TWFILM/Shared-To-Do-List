@@ -1,13 +1,13 @@
 package main
 
 import (
-	// "fmt"
+	"fmt"
 	"log"
-	// "os"
+	"os"
 	"github.com/gin-contrib/cors"
 	"github.com/gin-gonic/gin"
 
-	// "github.com/joho/godotenv"
+	"github.com/joho/godotenv"
 	"gorm.io/driver/postgres"
 	"gorm.io/gorm"
 
@@ -39,8 +39,29 @@ func main() {
 	router := SetupRoutes()
 	auth.NewAuth()
 
+	if err := godotenv.Load(".env.dev"); err != nil {
+		log.Println("Warning: No .env.dev file found")
+	}
+
+	// Retrieve database credentials from environment variables
+	dbHost := os.Getenv("DB_HOST")
+	dbPort := os.Getenv("DB_PORT")
+	dbUser := os.Getenv("DB_USER")
+	dbPassword := os.Getenv("DB_PASSWORD")
+	dbName := os.Getenv("DB_NAME")
+	if os.Getenv("APP_ENV") == "production" {
+		dbName = os.Getenv("DB_NAME_PROD")
+	}
 	// Connecting to DB
-	dsn := "host=postgres user=postgres password=password dbname=todo port=5432 sslmode=disable TimeZone=Asia/Shanghai"
+
+	if dbHost == "" || dbPort == "" || dbUser == "" || dbPassword == "" || dbName == "" {
+		log.Fatal("Missing database configuration in .env.dev")
+	}
+
+	// Construct DSN string dynamically
+	dsn := fmt.Sprintf("host=%s user=%s password=%s dbname=%s port=%s sslmode=disable TimeZone=Asia/Shanghai",
+		dbHost, dbUser, dbPassword, dbName, dbPort)
+
 	db, err := gorm.Open(postgres.Open(dsn), &gorm.Config{
 		SkipDefaultTransaction: true,
 	})
@@ -48,7 +69,6 @@ func main() {
 		log.Fatalf("Failed to connect to database: %s", err)
 	}
 	models.MigrateDB(db)
-	// models.Seeds(db)
 
 	// API routes
 	api := router.Group("/api")

@@ -12,17 +12,15 @@
     justify-content: space-between;
     font-size: 14px;
     align-items: center;
-    /* background: #1e1e1e; */
     padding: 20px;
     border-radius: 10px;
     color: white;
-    /* border: rgba(116, 116, 116, 0.5) solid 0.3px; */
 }
 
 .project-title {
     display: flex;
     align-items: center;
-    gap: 15px; /* Space between project name & overview */
+    gap: 15px;
 }
 
 .overview {
@@ -78,7 +76,6 @@
 
 .header-actions {
     display: flex;
-    /* border:red solid 1px; */
     align-items: center;
     gap: 10px; /* Space between buttons */
 }
@@ -102,7 +99,6 @@
 .invite-btn {
     background-color:#78b2e2; 
     color: white; 
-    /* border: rgba(116, 116, 116, 0.5) solid 1.5px; */
     padding: 6px 12px;
     font-size: 14px;
     border-radius: 5px;
@@ -114,7 +110,6 @@
 }
 
 .invite-btn:hover {
-    /* background-color: #6bda8e; Darker blue on hover */
     color: black;
 }
 
@@ -339,7 +334,7 @@
 .status-badge {
     padding: 3px 12px;
     font-size: 14px;
-    font-weight: bold;
+    font-weight: 500;
     color: white;
     display: inline-block;
     /* min-width: 80px; */
