@@ -3,7 +3,7 @@ import { Modal, Button, Form } from "react-bootstrap";
 import "bootstrap/dist/css/bootstrap.min.css";
 import "../static/TaskModal.css";
 
-function TaskModal({ show, onHide, task, onSave, Ids }) {
+function TaskModal({ show, onHide, task, onSave, onDelete, Ids }) {
   const [taskName, setTaskName] = useState("");
   const [dueDate, setDueDate] = useState("");
   const [description, setDescription] = useState("");
@@ -217,6 +217,27 @@ function TaskModal({ show, onHide, task, onSave, Ids }) {
     setCollaborators(collaborators.filter((id) => id !== userId));
   };
 
+  const handleDelete = async () => {
+    if (!task.id) return;
+
+    const confirmDelete = window.confirm("Are you sure you want to delete this task?");
+    if (!confirmDelete) return;
+
+    try {
+      const response = await fetch(`http://localhost:3000/api/tasks/${task.id}`, {
+        method: "DELETE",
+        credentials: "include",
+      });
+
+      if (!response.ok) throw new Error("Failed to delete task.");
+
+      onDelete(task.id);
+      onHide(); // ปิด Modal หลังจากลบสำเร็จ
+    } catch (error) {
+      console.error("Error deleting task:", error);
+    }
+  };
+
   return (
     <Modal show={show} onHide={onHide} centered className="custom-task-modal">
       <Modal.Body>
@@ -344,9 +365,16 @@ function TaskModal({ show, onHide, task, onSave, Ids }) {
         </div>
 
         <div className="task-buttons">
+          {isAdmin && (
+            <Button variant="danger" onClick={handleDelete}>
+              Delete Task
+            </Button>
+          )}
+
           <Button variant="secondary" onClick={onHide}>
             Close
           </Button>
+
           <Button variant="primary" onClick={handleSave}>
             Save Changes
           </Button>

@@ -7,9 +7,13 @@ function Project({ isSidebarOpen }) {
   const [modalShow, setModalShow] = useState(false);
   const [projects, setProjects] = useState([]);
   // const [projectIcon, setProjectIcon] = useState();
+  const [adminProjects, setAdminProjects] = useState([]);
+  const [userId, setUserId] = useState(null);
+
 
   useEffect(() => {
     document.title = "Todo-List - My Project";
+    fetchUser();
     fetchProjects();
   }, []);
 
@@ -27,21 +31,37 @@ function Project({ isSidebarOpen }) {
   };
 
   const deleteProject = async (projectId) => {
-    if (!window.confirm("Are you sure you want to delete this project?"))
-      return;
+    if (!window.confirm("Are you sure you want to delete this project and all its tasks?")) return;
 
     try {
+      // 🔹 ดึง Task ทั้งหมดที่อยู่ใน Project
+      const taskResponse = await fetch(`http://localhost:3000/api/tasks?project_id=${projectId}`, {
+        method: "GET",
+        credentials: "include",
+      });
+
+      const taskData = await taskResponse.json();
+
+      // 🔹 ลบ Task ทีละตัว
+      if (taskData.results.length > 0) {
+        for (const task of taskData.results) {
+          await fetch(`http://localhost:3000/api/tasks/${task.id}`, {
+            method: "DELETE",
+            credentials: "include",
+          });
+        }
+      }
+
+      // 🔹 ลบ Project
       await fetch(`http://localhost:3000/api/projects/${projectId}`, {
         method: "DELETE",
         credentials: "include",
       });
 
-      setProjects((prevProjects) =>
-        prevProjects.filter((project) => project.id !== projectId),
-      );
+      setProjects((prevProjects) => prevProjects.filter((project) => project.id !== projectId));
     } catch (error) {
-      console.error("Error deleting project:", error);
-    } // Remove project from UI without reloading
+      console.error("Error deleting project and tasks:", error);
+    }
   };
 
   const addProject = async (projectInfo) => {
@@ -72,8 +92,46 @@ function Project({ isSidebarOpen }) {
 
       // setProjects((prevProjects) => [...prevProjects, data.project]);
       await fetchProjects();
+      await fetchAdminProjects(userId);
     } catch (error) {
       console.error("Error adding project:", error);
+    }
+  };
+
+  const fetchUser = async () => {
+    try {
+      const response = await fetch("http://localhost:3000/api/user", {
+        method: "GET",
+        credentials: "include",
+      });
+      const data = await response.json();
+
+      if (data && data.id) {
+        setUserId(data.id);
+        fetchAdminProjects(data.id);
+      }
+    } catch (error) {
+      console.error("Error getting user:", error);
+    }
+  };
+
+  const fetchAdminProjects = async (userId) => {
+    try {
+      const response = await fetch(
+        `http://localhost:3000/api/project_user?user_id=${userId}`,
+        {
+          method: "GET",
+          credentials: "include",
+        }
+      );
+      const data = await response.json();
+
+      const adminProjectIds =
+        data.results?.filter((project) => project.role === "admin").map((project) => project.project_id) || [];
+
+      setAdminProjects(adminProjectIds);
+    } catch (error) {
+      console.error("Error fetching admin projects:", error);
     }
   };
 
@@ -114,13 +172,14 @@ function Project({ isSidebarOpen }) {
                     </div>
                   </Link>
 
-                  {/* Delete Button */}
-                  <button
-                    className="delete-button"
-                    onClick={() => deleteProject(project.id)}
-                  >
-                    ✖
-                  </button>
+                  {adminProjects.length > 0 && adminProjects.includes(project.id) && (
+                    <button
+                      className="delete-button"
+                      onClick={() => deleteProject(project.id)}
+                    >
+                      ✖
+                    </button>
+                  )}
                 </div>
               ))
             )}

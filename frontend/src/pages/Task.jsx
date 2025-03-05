@@ -329,6 +329,11 @@ function Task({ isSidebarOpen }) {
     };
   }, []);
 
+  const removeTaskFromList = (taskId) => {
+    setTasks((prevTasks) => prevTasks.filter(task => task.id !== taskId));
+  };
+
+
   return (
     <div
       className={`task-container ${isSidebarOpen ? "sidebar-open" : "sidebar-closed"}`}
@@ -529,6 +534,7 @@ function Task({ isSidebarOpen }) {
           onHide={() => setModalShow(false)}
           task={selectedTask}
           onSave={handleUpdateTask} // ✅ Restored this!
+          onDelete={removeTaskFromList}
           Ids={userId}
         />
       </div>

@@ -167,6 +167,8 @@ function ProjectDetails({ isSidebarOpen }) {
     fetchProjectMembers();
   }, [id]);
 
+  const allTasksCompleted = tasks.length > 0 && tasks.every(task => task.status === "completed");
+
   const addTask = async () => {
     if (taskInput.trim() !== "") {
       const newTask = {
@@ -302,6 +304,44 @@ function ProjectDetails({ isSidebarOpen }) {
   // Check if the user is an admin for the current project
   const isAdmin = adminProjects.includes(parseInt(id));
 
+  const removeTaskFromList = (taskId) => {
+    setTasks((prevTasks) => prevTasks.filter(task => task.id !== taskId));
+  };
+
+  const handleFinishProject = async () => {
+    if (!window.confirm("Are you sure you want to finish and delete this project?")) return;
+
+    try {
+      // 🔹 ดึง Task ทั้งหมดที่อยู่ใน Project
+      const taskResponse = await fetch(`http://localhost:3000/api/tasks?project_id=${id}`, {
+        method: "GET",
+        credentials: "include",
+      });
+
+      const taskData = await taskResponse.json();
+
+      // 🔹 ลบ Task ทีละตัว
+      if (taskData.results.length > 0) {
+        for (const task of taskData.results) {
+          await fetch(`http://localhost:3000/api/tasks/${task.id}`, {
+            method: "DELETE",
+            credentials: "include",
+          });
+        }
+      }
+
+      // 🔹 ลบ Project
+      await fetch(`http://localhost:3000/api/projects/${id}`, {
+        method: "DELETE",
+        credentials: "include",
+      });
+
+      window.location.href = "/projects"; // ✅ รีไดเรกไปที่หน้า Projects
+    } catch (error) {
+      console.error("Error deleting project and tasks:", error);
+    }
+  };
+
   return (
     <div
       className={`projectDetails-container ${
@@ -316,6 +356,7 @@ function ProjectDetails({ isSidebarOpen }) {
               Overview
             </span>
           </div>
+
           {isAdmin && (
             <div className="header-actions">
               <div className="add-task-proj" onClick={() => setIsAdding(true)}>
@@ -324,6 +365,18 @@ function ProjectDetails({ isSidebarOpen }) {
               <div className="invite-btn" onClick={() => setIsInviteOpen(true)}>
                 + Invite
               </div>
+    
+              {allTasksCompleted && (
+                <div>
+                  <span className="sep">|</span>
+                  <button className="complete-project-btn" onClick={handleFinishProject}>
+                    ✅ Finish Project
+                  </button>
+                </div>
+              )}
+              {/* <button className="delete-project-btn" onClick={() => deleteProject(id)}>
+                ❌ Delete Project
+              </button> */}
             </div>
           )}
         </div>
@@ -478,6 +531,7 @@ function ProjectDetails({ isSidebarOpen }) {
             onHide={() => setModalShow(false)}
             task={selectedTask}
             onSave={handleUpdateTask}
+            onDelete={removeTaskFromList}
           />
         </div>
 
