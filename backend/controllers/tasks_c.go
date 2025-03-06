@@ -135,11 +135,11 @@ func (db *DBController) AssignCollaborators(c *gin.Context) {
 	}
 
 	// Delete existing collaborators for this task
-	if err := db.Database.Where("task_id = ?", request.TaskID).Delete(&models.TaskUser{}).Error; err != nil {
-		c.JSON(http.StatusInternalServerError, gin.H{"message": "Failed to remove previous collaborators."})
-		return
-	}
-
+	// if err := db.Database.Where("task_id = ?", request.TaskID).Delete(&models.TaskUser{}).Error; err != nil {
+	// 	c.JSON(http.StatusInternalServerError, gin.H{"message": "Failed to remove previous collaborators."})
+	// 	return
+	// }
+	
 	// Assign new collaborators
 	for _, userID := range request.CollaboratorIDs {
 		taskUser := models.TaskUser{

@@ -15,6 +15,7 @@ function ProjectDetails({ isSidebarOpen }) {
   );
 
   const [tasks, setTasks] = useState([]);
+  const [taskColla, setTaskColla] = useState([]);
   const [isAdding, setIsAdding] = useState(false);
   const [taskInput, setTaskInput] = useState("");
   const [taskDueDate, setTaskDueDate] = useState("");
@@ -32,6 +33,8 @@ function ProjectDetails({ isSidebarOpen }) {
   const [members, setMembers] = useState([]);
   const [adminProjects, setAdminProjects] = useState([]);
   const [userId, setUserId] = useState(null);
+  const [users, setUsers] = useState();
+    const [hoveredTask, setHoveredTask] = useState(null);
 
   useEffect(() => {
     function handleClickOutside(event) {
@@ -50,10 +53,24 @@ function ProjectDetails({ isSidebarOpen }) {
   }, [isAdding]);
 
   useEffect(() => {
+    fetchTaskUser();
     document.title = `My Project - ${projectName}`;
     fetchUser();
     fetchTasks();
   }, [id]);
+
+  const fetchTaskUser = async () => {
+    try {
+        const taskUsersResponse = await fetch("http://localhost:3000/api/task_user", {
+            method: "GET",
+            credentials: "include",
+        });
+        const taskUsersData = await taskUsersResponse.json();
+        setTaskColla(taskUsersData.results);
+    } catch (error) {
+        console.error("Error fetching tasks:", error);
+    }
+  };
 
   const fetchUser = async () => {
     try {
@@ -65,8 +82,18 @@ function ProjectDetails({ isSidebarOpen }) {
 
       if (data && data.id) {
         setUserId(data.id);
-        await fetchAdminProjects(data.id);
+        await fetchAdminProjects(data.id); // Fetch projects after userId is set
       }
+
+      const alluser = await fetch("http://localhost:3000/api/users", {
+        method: "GET",
+        credentials: "include",
+      });
+      const allusers = await alluser.json();
+
+      
+      setUsers(allusers);
+      
     } catch (error) {
       console.error("Error getting user:", error);
     }
@@ -198,6 +225,7 @@ function ProjectDetails({ isSidebarOpen }) {
         }
 
         await fetchTasks(); // Refresh task list
+        fetchTaskUser();
       } catch (error) {
         console.error("Error adding task:", error);
       } finally {
@@ -270,8 +298,28 @@ function ProjectDetails({ isSidebarOpen }) {
       if (!response.ok) throw new Error("Failed to update task.");
 
       fetchTasks();
+      fetchTaskUser();
     } catch (error) {
       console.error("Error updating task:", error);
+    }
+  };
+
+  const deleteTask = async (taskId) => {
+    if (!window.confirm("Are you sure you want to delete this task?")) return;
+
+    try {
+      const response = await fetch(`http://localhost:3000/api/tasks/${taskId}`, {
+        method: "DELETE",
+        credentials: "include",
+      });
+
+      if (!response.ok) {
+        throw new Error("Failed to delete task.");
+      }
+
+      setTasks(tasks.filter(task => task.id !== taskId)); // Remove task from UI
+    } catch (error) {
+      console.error("Error deleting task:", error);
     }
   };
 
@@ -415,8 +463,8 @@ function ProjectDetails({ isSidebarOpen }) {
                     </td>
 
                     <td>
-                      <span className="status-badge status-processing">
-                        Processing
+                      <span className="">
+                        {/* Processing */}
                       </span>{" "}
                       {/* กำหนดค่าเริ่มต้นเป็น Processing เท่านั้น */}
                     </td>
@@ -429,6 +477,7 @@ function ProjectDetails({ isSidebarOpen }) {
                         <div
                           className="custom-assignee-dropdown"
                           onClick={() => setShowDropdown(!showDropdown)}
+                          onKeyDown={(e) => e.key === "Enter" && addTask()}
                         >
                           <div className="selected-assignees-container">
                             {selectedCollaborators.length > 0 ? (
@@ -490,17 +539,32 @@ function ProjectDetails({ isSidebarOpen }) {
 
                 {tasks.map((task) => (
                   <tr key={task.id}>
-                    <td
-                      onClick={() => {
-                        setSelectedTask(task);
-                        setModalShow(true);
-                      }}
-                    >
-                      <span className="task-proj-name">{task.name}</span>
+                    <td className="task-name-cell">
+                      <div
+                        className="task-name-wrapper"
+                        onMouseEnter={() => setHoveredTask(task.id)}
+                        onMouseLeave={() => setHoveredTask(null)}
+                        onClick={() => { setSelectedTask(task); setModalShow(true); }}
+                      >
+                        <span className="task-name-content">{task.name}</span>
+                        {/* {console.log(task.project_id)} */}
+                        {hoveredTask === task.id && isAdmin && (
+                          <button className="delete-task-btn" 
+                          onClick={(e) => { 
+                            e.stopPropagation();
+                            deleteTask(task.id);}}
+                            disabled={!isAdmin}
+                          >
+                            🗑️
+                          </button>
+                        )}
+                      </div>
                     </td>
+                    
                     <td>
                       {task.due_date ? task.due_date.split("T")[0] : "N/A"}
                     </td>
+                    
                     <td>
                       <span
                         className={`status-badge ${
@@ -519,7 +583,21 @@ function ProjectDetails({ isSidebarOpen }) {
                       </span>
                     </td>
                     <td>
-                      <span>{task.collaborator || "N/A"}</span>
+                      <div className="collaborators-list">
+                        {taskColla.filter(collab => collab.task_id === task.id)
+                          .map(collab => {
+                            const user = users?.find(user => user.id === collab.user_id);
+                            return (
+                              <div key={collab.user_id} className="collaborator-item">
+                                <img
+                                  src={user?.avatar || "default-avatar.png"} // Use default if no avatar
+                                  alt={user?.username || "User"}
+                                  className="collaborator-avatar"
+                                />
+                              </div>
+                            );
+                          })}
+                      </div>
                     </td>
                   </tr>
                 ))}
@@ -531,6 +609,7 @@ function ProjectDetails({ isSidebarOpen }) {
             onHide={() => setModalShow(false)}
             task={selectedTask}
             onSave={handleUpdateTask}
+            Ids={userId}
             onDelete={removeTaskFromList}
           />
         </div>
@@ -541,16 +620,16 @@ function ProjectDetails({ isSidebarOpen }) {
           members={members}
           setMembers={setMembers}
           projectId={id}
-		  userId={userId}
+		      userId={userId}
         />
         <OverviewModal
           show={isOverviewOpen}
           onHide={() => setIsOverviewOpen(false)}
-		  projectId={id}
+		      projectId={id}
           projectDescription={projectDescription}
           setProjectDescription={setProjectDescription}
           members={members}
-		  setMembers={setMembers}
+		      setMembers={setMembers}
         />
       </div>
     </div>

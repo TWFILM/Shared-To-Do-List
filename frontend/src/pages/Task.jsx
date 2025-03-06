@@ -5,6 +5,7 @@ import TaskModal from "../components/TaskModal";
 
 function Task({ isSidebarOpen }) {
   const [tasks, setTasks] = useState([]);
+  const [taskColla, setTaskColla] = useState([]);
   const [taskInput, setTaskInput] = useState("");
   const [taskDueDate, setTaskDueDate] = useState("");
   const [taskProject, setTaskProject] = useState("");
@@ -21,6 +22,8 @@ function Task({ isSidebarOpen }) {
   const dropdownRef = useRef(null);
 
   const [collaborators, setCollaborators] = useState([]);
+  const [users, setUsers] = useState();
+  const [hoveredTask, setHoveredTask] = useState(null);
 
   useEffect(() => {
     function handleClickOutside(event) {
@@ -36,10 +39,11 @@ function Task({ isSidebarOpen }) {
     return () => {
       document.removeEventListener("mousedown", handleClickOutside);
     };
-  }, [isAdding]);
+  }, [ ]);
 
   useEffect(() => {
     fetchTasks();
+    fetchTaskUser();
     document.title = "Todo-List - My Task";
     fetchUser();
     fetchProjects();
@@ -71,6 +75,19 @@ function Task({ isSidebarOpen }) {
     }
   };
 
+  const fetchTaskUser = async () => {
+    try {
+        const taskUsersResponse = await fetch("http://localhost:3000/api/task_user", {
+            method: "GET",
+            credentials: "include",
+        });
+        const taskUsersData = await taskUsersResponse.json();
+        setTaskColla(taskUsersData.results);
+    } catch (error) {
+        console.error("Error fetching tasks:", error);
+    }
+  };
+
   const fetchUser = async () => {
     try {
       const response = await fetch("http://localhost:3000/api/user", {
@@ -83,6 +100,16 @@ function Task({ isSidebarOpen }) {
         setUserId(data.id);
         await fetchAdminProjects(data.id); // Fetch projects after userId is set
       }
+
+      const alluser = await fetch("http://localhost:3000/api/users", {
+        method: "GET",
+        credentials: "include",
+      });
+      const allusers = await alluser.json();
+
+      
+      setUsers(allusers);
+      
     } catch (error) {
       console.error("Error getting user:", error);
     }
@@ -240,7 +267,8 @@ function Task({ isSidebarOpen }) {
           await assignCollaborators(taskId, taskCollaborator);
         }
 
-        await fetchTasks(); // Refresh task list after adding
+        await fetchTasks();
+        fetchTaskUser(); // Refresh task list after adding
       } catch (error) {
         console.error("Error adding task:", error);
       } finally {
@@ -285,6 +313,12 @@ function Task({ isSidebarOpen }) {
       console.error("❌ Error assigning collaborators:", error);
     }
   };
+  const isAdmin = (projectId) => {
+    // console.log("yeahh",adminProjects);
+    const project = adminProjects.find(proj => proj.project_id === projectId);
+    return project !== undefined; // Returns true if the user is an admin
+  };
+  
 
   const handleUpdateTask = (updatedTask) => {
     setTasks((prevTasks) =>
@@ -294,8 +328,9 @@ function Task({ isSidebarOpen }) {
     );
 
     if (updatedTask.status === "completed") {
-      completeTask(updatedTask.id, updatedTask.status);
+      // completeTask(updatedTask.id, updatedTask.status);
     }
+    fetchTaskUser();
   };
 
   const getProjectName = (projectId) => {
@@ -314,6 +349,26 @@ function Task({ isSidebarOpen }) {
       selectedCollaborators.filter((id) => id !== userId),
     );
   };
+
+  const deleteTask = async (taskId) => {
+    if (!window.confirm("Are you sure you want to delete this task?")) return;
+
+    try {
+      const response = await fetch(`http://localhost:3000/api/tasks/${taskId}`, {
+        method: "DELETE",
+        credentials: "include",
+      });
+
+      if (!response.ok) {
+        throw new Error("Failed to delete task.");
+      }
+
+      setTasks(tasks.filter(task => task.id !== taskId)); // Remove task from UI
+    } catch (error) {
+      console.error("Error deleting task:", error);
+    }
+  };
+
 
   // Close dropdown when clicking outside
   useEffect(() => {
@@ -380,9 +435,9 @@ function Task({ isSidebarOpen }) {
                   </td>
 
                   <td>
-                    <span className="status-badge status-processing">
-                      Processing
-                    </span>{" "}
+                    <span className="">
+                      {/* Processing */}
+                    </span>
                     {/* กำหนดค่าเริ่มต้นเป็น Processing เท่านั้น */}
                   </td>
 
@@ -483,13 +538,26 @@ function Task({ isSidebarOpen }) {
                     exit={{ opacity: 0, x: 50 }}
                     transition={{ duration: 0.3 }}
                   >
-                    <td
-                      onClick={() => {
-                        setSelectedTask(task);
-                        setModalShow(true);
-                      }}
-                    >
-                      <span className="task-name-content">{task.name}</span>
+                    <td className="task-name-cell">
+                      <div
+                        className="task-name-wrapper"
+                        onMouseEnter={() => setHoveredTask(task.id)}
+                        onMouseLeave={() => setHoveredTask(null)}
+                        onClick={() => { setSelectedTask(task); setModalShow(true); }}
+                      >
+                        <span className="task-name-content">{task.name}</span>
+                        {/* {console.log(task.project_id)} */}
+                        {hoveredTask === task.id && isAdmin(task.project_id) && (
+                          <button className="delete-task-btn" 
+                          onClick={(e) => { 
+                            e.stopPropagation();
+                            deleteTask(task.id);}}
+                            disabled={!isAdmin(task.project_id)}
+                          >
+                            🗑️
+                          </button>
+                        )}
+                      </div>
                     </td>
 
                     <td>
@@ -521,7 +589,21 @@ function Task({ isSidebarOpen }) {
                     </td>
 
                     <td>
-                      <span>{task.collaborator || "N/A"}</span>
+                      <div className="collaborators-list">
+                        {taskColla.filter(collab => collab.task_id === task.id)
+                          .map(collab => {
+                            const user = users?.find(user => user.id === collab.user_id);
+                            return (
+                              <div key={collab.user_id} className="collaborator-item">
+                                <img
+                                  src={user?.avatar || "default-avatar.png"} // Use default if no avatar
+                                  alt={user?.username || "User"}
+                                  className="collaborator-avatar"
+                                />
+                              </div>
+                            );
+                          })}
+                      </div>
                     </td>
                   </motion.tr>
                 ))}

@@ -250,6 +250,7 @@ nav {
 
 
 
+
 /* Ensure first column doesn’t have extra width */
 
 
@@ -383,3 +384,58 @@ nav {
     margin-left: 5px;
 }
 
+.collaborators-list {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 8px;
+}
+
+.collaborator-item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  
+.collaborator-avatar {
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    object-fit: cover;
+}
+
+  
+.task-name-cell {
+    position: relative;
+  }
+  
+  .task-name-wrapper {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+    gap: 10px;
+    position: relative;
+  }
+  
+.task-name-content {
+    /* flex-grow: 1; */
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.delete-task-btn {
+    background: none;
+    border: none;
+    color: #ff4d4d;
+    font-size: 16px;
+    cursor: pointer;
+    opacity: 0;
+    transition: opacity 0.2s ease-in-out;
+}
+
+.task-name-wrapper:hover .delete-task-btn {
+    opacity: 1;
+}
+  

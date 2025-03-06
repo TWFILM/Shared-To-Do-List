@@ -173,7 +173,7 @@ function TaskModal({ show, onHide, task, onSave, onDelete, Ids }) {
       });
 
       if (!response.ok) throw new Error("Failed to save task.");
-      collaborators.push(Ids);
+      // collaborators.push(Ids);
       // console.log("colla",collaborators);
       // ✅ Assign collaborators in TaskUser table
       const collaboratorResponse = await fetch(
@@ -249,7 +249,7 @@ function TaskModal({ show, onHide, task, onSave, onDelete, Ids }) {
             placeholder="Write a task name"
             value={taskName}
             onChange={(e) => setTaskName(e.target.value)}
-            disabled={!isAdmin}
+            disabled={!isAdmin && selectedProject}
           />
         </div>
 
@@ -289,7 +289,7 @@ function TaskModal({ show, onHide, task, onSave, onDelete, Ids }) {
               value={status}
               onChange={(e) => setStatus(e.target.value)}
             >
-              {console.log("isadmin", isAdmin)}
+              {/* {console.log(isAdmin)} */}
               <option value="processing">🛠️ Processing</option>
               <option value="reviewing">🔍 Reviewing</option>
               <option value="completed" disabled={selectedProject && !isAdmin}>
