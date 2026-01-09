@@ -41,13 +41,12 @@ This project supports Docker for easy setup and deployment.
 
 2.  **Run with Docker Compose:**
     ```bash
-    # For Development environment
-    docker-compose up --build
+    ./run-docker-compose.sh
     ```
 
 3.  **Access the application:**
-    * Frontend: `http://localhost:5173`
-    * Backend API: `http://localhost:8080`
+    * Frontend: `http://localhost:8080`
+    * Backend API: `http://localhost:3000`
 
 ## 📂 Project Structure
 
