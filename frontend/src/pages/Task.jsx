@@ -39,7 +39,7 @@ function Task({ isSidebarOpen }) {
     return () => {
       document.removeEventListener("mousedown", handleClickOutside);
     };
-  }, [ ]);
+  }, []);
 
   useEffect(() => {
     fetchTasks();
@@ -77,14 +77,14 @@ function Task({ isSidebarOpen }) {
 
   const fetchTaskUser = async () => {
     try {
-        const taskUsersResponse = await fetch("http://localhost:3000/api/task_user", {
-            method: "GET",
-            credentials: "include",
-        });
-        const taskUsersData = await taskUsersResponse.json();
-        setTaskColla(taskUsersData.results);
+      const taskUsersResponse = await fetch("http://localhost:3000/api/task_user", {
+        method: "GET",
+        credentials: "include",
+      });
+      const taskUsersData = await taskUsersResponse.json();
+      setTaskColla(taskUsersData.results);
     } catch (error) {
-        console.error("Error fetching tasks:", error);
+      console.error("Error fetching tasks:", error);
     }
   };
 
@@ -107,9 +107,9 @@ function Task({ isSidebarOpen }) {
       });
       const allusers = await alluser.json();
 
-      
+
       setUsers(allusers);
-      
+
     } catch (error) {
       console.error("Error getting user:", error);
     }
@@ -318,7 +318,7 @@ function Task({ isSidebarOpen }) {
     const project = adminProjects.find(proj => proj.project_id === projectId);
     return project !== undefined; // Returns true if the user is an admin
   };
-  
+
 
   const handleUpdateTask = (updatedTask) => {
     setTasks((prevTasks) =>
@@ -436,9 +436,7 @@ function Task({ isSidebarOpen }) {
 
                   <td>
                     <span className="">
-                      {/* Processing */}
                     </span>
-                    {/* กำหนดค่าเริ่มต้นเป็น Processing เท่านั้น */}
                   </td>
 
                   <td>
@@ -548,10 +546,11 @@ function Task({ isSidebarOpen }) {
                         <span className="task-name-content">{task.name}</span>
                         {/* {console.log(task.project_id)} */}
                         {hoveredTask === task.id && isAdmin(task.project_id) && (
-                          <button className="delete-task-btn" 
-                          onClick={(e) => { 
-                            e.stopPropagation();
-                            deleteTask(task.id);}}
+                          <button className="delete-task-btn"
+                            onClick={(e) => {
+                              e.stopPropagation();
+                              deleteTask(task.id);
+                            }}
                             disabled={!isAdmin(task.project_id)}
                           >
                             🗑️
@@ -566,13 +565,12 @@ function Task({ isSidebarOpen }) {
 
                     <td>
                       <span
-                        className={`task-status-badge ${
-                          task.status === "processing"
+                        className={`task-status-badge ${task.status === "processing"
                             ? "status-processing"
                             : task.status === "reviewing"
                               ? "status-reviewing"
                               : "status-completed"
-                        }`}
+                          }`}
                       >
                         {task.status === "processing"
                           ? "Processing"
@@ -615,7 +613,7 @@ function Task({ isSidebarOpen }) {
           show={modalShow}
           onHide={() => setModalShow(false)}
           task={selectedTask}
-          onSave={handleUpdateTask} // ✅ Restored this!
+          onSave={handleUpdateTask}
           onDelete={removeTaskFromList}
           Ids={userId}
         />

@@ -109,7 +109,7 @@ const Login = (props: {
             value={email}
             onChange={(e) => setEmail(e.target.value)}
             onInvalid={(e) => {
-              e.preventDefault(); // ปิดข้อความแจ้งเตือนของเบราว์เซอร์
+              e.preventDefault();
               setEmailError(" * Invalid email format");
             }}
           />

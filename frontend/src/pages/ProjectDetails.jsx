@@ -34,7 +34,7 @@ function ProjectDetails({ isSidebarOpen }) {
   const [adminProjects, setAdminProjects] = useState([]);
   const [userId, setUserId] = useState(null);
   const [users, setUsers] = useState();
-    const [hoveredTask, setHoveredTask] = useState(null);
+  const [hoveredTask, setHoveredTask] = useState(null);
 
   useEffect(() => {
     function handleClickOutside(event) {
@@ -61,14 +61,14 @@ function ProjectDetails({ isSidebarOpen }) {
 
   const fetchTaskUser = async () => {
     try {
-        const taskUsersResponse = await fetch("http://localhost:3000/api/task_user", {
-            method: "GET",
-            credentials: "include",
-        });
-        const taskUsersData = await taskUsersResponse.json();
-        setTaskColla(taskUsersData.results);
+      const taskUsersResponse = await fetch("http://localhost:3000/api/task_user", {
+        method: "GET",
+        credentials: "include",
+      });
+      const taskUsersData = await taskUsersResponse.json();
+      setTaskColla(taskUsersData.results);
     } catch (error) {
-        console.error("Error fetching tasks:", error);
+      console.error("Error fetching tasks:", error);
     }
   };
 
@@ -91,9 +91,9 @@ function ProjectDetails({ isSidebarOpen }) {
       });
       const allusers = await alluser.json();
 
-      
+
       setUsers(allusers);
-      
+
     } catch (error) {
       console.error("Error getting user:", error);
     }
@@ -123,9 +123,9 @@ function ProjectDetails({ isSidebarOpen }) {
 
   useEffect(() => {
     if (userId) {
-      fetchProjectMembers(userId); // ✅ Now fetch only when `userId` is available
+      fetchProjectMembers(userId);
     }
-  }, [userId]); // ✅ Runs when `userId` updates
+  }, [userId]);
 
   const fetchTasks = async () => {
     try {
@@ -342,12 +342,12 @@ function ProjectDetails({ isSidebarOpen }) {
 
   const handleInviteClose = () => {
     setIsInviteOpen(false);
-    fetchProjectMembers(); // ✅ Re-fetch members when modal closes
+    fetchProjectMembers();
   };
 
   useEffect(() => {
-    setCollaborators(members); // ✅ Sync collaborators with updated members list
-  }, [members]); // Runs whenever members update
+    setCollaborators(members);
+  }, [members]);
 
   // Check if the user is an admin for the current project
   const isAdmin = adminProjects.includes(parseInt(id));
@@ -360,7 +360,6 @@ function ProjectDetails({ isSidebarOpen }) {
     if (!window.confirm("Are you sure you want to finish and delete this project?")) return;
 
     try {
-      // 🔹 ดึง Task ทั้งหมดที่อยู่ใน Project
       const taskResponse = await fetch(`http://localhost:3000/api/tasks?project_id=${id}`, {
         method: "GET",
         credentials: "include",
@@ -368,7 +367,6 @@ function ProjectDetails({ isSidebarOpen }) {
 
       const taskData = await taskResponse.json();
 
-      // 🔹 ลบ Task ทีละตัว
       if (taskData.results.length > 0) {
         for (const task of taskData.results) {
           await fetch(`http://localhost:3000/api/tasks/${task.id}`, {
@@ -378,13 +376,12 @@ function ProjectDetails({ isSidebarOpen }) {
         }
       }
 
-      // 🔹 ลบ Project
       await fetch(`http://localhost:3000/api/projects/${id}`, {
         method: "DELETE",
         credentials: "include",
       });
 
-      window.location.href = "/projects"; // ✅ รีไดเรกไปที่หน้า Projects
+      window.location.href = "/projects";
     } catch (error) {
       console.error("Error deleting project and tasks:", error);
     }
@@ -392,9 +389,8 @@ function ProjectDetails({ isSidebarOpen }) {
 
   return (
     <div
-      className={`projectDetails-container ${
-        isSidebarOpen ? "sidebar-open" : "sidebar-closed"
-      }`}
+      className={`projectDetails-container ${isSidebarOpen ? "sidebar-open" : "sidebar-closed"
+        }`}
     >
       <div className="container">
         <div className="project-header">
@@ -413,7 +409,7 @@ function ProjectDetails({ isSidebarOpen }) {
               <div className="invite-btn" onClick={() => setIsInviteOpen(true)}>
                 + Invite
               </div>
-    
+
               {allTasksCompleted && (
                 <div>
                   <span className="sep">|</span>
@@ -464,9 +460,7 @@ function ProjectDetails({ isSidebarOpen }) {
 
                     <td>
                       <span className="">
-                        {/* Processing */}
                       </span>{" "}
-                      {/* กำหนดค่าเริ่มต้นเป็น Processing เท่านั้น */}
                     </td>
 
                     <td>
@@ -549,10 +543,11 @@ function ProjectDetails({ isSidebarOpen }) {
                         <span className="task-name-content">{task.name}</span>
                         {/* {console.log(task.project_id)} */}
                         {hoveredTask === task.id && isAdmin && (
-                          <button className="delete-task-btn" 
-                          onClick={(e) => { 
-                            e.stopPropagation();
-                            deleteTask(task.id);}}
+                          <button className="delete-task-btn"
+                            onClick={(e) => {
+                              e.stopPropagation();
+                              deleteTask(task.id);
+                            }}
                             disabled={!isAdmin}
                           >
                             🗑️
@@ -560,20 +555,19 @@ function ProjectDetails({ isSidebarOpen }) {
                         )}
                       </div>
                     </td>
-                    
+
                     <td>
                       {task.due_date ? task.due_date.split("T")[0] : "N/A"}
                     </td>
-                    
+
                     <td>
                       <span
-                        className={`status-badge ${
-                          task.status === "processing"
+                        className={`status-badge ${task.status === "processing"
                             ? "status-processing"
                             : task.status === "reviewing"
                               ? "status-reviewing"
                               : "status-completed"
-                        }`}
+                          }`}
                       >
                         {task.status === "processing"
                           ? "Processing"
@@ -620,16 +614,16 @@ function ProjectDetails({ isSidebarOpen }) {
           members={members}
           setMembers={setMembers}
           projectId={id}
-		      userId={userId}
+          userId={userId}
         />
         <OverviewModal
           show={isOverviewOpen}
           onHide={() => setIsOverviewOpen(false)}
-		      projectId={id}
+          projectId={id}
           projectDescription={projectDescription}
           setProjectDescription={setProjectDescription}
           members={members}
-		      setMembers={setMembers}
+          setMembers={setMembers}
         />
       </div>
     </div>

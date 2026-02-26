@@ -34,7 +34,6 @@ function Project({ isSidebarOpen }) {
     if (!window.confirm("Are you sure you want to delete this project and all its tasks?")) return;
 
     try {
-      // 🔹 ดึง Task ทั้งหมดที่อยู่ใน Project
       const taskResponse = await fetch(`http://localhost:3000/api/tasks?project_id=${projectId}`, {
         method: "GET",
         credentials: "include",
@@ -42,7 +41,6 @@ function Project({ isSidebarOpen }) {
 
       const taskData = await taskResponse.json();
 
-      // 🔹 ลบ Task ทีละตัว
       if (taskData.results.length > 0) {
         for (const task of taskData.results) {
           await fetch(`http://localhost:3000/api/tasks/${task.id}`, {

@@ -19,7 +19,7 @@ function Test() {
   const [email, setEmail] = useState("");
   const [username, setUsername] = useState("");
   const [avatar, setAvatar] = useState("");
-  const [login_method, setLoginMethod] = useState(""); // ✅ เพิ่ม state สำหรับ login_method
+  const [login_method, setLoginMethod] = useState("");
   const [isSidebarOpen, setIsSidebarOpen] = useState(false);
   const [showProfileModal, setShowProfileModal] = useState(false);
 
@@ -38,7 +38,7 @@ function Test() {
       if (content) {
         setUsername(content.username);
         setEmail(content.email);
-        setAvatar(content.avatar); // ✅ ดึง avatar ที่อัปเดตแล้ว
+        setAvatar(content.avatar);
         setLoginMethod(content.login_method);
       }
 
@@ -53,14 +53,14 @@ function Test() {
   }, []);
 
   return (
-    
+
     <Router>
-      
-      <Nav 
-        email={email} 
-        avatar={avatar} 
-        setName={setEmail} 
-        setShowProfileModal={setShowProfileModal} // ✅ ส่งฟังก์ชันเปิด Modal ไปที่ Nav
+
+      <Nav
+        email={email}
+        avatar={avatar}
+        setName={setEmail}
+        setShowProfileModal={setShowProfileModal}
       />
 
       <UserProfileModal
@@ -68,7 +68,7 @@ function Test() {
         onHide={() => setShowProfileModal(false)}
         user={{ username, email, avatar, login_method }}
         onSave={async () => {
-          await fetchUser(); // ✅ รอให้ fetchUser ทำงานเสร็จก่อน
+          await fetchUser();
           setShowProfileModal(false);
         }}
       />
@@ -114,23 +114,23 @@ function Test() {
           />
           <Route path="/calendar" element={<CalendarApp isSidebarOpen={isSidebarOpen} />} />
           <Route path="/project/:id" element={<ProjectDetails isSidebarOpen={isSidebarOpen} />} />
-          <Route path="/" element={<Blank email={email}/>}/>
+          <Route path="/" element={<Blank email={email} />} />
         </Routes>
       </main>
     </Router>
   );
 }
 
-function Blank({email}) {
+function Blank({ email }) {
   const navigate = useNavigate();
-  
+
   if (email && email.length > 0) {
-     navigate("/home", {replace: true})
+    navigate("/home", { replace: true })
   } else {
     navigate("/login")
   }
-  
-  
+
+
   return null
 }
 

@@ -45,7 +45,7 @@ function App({
 
       const content = await response.json();
       if (content) {
-        setUsername(content.username); // ✅ แก้ไขให้ `setUsername` ใช้งานได้
+        setUsername(content.username);
         setEmail(content.email);
         setAvatar(content.avatar);
       }
@@ -56,7 +56,7 @@ function App({
   };
 
   const handleSaveProfile = async () => {
-    await fetchUser(); // ✅ รีเฟรชข้อมูลหลังจากอัปเดตเสร็จ
+    await fetchUser();
   };
 
   return (
@@ -94,7 +94,6 @@ function App({
         </div>
       </div>
 
-      {/* ✅ ใช้ Modal ใหม่ */}
       <UserProfileModal
         show={showUserModal}
         onHide={() => setShowUserModal(false)}

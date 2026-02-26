@@ -52,18 +52,18 @@ const Register = () => {
     setIsLoading(false);
 
     const result = await response.json();
-    
+
     if (response.ok) {
-        // props.fetchUser();
-        setRedirect(true);
+      // props.fetchUser();
+      setRedirect(true);
     } else {
-        if (result.error) {
-            if (result.error === "Email is already registered. Please log in instead.") {
-                setEmailError("Email is already registered. Please log in instead.");
-            }            
-            console.error("Login failed:", result.error);
-            return;
+      if (result.error) {
+        if (result.error === "Email is already registered. Please log in instead.") {
+          setEmailError("Email is already registered. Please log in instead.");
         }
+        console.error("Login failed:", result.error);
+        return;
+      }
     }
   };
 
@@ -104,26 +104,26 @@ const Register = () => {
             value={username}
             onChange={(e) => {
               setUsername(e.target.value);
-              setUsernameError(""); // ล้าง error เมื่อแก้ไข
+              setUsernameError("");
             }}
           />
-        
-          <label>Email {emailError &&  <small className="auth-error">{emailError}</small>}</label>
+
+          <label>Email {emailError && <small className="auth-error">{emailError}</small>}</label>
           <input
             type="email"
             className={`auth-input ${emailError ? "input-error" : ""}`}
             value={email}
             onChange={(e) => {
               setEmail(e.target.value);
-              setEmailError(""); // ล้าง error เมื่อแก้ไข
+              setEmailError("");
             }}
             onInvalid={(e) => {
-              e.preventDefault(); // ปิดข้อความแจ้งเตือนของเบราว์เซอร์
+              e.preventDefault();
               setEmailError(" * Invalid email format");
             }}
-            onInput={(e) => setEmailError("")} // ล้าง error เมื่อผู้ใช้พิมพ์ใหม่
+            onInput={(e) => setEmailError("")}
           />
-          
+
           <label>Password {passwordError && <small className="auth-error">{passwordError}</small>}</label>
           <input
             type="password"
@@ -131,10 +131,10 @@ const Register = () => {
             value={password}
             onChange={(e) => {
               setPassword(e.target.value);
-              setPasswordError(""); // ล้าง error เมื่อแก้ไข
+              setPasswordError("");
             }}
           />
-          
+
           <button type="submit" className="auth-button" disabled={isLoading}>
             {isLoading ? "Loading..." : "Sign Up"}
           </button>

@@ -232,7 +232,7 @@ function TaskModal({ show, onHide, task, onSave, onDelete, Ids }) {
       if (!response.ok) throw new Error("Failed to delete task.");
 
       onDelete(task.id);
-      onHide(); // ปิด Modal หลังจากลบสำเร็จ
+      onHide();
     } catch (error) {
       console.error("Error deleting task:", error);
     }

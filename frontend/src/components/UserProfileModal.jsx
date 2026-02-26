@@ -20,23 +20,22 @@ function UserProfileModal({ show, onHide, user, onSave }) {
   }, [user]);
 
   const handleClose = () => {
-    setIsEditing(false); // ✅ กลับสู่โหมดปกติเมื่อปิด
-    setPassword(""); // ✅ ล้างรหัสผ่านเมื่อปิด
+    setIsEditing(false);
+    setPassword("");
     onHide();
   };
 
   const checkEmailExists = async (email) => {
     try {
-        const response = await fetch(`http://localhost:3000/api/check-email?email=${email}`);
-        const result = await response.json();
-        return result.exists; // ✅ คืนค่า true ถ้าอีเมลซ้ำ
+      const response = await fetch(`http://localhost:3000/api/check-email?email=${email}`);
+      const result = await response.json();
+      return result.exists;
     } catch (error) {
-        console.error("Error checking email:", error);
-        return false; // ถ้าเกิด error ให้ถือว่าอีเมลไม่ซ้ำ
+      console.error("Error checking email:", error);
+      return false;
     }
   };
 
-  // ✅ ฟังก์ชันตรวจสอบรูปแบบอีเมล
   const validateEmail = (email) => {
     const emailRegex = /^[^\s@]+@[^\s@]+$/;
     return emailRegex.test(email);
@@ -47,78 +46,75 @@ function UserProfileModal({ show, onHide, user, onSave }) {
     setEmail(newEmail);
 
     if (!validateEmail(newEmail)) {
-        setEmailError("Invalid email format");
+      setEmailError("Invalid email format");
     } else {
-        const emailExists = await checkEmailExists(newEmail);
-        if (emailExists && newEmail !== user.email) {
-            setEmailError("Email is already in use"); // ✅ แจ้งเตือนถ้าอีเมลถูกใช้แล้ว
-        } else {
-            setEmailError(""); // ✅ ล้าง error ถ้าอีเมลสามารถใช้ได้
-        }
+      const emailExists = await checkEmailExists(newEmail);
+      if (emailExists && newEmail !== user.email) {
+        setEmailError("Email is already in use");
+      } else {
+        setEmailError("");
+      }
     }
   };
 
   const handleSave = async () => {
-    const trimmedUsername = username.trim(); // ✅ ตัด space หน้า-หลัง
+    const trimmedUsername = username.trim();
     if (!trimmedUsername) {
-        setError("Username cannot be empty or spaces only.");
-        return;
+      setError("Username cannot be empty or spaces only.");
+      return;
     }
 
     if (isLocalUser && !password) {
-        setError("Please enter your password to confirm changes.");
-        return;
+      setError("Please enter your password to confirm changes.");
+      return;
     }
 
     if (emailError) {
-        setError("Please fix errors before saving.");
-        return;
+      setError("Please fix errors before saving.");
+      return;
     }
 
     setError("");
     setLoading(true);
 
     try {
-        const response = await fetch("http://localhost:3000/api/user/update", {
-            method: "PUT",
-            headers: { "Content-Type": "application/json" },
-            credentials: "include",
-            body: JSON.stringify({ username: trimmedUsername, email, password }),
-        });
+      const response = await fetch("http://localhost:3000/api/user/update", {
+        method: "PUT",
+        headers: { "Content-Type": "application/json" },
+        credentials: "include",
+        body: JSON.stringify({ username: trimmedUsername, email, password }),
+      });
 
-        const data = await response.json();
-        if (!response.ok) {
-            throw new Error(data.error || "Failed to update profile");
-        }
+      const data = await response.json();
+      if (!response.ok) {
+        throw new Error(data.error || "Failed to update profile");
+      }
 
-        console.log("Profile updated:", data);
-        await onSave().then(() => {
-          setTimeout(() => {
-              handleClose();
-          }, 500);
-        });
+      console.log("Profile updated:", data);
+      await onSave().then(() => {
+        setTimeout(() => {
+          handleClose();
+        }, 500);
+      });
     } catch (error) {
-        setError(error.message);
+      setError(error.message);
     } finally {
-        setLoading(false); // ✅ หยุด Loading หลังจากอัปเดตเสร็จ
-        setPassword("")
+      setLoading(false);
+      setPassword("")
     }
   };
 
   return (
     <Modal show={show} onHide={handleClose} centered className="user-profile-modal">
       <Modal.Body>
-        {/* ปุ่มปิดมุมขวาบน */}
         <h4>{isEditing ? "Edit Profile" : "Profile"}</h4>
         <button className="close-button" onClick={handleClose}>✖</button>
 
         <div className="profile-container">
-          {/* Avatar ด้านซ้าย */}
           <div className="avatar-section">
             <img src={user.avatar} alt="User Avatar" className="modal-avatar" />
           </div>
 
-          {/* ช่องข้อมูลด้านขวา */}
           <div className="info-section">
             <Form.Group>
               <Form.Label>Username</Form.Label>
@@ -142,7 +138,6 @@ function UserProfileModal({ show, onHide, user, onSave }) {
               {emailError && <p className="error-text">{emailError}</p>}
             </Form.Group>
 
-            {/* Confirm Password (แสดงเฉพาะผู้ใช้ Local) */}
             {isLocalUser && isEditing && (
               <Form.Group>
                 <Form.Label>Confirm Password</Form.Label>
@@ -160,19 +155,19 @@ function UserProfileModal({ show, onHide, user, onSave }) {
 
       <Modal.Footer>
         {isLocalUser && !isEditing && (
-          <button 
+          <button
             className="edit-button"
-            onClick={() => setIsEditing(true)} // ✅ เปิด Edit Mode
+            onClick={() => setIsEditing(true)}
           >
             Edit Profile
           </button>
         )}
 
         {isLocalUser && isEditing && (
-          <button 
-            className={`save-button ${loading ? "loading" : ""}`} 
-            onClick={handleSave} 
-            disabled={loading || emailError} 
+          <button
+            className={`save-button ${loading ? "loading" : ""}`}
+            onClick={handleSave}
+            disabled={loading || emailError}
           >
             {loading ? "Loading..." : "Save"}
           </button>
