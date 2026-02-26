@@ -3,7 +3,7 @@ import TaskCard from "../components/Taskcard";
 import Projectcard from "../components/Projectcard";
 import "../static/App.css";
 import CalendarApp from "../components/CalendarAppCard";
-import UserProfileModal from "../components/UserProfileModal"; // ✅ นำเข้า Modal ใหม่
+import UserProfileModal from "../components/UserProfileModal";
 
 function App({
   isSidebarOpen,

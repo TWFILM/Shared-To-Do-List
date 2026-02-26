@@ -22,7 +22,7 @@ const Register = () => {
     e.preventDefault();
 
     let valid = true;
-    const trimmedUsername = username.trim(); // ✅ ตัดช่องว่างหน้า-หลัง
+    const trimmedUsername = username.trim();
 
     if (!trimmedUsername) {
       setUsernameError(" * Username cannot be empty or spaces only");
